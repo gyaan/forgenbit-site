@@ -32,11 +32,11 @@ const desk = `<figure>
 </figure>`;
 
 const monthly = `<figure><div class="panel"><header>Your firm this month <span>CA AI Office update</span></header><div class="in"><ul class="track">
-<li><span>Staff session: writing clear client letters with AI</span><b>Done</b></li>
+<li><span>Tip for staff: writing clear client letters with AI</span><b>Sent</b></li>
 <li><span>Built for you: fee reminder list from the billing sheet</span><b>Live</b></li>
 <li><span>Templates updated for the new Income Tax Act</span><b>Done</b></li>
 <li><span>Staff question: can client PAN details go into the AI tool?</span><b>Answered</b></li>
-<li><span>Next month's two hours of automation</span><b class="w">You choose</b></li>
+<li><span>Next month's hour of automation</span><b class="w">You choose</b></li>
 </ul></div></div><figcaption>Sample monthly update for a made-up firm.</figcaption></figure>`;
 
 const chat = `<figure><div class="panel"><header>WhatsApp assistant <span>Coaching institute</span></header><div class="in chat">
@@ -170,9 +170,9 @@ export const pages = [
   <p class="lead">There are plenty of AI tools for CA firms. The hard part is choosing them, setting them up and getting staff to use them well. We do that for firms with 2 to 20 staff, and keep building every month.</p>
   <div class="go"><a class="btn" href="/ca-firms/">See CA AI Office</a></div></div>
   <dl class="defs">
-    <div><dt>Setup and staff training</dt><dd>Your AI tools set up in about a week, with two hours of hands-on training and written rules for client data.</dd></div>
-    <div><dt>Two hours of custom automation every month</dt><dd>You choose a repetitive job. We build the automation for it on your own accounts.</dd></div>
-    <div><dt>A monthly session and updates</dt><dd>Thirty minutes with your staff, and templates kept current as the law and the tools change.</dd></div>
+    <div><dt>Setup and staff training</dt><dd>Your AI tools set up in about a week, with an hour of hands-on training and written rules for client data.</dd></div>
+    <div><dt>An hour of custom automation every month</dt><dd>You choose a repetitive job. We build the automation for it on your own accounts.</dd></div>
+    <div><dt>Monthly tips and updates</dt><dd>Short, practical tips for your staff, and templates kept current as the law and the tools change.</dd></div>
     <div><dt>Ongoing support</dt><dd>Someone to ask when a tool misbehaves or a new one looks tempting.</dd></div>
   </dl>
 </div></section>
@@ -241,10 +241,10 @@ ${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h
 </div></section>
 ${close('Want to see this with your own work?', 'Send us one example of the job you want help with. We will show you what a tool like this would do with it.', 'unsure', 'Send an example')}` },
 
-{ path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, two hours of custom automation every month and ongoing support.',
+{ path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, an hour of custom automation every month and ongoing support. ₹1,999 a month, cancel any time.',
   body: `
 <section class="band dark hero"><div class="wrap">
-  <div><h1>Your firm's AI, set up and run for you</h1><p class="lead">CA AI Office is a done-for-you service for CA firms with 2 to 20 staff. We set up the tools, train your people and build something new for your firm every month.</p>
+  <div><h1>Your firm's AI, set up and run for you</h1><p class="lead">CA AI Office is a done-for-you service for CA firms with 2 to 20 staff. We set up the tools, train your people and build something new for your firm every month. <span class="inr">₹1,999 to set up, then ₹1,999 a month.</span><span class="usd">$49 to set up, then $49 a month.</span></p>
   <div class="go"><a class="btn" href="/contact/?about=ca">Book a demo</a><a class="btn line" href="#price">See the price</a></div></div>
   ${monthly}
 </div></section>
@@ -252,9 +252,9 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 <section class="band"><div class="wrap split">
   <div><h2>What we do for your firm</h2><p class="lead">Good AI tools for CAs are easy to buy. Getting a busy firm to use them safely, every day, takes someone's time. We make it our job.</p></div>
   <dl class="defs">
-    <div><dt>Setup and training</dt><dd>A private AI workspace for your firm, ready in about a week. Your staff get two hours of hands-on training with your own kind of work.</dd></div>
-    <div><dt>Two hours of custom automation, every month</dt><dd>Pick a job your team repeats, such as a fee reminder list or a report that is copied together by hand. We build it and connect it to the tools you use.</dd></div>
-    <div><dt>A monthly session and updates</dt><dd>Thirty minutes to answer questions and show what is new. We update your templates as the law and the tools change.</dd></div>
+    <div><dt>Setup and training</dt><dd>A private AI workspace for your firm, ready in about a week. Your staff get an hour of hands-on training with your own kind of work.</dd></div>
+    <div><dt>An hour of custom automation, every month</dt><dd>Pick a job your team repeats, such as a fee reminder list or a report that is copied together by hand. We build it and connect it to the tools you use.</dd></div>
+    <div><dt>Monthly tips and updates</dt><dd>Short, practical tips your staff can use the same day. We update your templates as the law and the tools change.</dd></div>
     <div><dt>Ongoing support</dt><dd>We keep everything working, fix what breaks and tell you plainly when a new tool is worth your money.</dd></div>
     <div><dt>Written data rules</dt><dd>One clear page on what staff may and may not put into AI tools, with the DPDP Act and your confidentiality duties in mind.</dd></div>
   </dl>
@@ -266,7 +266,7 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
     <li><span class="when">Week 1</span><h3>Choose</h3><p>You pick the job to automate. We agree what a good result is.</p></li>
     <li><span class="when">Week 2</span><h3>Build</h3><p>We build it on your accounts and test it on your examples.</p></li>
     <li><span class="when">Week 3</span><h3>Put to use</h3><p>We show your staff, then fix whatever gets in their way.</p></li>
-    <li><span class="when">Week 4</span><h3>Review</h3><p>The monthly session, template updates and a short summary.</p></li>
+    <li><span class="when">Week 4</span><h3>Review</h3><p>Tips for your staff, template updates and a short summary.</p></li>
   </ol>
 </div></section>
 
@@ -296,17 +296,17 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 </div></section>
 
 <section class="band" id="price" style="padding-top:0"><div class="wrap"><div class="lead-offer">
-  <div><h2>Founding offer for the first five firms</h2><p class="lead">Free setup and a lower monthly price for three months, in return for a short case study and a referral.</p><div class="go"><a class="btn" href="/contact/?about=ca">Ask about a founding place</a></div></div>
-  <div><p class="big">₹2,999 <small>a month for 3 months</small></p><p style="margin-top:16px">Then ₹4,999 a month. The standard price is ₹9,999 for setup and ₹4,999 a month, with a 3-month minimum.</p><p class="note" style="margin-top:14px">Plus GST. Your firm pays for its own AI tool seats.</p></div>
+  <div><h2>One small monthly price</h2><p class="lead">The first five firms get their first month free, in return for a short case study.</p><div class="go"><a class="btn" href="/contact/?about=ca">Ask about a founding place</a></div></div>
+  <div><p class="big">${money('₹1,999', '$49')} <small>a month</small></p><p style="margin-top:16px">Plus ${money('₹1,999', '$49')} once for setup. No minimum term: cancel any time with 30 days' notice.</p><p class="note" style="margin-top:14px"><span class="inr">Plus GST where it applies. </span>Your firm pays for its own AI tool seats. If you want more than the monthly hour, extra work is ${money('₹999', '$25')} an hour or quoted before we start.</p></div>
 </div>
-<p style="margin-top:28px"><b>Practice outside India?</b> Practice AI Office is the same service adapted to your country's rules, for bookkeeping and accounting practices with 1 to 15 staff. It costs $499 for setup and $249 a month.</p>
+<p style="margin-top:28px"><b>Practice outside India?</b> Practice AI Office is the same service adapted to your country's rules, for bookkeeping and accounting practices with 1 to 15 staff. It costs $49 for setup and $49 a month.</p>
 </div></section>
 
 <section class="band tint"><div class="wrap split"><h2>Questions partners ask</h2>${faq([
   ['Can the assistants file or send anything on their own?', 'No. They produce drafts for a person in your firm to review. Nothing is filed or sent to a client or the department by an assistant.'],
   ['Where does our client data go?', 'It stays in your firm’s own accounts, with access limited to the people you choose. We write down with you what may and may not be put into AI tools, with the DPDP Act and your confidentiality duties in mind.'],
   ['Couldn’t we just use ChatGPT?', 'You can, and some staff probably do. What firms usually lack is time: to set it up around their own formats, agree data rules, train everyone and keep it current. That is the part we do.'],
-  ['We already pay for a CA tool with AI. Is this still useful?', 'It can be. We work with the tools you have, connect them where possible and use the monthly hours for jobs they don’t cover. If your tool already does everything you need, we will say so on the first call.'],
+  ['We already pay for a CA tool with AI. Is this still useful?', 'It can be. We work with the tools you have, connect them where possible and use the monthly hour for jobs they don’t cover. If your tool already does everything you need, we will say so on the first call.'],
   ['What if a draft is wrong?', 'Some will be. That is why each draft shows its sources and flags what it isn’t sure of, and why a qualified person signs off. We use the mistakes you report to improve the assistants.'],
 ])}</div></section>
 ${close('See what we would set up for your firm', 'In a 30-minute demo we show the workspace on a made-up client file and talk through what to automate first.', 'ca', 'Book a demo')}` },
@@ -342,8 +342,8 @@ ${close('Show us the process, we will show you the plan', 'Start with a free 30-
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Prices you can plan around</h1><p class="lead">We publish what things cost and confirm a fixed price in writing before we start.</p>${curSwitch}</div></section>
 <section class="band"><div class="wrap">
-  <div class="lead-offer"><div><h2><span class="inr">CA AI Office</span><span class="usd">Practice AI Office</span></h2><p class="lead"><span class="inr">A done-for-you AI service for CA firms: setup, staff training, two hours of custom automation every month, updates and support. Four assistants are included.</span><span class="usd">A done-for-you AI service for bookkeeping and accounting practices, adapted to your country: setup, staff training, two hours of custom automation every month, updates and support. Four assistants are included.</span></p><div class="go"><a class="btn" href="/ca-firms/">See what's included</a></div></div>
-  <div><p class="big">${money('₹4,999', '$249')} <small>a month</small></p><p style="margin-top:14px">Plus ${money('₹9,999', '$499')} for setup. 3-month minimum.</p><p class="inr" style="margin-top:14px"><b>First five firms:</b> free setup and ₹2,999 a month for 3 months.</p></div></div>
+  <div class="lead-offer"><div><h2><span class="inr">CA AI Office</span><span class="usd">Practice AI Office</span></h2><p class="lead"><span class="inr">A done-for-you AI service for CA firms: setup, staff training, an hour of custom automation every month, updates and support. Four assistants are included.</span><span class="usd">A done-for-you AI service for bookkeeping and accounting practices, adapted to your country: setup, staff training, an hour of custom automation every month, updates and support. Four assistants are included.</span></p><div class="go"><a class="btn" href="/ca-firms/">See what's included</a></div></div>
+  <div><p class="big">${money('₹1,999', '$49')} <small>a month</small></p><p style="margin-top:14px">Plus ${money('₹1,999', '$49')} once for setup. Cancel any time with 30 days' notice.</p><p style="margin-top:14px"><b>First five firms:</b> the first month is free.</p></div></div>
 
   <h2 style="margin-top:clamp(56px,7vw,96px)">Projects</h2>
   <table style="margin-top:28px"><thead><tr><th scope="col">Service</th><th scope="col">What you get</th><th scope="col">Time</th><th scope="col">Price</th></tr></thead><tbody>

@@ -18,7 +18,7 @@ export const offers = {
   reports: { name: 'Reports on Autopilot', href: '/services/#reports', inr: 'From ₹24,999', usd: 'From $750' },
   whatsapp: { name: 'WhatsApp AI Assistant', href: '/services/#whatsapp', inr: 'From ₹39,999', usd: 'On request' },
   agent: { name: 'Custom AI Agent', href: '/services/#agent', inr: 'From ₹75,000', usd: 'From $2,500' },
-  ca: { name: 'CA AI Office', href: '/ca-firms/', inr: '₹9,999 setup, then ₹4,999 a month', usd: '$499 setup, then $249 a month' },
+  ca: { name: 'CA AI Office', href: '/ca-firms/', inr: '₹1,999 setup, then ₹1,999 a month', usd: '$49 setup, then $49 a month' },
 };
 
 export const useCases = [
