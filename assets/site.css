@@ -248,3 +248,6 @@ footer.site a.logo:hover{text-decoration:none}
 .demo .split{margin-top:32px}
 .demo .who{color:var(--rose);font-weight:600;font-size:15px;margin-bottom:8px}
 .demo .d{font-size:18px;color:var(--mute);margin-bottom:20px}
+.index .scope{display:block;margin-top:6px;font-weight:600;color:var(--ink)}
+.nb{white-space:nowrap}
+.svc .terms .lim{flex-basis:100%}
