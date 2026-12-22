@@ -184,7 +184,7 @@ ${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.n
 </div></div></section>
 ${close('Not sure which one you need?', 'A Quick-Scan is a free 30-minute call. You get three ideas on one page within two days.')}` },
 
-{ path: '/use-cases/', title: 'AI use cases for companies and individuals | Forgenbit', desc: 'Everyday problems AI can help with, from late invoices and tenders to rejected insurance claims and job searches, and what Forgenbit can build for each.',
+{ path: '/use-cases/', title: 'AI use cases for companies and individuals | Forgenbit', desc: 'Everyday problems AI can help with, from late invoices and machine breakdowns to rejected insurance claims and job searches, and what Forgenbit can build for each.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Problems AI can take off your hands</h1><p class="lead">Each one starts with a real problem and says what we can build, and what a person still decides. These are ideas we can build for you. We are a new company, so they are not past client projects.</p>
 <div class="go"><a class="btn" href="#companies">For companies</a><a class="btn line" href="#individuals">For individuals</a></div>
