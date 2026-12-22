@@ -1,489 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forgenbit | AI agents and automation for small businesses</title>
-<meta name="description" content="Forgenbit builds AI agents and automations for CA firms and small businesses in India and overseas. Fixed prices, working in days.">
+<title>Forgenbit | AI agents and automation for accounting firms and small businesses</title>
+<meta name="description" content="Forgenbit designs, builds and runs AI agents for CA firms and small businesses in India and overseas. Fixed prices, tested on your real work, with your people in control.">
+<link rel="canonical" href="https://forgenbit.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Forgenbit: Forge your AI workforce">
-<meta property="og:description" content="AI agents and automations that take repetitive work off your team. Fixed prices, working in days.">
+<meta property="og:site_name" content="Forgenbit">
+<meta property="og:title" content="Forgenbit | AI agents and automation for accounting firms and small businesses">
+<meta property="og:description" content="Forgenbit designs, builds and runs AI agents for CA firms and small businesses in India and overseas. Fixed prices, tested on your real work, with your people in control.">
 <meta property="og:url" content="https://forgenbit.com/">
+<meta property="og:image" content="https://forgenbit.com/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a0f1f">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--line:#3a2742;--ink:#fff;--soft:#d9cfe2;--rose:#ff8fa3;--dusk:#8f7aa8}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--rose)}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
-h1{font-weight:300;font-size:clamp(38px,6vw,68px);letter-spacing:-.02em}
-h2{font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.01em;max-width:20ch}
-h3{font-weight:600;font-size:20px;line-height:1.2}
-p{margin:0}
-.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18px;color:var(--soft);max-width:60ch}
-.draft{font-size:13px;color:var(--dusk)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:24px;max-width:calc(1240px + 2*max(5vw,16px));padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 20px "Inter Tight",sans-serif}
-nav ul{display:flex;gap:4px 20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
-nav ul a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0;display:inline-block}
-nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--rose);color:#1a0f1f;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--dusk)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-@media(max-width:720px){nav ul{display:none}nav .btn{margin-left:auto}}
-
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero .lead{margin:22px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero svg{width:100%;height:auto;display:block}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.pulse{animation:p 3.2s ease-in-out infinite}
-@keyframes p{50%{opacity:.35}}
-.flow{stroke-dasharray:4 10;animation:f 2.4s linear infinite}
-@keyframes f{to{stroke-dashoffset:-28}}
-
-/* figures row */
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.row div{padding:24px 20px 24px 0}
-.row b{display:block;font:300 clamp(34px,4vw,48px)/1 "Inter Tight",sans-serif;color:var(--rose);margin-bottom:8px}
-.row span{color:var(--soft);font-size:15px}
-
-/* services */
-.alt{background:var(--bg2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:40px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.grid article{background:var(--bg2);padding:28px;display:flex;flex-direction:column;gap:12px}
-.grid article p{color:var(--soft)}
-.grid svg{width:40px;height:40px}
-.grid ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px;counter-reset:s}
-.steps li{list-style:none;border-top:2px solid var(--dusk);padding-top:18px}
-.steps li:last-child{border-color:var(--rose)}
-.steps small{display:block;color:var(--rose);font-weight:600;margin-bottom:6px;font-size:14px}
-.steps p{color:var(--soft);margin-top:10px;font-size:15px}
-.steps ol,.steps{padding:0}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-/* use cases */
-.uses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:500 15px Inter,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.panel{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--bg2)}
-.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.panel li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
-.panel li i{width:10px;height:10px;border-radius:50%;background:var(--rose);margin-top:8px}
-.panel li span{color:var(--soft);display:block;font-size:15px}
-@media(max-width:860px){.uses{grid-template-columns:minmax(0,1fr)}}
-
-/* plans */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:40px}
-.plans article{border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.plans article.on{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
-.plans article.on p,.plans article.on li{color:#3a1a26}
-.plans .price{font:300 34px/1 "Inter Tight",sans-serif}
-.plans p,.plans li{color:var(--soft);font-size:15px}
-.plans ul{margin:0;padding-left:18px;display:grid;gap:6px}
-
-/* why */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:40px}
-.why p{color:var(--soft);margin-top:8px}
-
-/* contact */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
-form{display:grid;gap:16px}
-[hidden]{display:none!important}
-label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
-input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%}
-textarea{min-height:120px;resize:vertical}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#ok{display:none;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--rose)}
-dl{margin:28px 0 0;display:grid;gap:14px}
-dt{color:var(--dusk);font-size:14px}dd{margin:0}
-@media(max-width:860px){.contact .wrap,.two{grid-template-columns:minmax(0,1fr)}}
-
-.ca{background:var(--rose);color:#1a0f1f}
-.ca .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
-.ca .lead{color:#3a1a26}
-.ca ol{margin:24px 0;padding-left:22px;display:grid;gap:10px}
-.ca .offer{background:#1a0f1f;color:#fff;border-radius:18px;padding:22px;display:grid;gap:8px}
-.ca .offer b{font:300 30px/1.1 "Inter Tight",sans-serif;color:var(--rose)}
-.ca .offer span{color:var(--soft);font-size:15px}
-.ca .btn{background:#1a0f1f;color:#fff}
-.phone{background:#1a0f1f;border-radius:34px;padding:12px;box-shadow:18px 22px 0 #c24d66;max-width:340px;justify-self:center;width:100%}
-.screen{background:#efe7e9;border-radius:24px;overflow:hidden}
-.screen header{background:#2a1a31;color:#fff;padding:14px 16px;font-weight:600;font-size:15px}
-.screen header span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
-.chat{padding:14px;display:grid;gap:8px;font-size:14px;line-height:1.4}
-.chat p{max-width:85%;padding:8px 12px;border-radius:14px;background:#fff;color:#1a0f1f}
-.chat p.me{justify-self:end;background:#ffd0da}
-.chat p.file{justify-self:end;background:#ffd0da;font-weight:500}
-.chat small{display:block;color:#6b5872;font-size:13px;margin-top:2px}
-@media(max-width:860px){.ca .wrap{grid-template-columns:minmax(0,1fr)}}
-.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:24px}
-.cur button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--soft);font:600 15px Inter,sans-serif;cursor:pointer}
-.cur button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.plans small{color:var(--dusk);font-size:13px}
-.plans article.on small{color:#3a1a26}
-.tiers{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.tiers li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--line);padding-top:8px}
-.plans article.on .tiers li{border-color:#e0607a}
-footer{border-top:1px solid var(--line);color:var(--dusk);font-size:14px}
-footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer a{color:var(--soft);text-decoration:none}
-</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>forgenbit</a>
+  <nav aria-label="Main"><a href="/services/">Services</a><a href="/ca-firms/">For CA firms</a><a href="/how-we-work/">How we work</a><a href="/pricing/">Pricing</a><a href="/about/">About</a></nav>
+  <a class="btn" href="/contact/">Book a call</a>
+  <details><summary>Menu</summary><nav aria-label="Menu"><a href="/services/">Services</a><a href="/ca-firms/">For CA firms</a><a href="/how-we-work/">How we work</a><a href="/pricing/">Pricing</a><a href="/about/">About</a></nav></details>
+</div></header>
+<main id="main">
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>
-      forgenbit
-    </a>
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#ca">For CA firms</a></li>
-      <li><a href="#how">How we work</a></li>
-      <li><a href="#uses">Use cases</a></li>
-      <li><a href="#plans">Pricing</a></li>
-      <li><a href="#why">Why us</a></li>
+<section class="band dark hero"><div class="wrap">
+  <div><h1>Forge your AI workforce</h1>
+  <p class="lead">We design, build and run AI agents that take drafting, follow-ups and reporting off your team. Your people check the work and make the decisions.</p>
+  <div class="go"><a class="btn" href="/contact/?about=scan">Book a free Quick-Scan</a><a class="btn line" href="/services/">See our services</a></div></div>
+  <figure>
+<div class="desk">
+  <div class="bar"><b>Notice Reply Drafter</b><span class="state">Waiting for partner review</span></div>
+  <div class="body">
+    <div class="sheet">
+      <p><b>Subject: Response to intimation under section 143(1), AY 2026-27</b></p>
+      <p>Sir/Madam,</p>
+      <p>The intimation allows TDS credit that is lower than the amount claimed by <mark>₹18,400</mark>.</p>
+      <p>The difference relates to one deductor, whose TDS statement was filed late. The credit <mark>now appears in the assessee's Form 26AS</mark>, a copy of which is attached.</p>
+      <p>We request that the credit be allowed and the intimation be rectified under <mark>section 154</mark>.</p>
+    </div>
+    <ul class="notes">
+      <li><b>Amount matched</b>Form 26AS and Form 16A both show ₹18,400.</li>
+      <li><b>Old Act applies</b>AY 2026-27 falls under the 1961 Act, so its section numbers are kept.</li>
+      <li class="ask"><b>Please confirm</b>Has the client already filed a rectification request?</li>
     </ul>
-    <a class="btn" href="#contact">Book a call</a>
   </div>
-</nav>
+  <div class="foot" aria-hidden="true"><span>Approve draft</span><span>Send back with a note</span></div>
+</div>
+<figcaption class="under">Sample with made-up client details. The agent drafts, shows its sources and asks. A partner decides.</figcaption>
+</figure>
+</div></section>
 
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div>
-      <h1>Forge your AI workforce</h1>
-      <p class="lead">Forgenbit builds AI agents and automations that take repetitive work off your team: WhatsApp assistants, lead follow-up, client onboarding and reports. Fixed prices, working in days, for businesses in India and overseas.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Get a free AI Quick-Scan</a>
-        <a class="btn ghost" href="#services">See what we build</a>
-      </div>
-    </div>
+<section class="band tint" style="padding-block:clamp(36px,4vw,56px)"><div class="wrap"><ul class="facts">
+  <li><b>Fixed price in writing</b>You know the cost and the scope before any work starts.</li>
+  <li><b>Tested on your real work</b>At least 30 of your own examples before anything goes live.</li>
+  <li><b>A person approves</b>Agents don't pay, delete or message customers without your say.</li>
+  <li><b>Yours to keep</b>Built on your accounts and documented, so there is no lock-in.</li>
+</ul></div></section>
 
-    <svg viewBox="0 0 560 460" role="img" aria-label="Illustration: four AI agents for WhatsApp, leads, onboarding and reports connected to a central core linked to WhatsApp, Gmail, Google Drive and your CRM">
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></radialGradient>
-        <linearGradient id="core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c1"/><stop offset="1" stop-color="#e0607a"/></linearGradient>
-        <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2742"/><stop offset="1" stop-color="#2a1a31"/></linearGradient>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7aa8" stop-opacity=".25"/><stop offset="1" stop-color="#8f7aa8" stop-opacity="0"/></linearGradient>
-      </defs>
-      <!-- far grid layer -->
-      <g stroke="#8f7aa8" stroke-opacity=".12">
-        <path d="M0 360H560M0 395H560M0 430H560"/>
-        <path d="M280 330 40 460M280 330 160 460M280 330 280 460M280 330 400 460M280 330 520 460"/>
-      </g>
-      <ellipse cx="280" cy="370" rx="230" ry="46" fill="url(#floor)"/>
-      <!-- connections -->
-      <g fill="none" stroke="#8f7aa8" stroke-width="2" stroke-opacity=".6">
-        <path d="M280 220 C200 180 160 120 120 96"/>
-        <path d="M280 220 C360 180 400 120 440 96"/>
-        <path d="M280 220 C200 260 150 300 110 320"/>
-        <path d="M280 220 C360 260 410 300 450 320"/>
-      </g>
-      <g fill="none" stroke="#ff8fa3" stroke-width="2.5" class="flow">
-        <path d="M280 220 C200 180 160 120 120 96"/>
-        <path d="M280 220 C360 180 400 120 440 96"/>
-        <path d="M280 220 C200 260 150 300 110 320"/>
-        <path d="M280 220 C360 260 410 300 450 320"/>
-      </g>
-      <!-- core -->
-      <circle cx="280" cy="220" r="120" fill="url(#glow)" class="pulse"/>
-      <ellipse cx="280" cy="292" rx="70" ry="12" fill="#0d0710" opacity=".6"/>
-      <path d="M280 150 341 185v70l-61 35-61-35v-70z" fill="url(#core)"/>
-      <path d="M280 220 341 185v70l-61 35z" fill="#c24d66" opacity=".55"/>
-      <path d="M280 150 341 185 280 220 219 185z" fill="#ffd0da" opacity=".7"/>
-      <text x="280" y="232" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="15" fill="#1a0f1f">Your systems</text>
-      <!-- agent cards -->
-      <g font-family="Inter,sans-serif">
-        <g transform="translate(12 58)">
-          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
-          <circle cx="30" cy="33" r="14" fill="#ff8fa3"/><path d="M24 33h12M30 27v12" stroke="#1a0f1f" stroke-width="2.4"/>
-          <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">WhatsApp assistant</text>
-          <text x="54" y="47" font-size="12" fill="#d9cfe2">Answers customers 24/7</text>
-        </g>
-        <g transform="translate(340 58)">
-          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
-          <circle cx="30" cy="33" r="14" fill="#8f7aa8"/><path d="M22 30h16v8h-10l-4 4v-4h-2z" fill="#1a0f1f"/>
-          <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">Lead follow-up</text>
-          <text x="54" y="47" font-size="12" fill="#d9cfe2">Replies in minutes</text>
-        </g>
-        <g transform="translate(8 290)">
-          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
-          <circle cx="30" cy="33" r="14" fill="#8f7aa8"/><circle cx="30" cy="33" r="5" fill="none" stroke="#1a0f1f" stroke-width="3"/>
-          <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">Onboarding agent</text>
-          <text x="54" y="47" font-size="12" fill="#d9cfe2">Collects forms and KYC</text>
-        </g>
-        <g transform="translate(344 290)">
-          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
-          <circle cx="30" cy="33" r="14" fill="#ff8fa3"/><path d="M22 40V32M28 40V26M34 40V30M40 40V24" stroke="#1a0f1f" stroke-width="3"/>
-          <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">Reports agent</text>
-          <text x="54" y="47" font-size="12" fill="#d9cfe2">Morning owner summary</text>
-        </g>
-      </g>
-      <!-- tool chips -->
-      <g font-family="Inter,sans-serif" font-size="12" fill="#d9cfe2" text-anchor="middle">
-        <g transform="translate(150 400)"><rect x="-38" y="-14" width="76" height="28" rx="14" fill="#24152b" stroke="#3a2742"/><text y="4">CRM</text></g>
-        <g transform="translate(240 412)"><rect x="-38" y="-14" width="76" height="28" rx="14" fill="#24152b" stroke="#3a2742"/><text y="4">WhatsApp</text></g>
-        <g transform="translate(330 412)"><rect x="-38" y="-14" width="76" height="28" rx="14" fill="#24152b" stroke="#3a2742"/><text y="4">Gmail</text></g>
-        <g transform="translate(420 400)"><rect x="-38" y="-14" width="76" height="28" rx="14" fill="#24152b" stroke="#3a2742"/><text y="4">Drive</text></g>
-      </g>
-    </svg>
+<section class="band"><div class="wrap split">
+  <div><h2>Five services, each with one clear result</h2><p class="lead">Start with the job that costs your team the most time. Add the next one when the first is paying off.</p></div>
+  <ul class="index"><li><a href="/services/#whatsapp"><h3>WhatsApp AI Assistant</h3><p>Answers questions, books appointments and captures leads on WhatsApp, then hands tricky chats to a person.</p><span class="cost"><span class="inr">From ₹39,999</span><span class="usd">On request</span></span></a></li><li><a href="/services/#leads"><h3>Lead Follow&#8209;up Automation</h3><p>Collects enquiries from every channel, replies within minutes and keeps following up.</p><span class="cost"><span class="inr">From ₹24,999</span><span class="usd">From $750</span></span></a></li><li><a href="/services/#onboarding"><h3>Client Onboarding Automation</h3><p>Forms, KYC documents, engagement letters and welcome packs, prepared and tracked for you.</p><span class="cost"><span class="inr">Quoted after a Quick-Scan</span><span class="usd">Quoted after a Quick-Scan</span></span></a></li><li><a href="/services/#reports"><h3>Reports on Autopilot</h3><p>Pulls numbers from your tools into a daily or weekly report with a short written summary.</p><span class="cost"><span class="inr">From ₹24,999</span><span class="usd">From $750</span></span></a></li><li><a href="/services/#agent"><h3>Custom AI Agent</h3><p>A purpose-built agent for one internal job, such as quotations, support triage or staff questions.</p><span class="cost"><span class="inr">From ₹75,000</span><span class="usd">From $2,500</span></span></a></li></ul>
+</div></section>
+
+<section class="band dark"><div class="wrap split">
+  <div><h2>CA AI Office, for the work your practice software doesn't do</h2>
+  <p class="lead">Practice software handles filing and reminders. The drafting still lands on the partners. CA AI Office gives firms with 2 to 20 staff a set of assistants for that work, and someone to keep improving them.</p>
+  <div class="go"><a class="btn" href="/ca-firms/">See CA AI Office</a></div></div>
+  <dl class="defs">
+    <div><dt>Notice Reply Drafter</dt><dd>First drafts of replies to tax notices, with sources, for a partner to review.</dd></div>
+    <div><dt>New Act Navigator</dt><dd>Finds where an old Income Tax Act section sits in the new Act, and what changed.</dd></div>
+    <div><dt>Client Communication Writer</dt><dd>Letters, reminders and explanations in your firm's own style, in English or Hindi.</dd></div>
+    <div><dt>Audit and Report Helper</dt><dd>Working-paper notes, checklists and report narratives from the firm's own data.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What the work looks like</h2><p class="lead">Two samples of what lands with your customers and on your desk.</p>
+  <div class="split even" style="margin-top:44px;align-items:start"><figure><div class="panel"><header>WhatsApp assistant <span>Coaching institute</span></header><div class="in chat">
+<p>Hi, is there a weekend batch for class 11 physics?</p>
+<p class="us">Yes. Saturday and Sunday, 10 am to 12 noon, starting 9 January. Would you like a free demo class first?</p>
+<p>Yes please. Also can I pay the fees in 3 parts?</p>
+<p class="us">I've booked you for a demo on Saturday at 10 am. For the fee plan, I'm asking our office to message you here.</p>
+<p class="sys">Handed to the office: fee instalments need a person's approval</p>
+</div></div><figcaption>Sample conversation. The assistant answers what it knows and passes on what it shouldn't decide.</figcaption></figure><figure><div class="panel"><header>Monday summary <span>Sent to the owner at 8:30 am</span></header><div class="in">
+<div class="kpis"><div><b>42</b><span>new leads</span></div><div><b>₹3.1 lakh</b><span>collected</span></div><div><b>₹86,000</b><span>overdue</span></div></div>
+<div class="bars" role="img" aria-label="Leads by source: website 18, IndiaMART 14, referrals 10">
+<div><span>Website</span><i style="width:100%"></i><span>18</span></div><div><span>IndiaMART</span><i style="width:78%"></i><span>14</span></div><div><span>Referrals</span><i style="width:56%"></i><span>10</span></div></div>
+<p class="say">Two invoices make up most of the overdue amount. Both are more than 30 days late, so they may need a call from you this week.</p>
+</div></div><figcaption>Sample report with made-up figures.</figcaption></figure></div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <h2>From first call to a working agent</h2>
+  <ol class="path">
+    <li><span class="when">2 days, free</span><h3>Quick-Scan</h3><p>A 30-minute call, then a one-page list of three ideas for your business.</p></li>
+    <li><span class="when">1 week, optional</span><h3>Opportunity Review</h3><p>A closer look at your processes, with savings estimates and a 90-day plan.</p></li>
+    <li><span class="when">5 days to 4 weeks</span><h3>Build and test</h3><p>One fixed-scope automation or agent, tested on your real examples.</p></li>
+    <li><span class="when">Every month</span><h3>Run and improve</h3><p>We monitor it, fix it and report what it did for you.</p></li>
+  </ol>
+  <p style="margin-top:36px"><a class="more" href="/how-we-work/">How we build, test and protect your data</a></p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <h2>You work with the founder, directly</h2>
+  <div><p class="lead" style="margin-top:0">Forgenbit is founded and led by Gyan. The person on your first call is the person responsible for your project. We run our own research, drafting and reporting on AI agents too, with Gyan approving what goes out, so we use the same approach we recommend.</p>
+  <p style="margin-top:22px"><a class="more" href="/about/">About Forgenbit</a></p></div>
+</div></section>
+<section class="band dark close"><div class="wrap"><div><h2>Bring us one job your team is tired of doing</h2><p class="lead">We will tell you whether AI is a good fit, what it would cost and what to try first. If it isn’t a fit, we will say so.</p></div><div class="go"><a class="btn" href="/contact/?about=scan">Book a free Quick-Scan</a></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="g">
+    <div><a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>forgenbit</a><p>AI agents and automations, designed, built and run for accounting firms and small businesses. Based in India, working with clients in India and overseas.</p></div>
+    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
+    <div><h3>Company</h3><a href="/about/">About</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
+    <div><h3>Contact</h3><a href="mailto:hello@forgenbit.com">hello@forgenbit.com</a><br><a href="/contact/">Send an enquiry</a></div>
   </div>
-</header>
-
-<section class="band" aria-label="What we focus on" style="padding-top:0">
-  <div class="wrap row">
-    <div><b>5 to 7 days</b><span>for a first automation, at a fixed price</span></div>
-    <div><b>Your accounts</b><span>built on WhatsApp, Google Workspace, Zoho and the tools you already use</span></div>
-    <div><b>Human in the loop</b><span>people approve the actions that matter</span></div>
-    <div><b>Measured</b><span>every build has a target: hours saved, cost or speed</span></div>
-  </div>
-</section>
-
-<section class="band alt" id="services">
-  <div class="wrap">
-    <h2>Five services, each with one clear result</h2>
-    <p class="lead" style="margin-top:18px">Start with a free Quick-Scan, or bring a process you already know is slow. We take it from idea to something your team uses every day, then keep it running.</p>
-    <div class="grid" id="svc"></div>
-      </div>
-</section>
-
-<section class="band ca" id="ca">
-  <div class="wrap">
-    <div>
-      <h2>CA AI Office: AI assistants for the work your practice software doesn't do</h2>
-      <p class="lead" style="margin-top:18px">For CA firms with 2 to 20 staff. We set up and run a private AI workspace for your firm, with assistants trained on how you work, and keep improving it every month. It works alongside the practice and accounting software you already use.</p>
-      <ol>
-        <li><b>Notice Reply Drafter:</b> first drafts of replies to tax notices, in your firm's style, for a partner to review.</li>
-        <li><b>New Act Navigator:</b> maps old Income Tax Act sections to the new Act in force since 1 April 2026.</li>
-        <li><b>Client Communication Writer:</b> client letters, reminders and explanations in plain language.</li>
-        <li><b>Audit and Report Helper:</b> drafts audit notes and report narratives from your working papers.</li>
-        <li>A template library, staff training and 2 hours a month of custom automation.</li>
-      </ol>
-      <div class="offer">
-        <b>Founding offer for the first 5 firms</b>
-        <span>Free setup and ₹2,999 a month for the first 3 months, in return for a short case study. Standard price ₹9,999 setup + ₹4,999 a month, 3-month minimum. Prices plus GST. Bookkeeping firms outside India: Practice AI Office, $499 setup + $249 a month.</span>
-      </div>
-      <p style="margin-top:20px"><a class="btn" href="#contact">Book a CA AI Office demo</a></p>
-    </div>
-    <div class="phone" role="img" aria-label="Example of the Notice Reply Drafter assistant preparing a draft reply for a partner to review">
-      <div class="screen">
-        <header>CA AI Office<span>Notice Reply Drafter</span></header>
-        <div class="chat">
-          <p class="me">Draft a reply to this intimation about a TDS credit mismatch. Client's 26AS and Form 16 attached.<small>10:12 AM</small></p>
-          <p class="file">Intimation_AY2026-27.pdf<small>10:12 AM</small></p>
-          <p>Draft ready in the firm's format. The mismatch is ₹18,400 from one deductor; I've listed the supporting documents and noted where the client must confirm figures.<small>10:13 AM</small></p>
-          <p>I've also mapped the old section references in the notice to the new Act. Two need a partner's check.<small>10:13 AM</small></p>
-          <p class="me">Thanks, I'll review and send.<small>10:20 AM</small></p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap"><p class="draft" style="color:#3a1a26;margin-top:16px">Sample conversation with made-up figures. A partner reviews every draft before it goes out.</p></div>
-</section>
-
-<section class="band" id="how">
-  <div class="wrap">
-    <h2>A short path from idea to agents in production</h2>
-    <ol class="steps" id="steps"></ol>
-  </div>
-</section>
-
-<section class="band alt" id="uses">
-  <div class="wrap uses">
-    <div>
-      <h2>Where agents earn their keep</h2>
-      <p class="lead" style="margin-top:18px">Most of the value sits in repetitive, rules-heavy work that crosses several tools. Pick a team to see typical starting points.</p>
-      <div class="tabs" role="tablist" id="tabs"></div>
-    </div>
-    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="band" id="plans">
-  <div class="wrap">
-    <h2>Clear, fixed prices before we start</h2>
-    <div class="cur" role="group" aria-label="Currency">
-      <button id="cur-inr" data-c="inr" aria-pressed="true">₹ India</button>
-      <button id="cur-usd" data-c="usd" aria-pressed="false">$ Overseas</button>
-    </div>
-    <div class="plans" id="plan"></div>
-    <p class="draft" style="margin-top:14px" id="terms"></p>
-  </div>
-</section>
-
-<section class="band alt" id="why">
-  <div class="wrap">
-    <h2>Why work with Forgenbit</h2>
-    <div class="why" id="whys"></div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Tell us about the work you want off your plate</h2>
-      <p class="lead" style="margin-top:18px">Share a process or a goal. We reply within two working days with first ideas and whether a pilot makes sense.</p>
-      <dl>
-        <div id="mail" hidden><dt>Email</dt><dd><a id="maillink"></a></dd></div>
-        <dt>Based in</dt><dd>India, working with clients in India and overseas</dd>
-      </dl>
-    </div>
-    <div>
-      <p class="lead" id="soon">Enquiries open here shortly.</p>
-      <form id="f" novalidate hidden>
-        <div class="two">
-          <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
-          <label for="email">Work email<input id="email" name="email" type="email" autocomplete="email" required></label>
-        </div>
-        <div class="two">
-          <label for="company">Company<input id="company" name="company" autocomplete="organization"></label>
-          <label for="size">Team size
-            <select id="size" name="size">
-              <option>1 to 10</option><option>11 to 50</option><option>51 to 250</option><option>251 to 1,000</option><option>More than 1,000</option>
-            </select>
-          </label>
-        </div>
-        <label for="interest">Interested in
-          <select id="interest" name="interest">
-            <option>Free AI Quick-Scan</option><option>CA AI Office</option><option>WhatsApp AI Assistant</option><option>Lead follow-up automation</option><option>Client onboarding automation</option><option>Reports and dashboards</option><option>Custom AI agent</option><option>Managed agents</option><option>Not sure yet</option>
-          </select>
-        </label>
-        <label for="msg">What would you like to automate?<textarea id="msg" name="msg"></textarea></label>
-        <button class="btn" type="submit" style="justify-self:start">Send enquiry</button>
-        <p id="ok" role="status"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer class="band" style="padding-block:28px">
-  <div class="wrap">
-    <a class="logo" href="#top" style="font-size:17px">
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/></svg>
-      forgenbit
-    </a>
-    <span>Forge your AI workforce</span>
-    <span><a href="#services">Services</a> · <a href="#ca">CA firms</a> · <a href="#plans">Pricing</a> · <a href="#contact">Contact</a></span>
-    <span>© 2026 Forgenbit</span>
-  </div>
-</footer>
-
-<script>
-{
-  const ico = {
-    review:'<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="11" fill="none" stroke="#ff8fa3" stroke-width="3"/><path d="M25 25l9 9" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/></svg>',
-    auto:'<svg viewBox="0 0 40 40"><path d="M6 12h20l-5-5M34 28H14l5 5" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    agent:'<svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="22" rx="7" fill="#ff8fa3"/><circle cx="15" cy="22" r="3" fill="#24152b"/><circle cx="25" cy="22" r="3" fill="#24152b"/><path d="M20 4v7" stroke="#ff8fa3" stroke-width="3"/></svg>',
-    run:'<svg viewBox="0 0 40 40"><path d="M5 22h7l4-10 8 18 4-8h7" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  };
-  ico.wa='<svg viewBox="0 0 40 40"><path d="M8 32l2-7a13 13 0 1 1 5 5z" fill="#ff8fa3"/><path d="M15 17c1 4 4 7 8 8" stroke="#24152b" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';
-  ico.doc='<svg viewBox="0 0 40 40"><path d="M10 4h14l8 8v24H10z" fill="#ff8fa3"/><path d="M15 20h12M15 26h12M15 14h6" stroke="#24152b" stroke-width="2.5"/></svg>';
-  const svc = [
-    ['wa','WhatsApp AI Assistant','Answers customer questions, captures leads, books appointments and sends reminders on WhatsApp, and hands tricky chats to a person.',['Official WhatsApp Business API','Connected to your sheet or CRM','For clinic admin, coaching, real estate, D2C and local services']],
-    ['auto','Lead Follow-up Automation','Captures leads from your website, ads, IndiaMART, JustDial and email, replies in minutes and follows up automatically.',['Every lead logged in a CRM or sheet','Instant first reply','For real estate, education and B2B sellers']],
-    ['doc','Client Onboarding Automation','Intake forms, KYC document collection, engagement letters and welcome packs, generated and tracked automatically.',['Every step tracked in one place','Reminders until forms are complete','For professional firms and agencies']],
-    ['run','Reports on Autopilot','Pulls data from your tools into a daily or weekly report, with a short AI summary sent to the owner.',['Sales, collections and operations','Delivered on WhatsApp or email','For owners of any small business']],
-    ['agent','Custom AI Agent','A bespoke agent for one internal job, such as support triage, quotation drafting or an internal knowledge assistant.',['Grounded in your own documents','Clear limits and approvals','Logs for every action']]
-  ];
-  document.getElementById('svc').innerHTML = svc.map(([i,t,d,l])=>`<article>${ico[i]}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-
-  const steps = [
-    ['2 days, free','Quick-Scan','A 30-minute call and a one-page list of three automation ideas for your business.'],
-    ['1 week','Opportunity Review','A walkthrough of your processes, ranked ideas with savings estimates and a 90-day plan.'],
-    ['5 days to 4 weeks','Build','A fixed-scope automation or agent on your own accounts, tested on real examples.'],
-    ['Monthly','Run and grow','We monitor, fix and improve it, and add the next automation where it pays off.']
-  ];
-  document.getElementById('steps').innerHTML = steps.map(([w,t,d])=>`<li><small>${w}</small><h3>${t}</h3><p>${d}</p></li>`).join('');
-
-  const uses = {
-    'CA firms':[['Notice replies','First drafts of replies to tax notices for a partner to review.'],['New Act mapping','Old Income Tax Act sections mapped to the new Act.'],['Client letters','Clear explanations and reminders written in your firm\'s voice.']],
-    Sales:[['Lead capture','Pulls leads from ads, IndiaMART, JustDial and your website into one sheet or CRM.'],['Instant reply','Answers new enquiries on WhatsApp within minutes.'],['Follow-ups','Sends reminders until a lead books or says no.']],
-    Support:[['WhatsApp answers','Handles common questions day and night from your FAQ.'],['Bookings and reminders','Books appointments and cuts no-shows.'],['Hand-off','Passes tricky chats to a person with the full history.']],
-    Finance:[['Month-end summary','Pulls the numbers into a short summary for the owner.'],['Payment reminders','Chases overdue invoices politely and on time.'],['Collections report','A weekly view of what is owed and by whom.']],
-    Owners:[['Daily summary','Sales, leads and collections in one WhatsApp message each morning.'],['Internal assistant','Staff ask questions of your SOPs and policies.'],['Quotation drafts','First drafts of quotes from a short brief.']]
-  };
-  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
-  const show = k => {
-    tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.k===k));
-    panel.innerHTML = `<h3 style="margin-bottom:20px">${k}</h3><ul>${uses[k].map(([t,d])=>`<li><i></i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>`;
-  };
-  tabs.innerHTML = Object.keys(uses).map((k,i)=>`<button role="tab" id="tab-${i}" data-k="${k}" aria-selected="false">${k}</button>`).join('');
-  tabs.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) show(b.dataset.k); });
-  show('CA firms');
-
-  // [title, inr price, usd price, note, items, highlighted]
-  const plans = [
-    [['CA AI Office','Practice AI Office'],'₹4,999/mo','$249/mo',['Plus ₹9,999 setup, 3-month minimum. Founding firms: free setup and ₹2,999/mo for 3 months.','Plus $499 setup. For bookkeeping and accounting practices outside India.'],['4 firm-specific AI assistants','Template library and staff training','2 hours a month of custom automation'],true],
-    ['Opportunity Review','₹14,999','$499','One week. Credited in full against any project within 60 days.',['Process walkthrough','Ranked ideas with savings estimates','90-day plan'],false],
-    ['Quick Automation','From ₹24,999','From $750','One workflow, live in 5 to 7 days.',['Leads to CRM with instant reply','Or a daily sales report','Built in n8n, Make or Zapier'],false],
-    ['WhatsApp AI Assistant','From ₹39,999','On request','Live in 7 to 10 days.',['WhatsApp Business API','Up to 30 FAQs','Hand-off to a person'],false],
-    ['Pilot Project','From ₹75,000','From $2,500','One AI agent or 3 to 5 connected workflows in 3 to 4 weeks.',['Success measures agreed up front','Training for your team','First month of Managed Agents free'],false]
-  ];
-  const tiers = {inr:[['Basic','₹4,999'],['Standard','₹12,999'],['Pro','₹29,999']],usd:[['Basic','$299'],['Standard','$699'],['Pro','$1,499']]};
-  const terms = {inr:'Prices in rupees, plus GST. WhatsApp message fees, AI usage and software subscriptions are paid on your own accounts.',
-                 usd:'Prices in US dollars. Message fees, AI usage and software subscriptions are paid on your own accounts.'};
-  const planEl = document.getElementById('plan'), cur = document.querySelector('.cur');
-  const draw = c => {
-    cur.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===c));
-    planEl.innerHTML = plans.map(([t,inr,usd,d,l,on])=>`<article class="${on?'on':''}"><h3>${Array.isArray(t)?t[c==='inr'?0:1]:t}</h3><div class="price">${c==='inr'?inr:usd}</div><p>${Array.isArray(d)?d[c==='inr'?0:1]:d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')
-      + `<article><h3>Managed Agents</h3><p>Monitoring, fixes and monthly improvements for what we build. 3-month minimum.</p><ul class="tiers">${tiers[c].map(([n,p])=>`<li><span>${n}</span><b>${p}/mo</b></li>`).join('')}</ul><small>Standard covers up to 4 workflows or 2 agents.</small></article>`;
-    document.getElementById('terms').textContent = terms[c];
-    try{localStorage.setItem('fb-cur',c)}catch(e){}
-  };
-  cur.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) draw(b.dataset.c); });
-  let c0='inr'; try{ if(localStorage.getItem('fb-cur')==='usd') c0='usd'; }catch(e){}
-  draw(c0);
-
-  const whys = [
-    ['Fixed price, fixed scope','You see the price and what is included before we start. Changes are quoted in writing.'],
-    ['Built to be trusted','Clear limits, approvals and logs. Your data stays in your own accounts.'],
-    ['No lock-in','We build on your accounts and document everything, so you can run it without us.'],
-    ['We run on agents too','Forgenbit is a lean, agent-assisted company, so we know first-hand what works.']
-  ];
-  document.getElementById('whys').innerHTML = whys.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-  // Where enquiries go. Leave empty to hide the form and the email address.
-  const ENQUIRY_EMAIL = 'hello@forgenbit.com';
-  const f = document.getElementById('f'), ok = document.getElementById('ok');
-  if(ENQUIRY_EMAIL){
-    const a = document.getElementById('maillink');
-    a.href = 'mailto:' + ENQUIRY_EMAIL; a.textContent = ENQUIRY_EMAIL;
-    document.getElementById('mail').hidden = false;
-    f.hidden = false;
-    document.getElementById('soon').hidden = true;
-  }
-  f.addEventListener('submit', e=>{
-    e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    ok.style.display = 'block';
-    if(!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))){ ok.textContent = 'Please add your name and a valid work email.'; return; }
-    const body = `Name: ${v('name')}\nEmail: ${v('email')}\nCompany: ${v('company')}\nTeam size: ${v('size')}\nInterested in: ${v('interest')}\n\n${v('msg')}`;
-    location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent('Enquiry: ' + v('interest'))}&body=${encodeURIComponent(body)}`;
-    ok.textContent = `Your email app should open with the message ready to send. If it doesn't, write to ${ENQUIRY_EMAIL}.`;
-  });
-}
-</script>
+  <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span></div>
+</div></footer>
+<script src="/assets/site.js"></script>
 </body>
 </html>

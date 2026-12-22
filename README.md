@@ -1,6 +1,10 @@
 # forgenbit.com
 
-The Forgenbit company website: one static page (`index.html`), hosted on GitHub Pages. There is no build step.
+The Forgenbit company website: static pages hosted on GitHub Pages.
 
-- **Enquiries email:** set `ENQUIRY_EMAIL` near the end of `index.html`. The form opens the visitor's email app with the message filled in. If the address is empty, the page hides the form and the email address.
+- **Edit text:** change `src/pages.mjs`, run `node src/build.mjs`, and commit the rebuilt HTML files. Don't edit the HTML directly.
+- **Header, footer and page tags:** `src/build.mjs`. **Styles:** `assets/site.css`. **Behaviour:** `assets/site.js`.
+- **Enquiries email:** `EMAIL` at the top of `src/pages.mjs`. The contact form opens the visitor's email app with the message filled in.
 - **Preview locally:** `python3 -m http.server`, then open http://localhost:8000.
+
+Fonts: Inter and Inter Tight, under the SIL Open Font License (`assets/fonts/LICENSE-Inter.txt`).

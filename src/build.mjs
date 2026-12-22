@@ -1,0 +1,66 @@
+// Builds the site's HTML pages from src/pages.mjs. Run: node src/build.mjs
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pages, EMAIL } from './pages.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://forgenbit.com';
+const nav = [['/services/', 'Services'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
+const mark = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>';
+const links = path => nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+
+const layout = ({ path, title, desc, body, noindex }) => `<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${path}">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forgenbit">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">${mark}forgenbit</a>
+  <nav aria-label="Main">${links(path)}</nav>
+  <a class="btn" href="/contact/">Book a call</a>
+  <details><summary>Menu</summary><nav aria-label="Menu">${links(path)}</nav></details>
+</div></header>
+<main id="main">
+${body}
+</main>
+<footer class="site"><div class="wrap">
+  <div class="g">
+    <div><a class="logo" href="/">${mark}forgenbit</a><p>AI agents and automations, designed, built and run for accounting firms and small businesses. Based in India, working with clients in India and overseas.</p></div>
+    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
+    <div><h3>Company</h3><a href="/about/">About</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
+    <div><h3>Contact</h3><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/contact/">Send an enquiry</a></div>
+  </div>
+  <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span></div>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+`;
+
+for (const p of pages) {
+  const file = join(root, p.file ?? join(p.path, 'index.html'));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, layout(p));
+}
+const listed = pages.filter(p => !p.noindex);
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `  <url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built ${pages.length} pages`);

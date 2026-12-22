@@ -1,0 +1,327 @@
+export const EMAIL = 'hello@forgenbit.com';
+
+const money = (inr, usd) => `<span class="inr">${inr}</span><span class="usd">${usd}</span>`;
+const ticks = a => `<ul class="ticks">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const faq = a => `<div class="faq">${a.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div>`;
+const curSwitch = `<div class="cur" role="group" aria-label="Currency"><button type="button" data-c="inr" aria-pressed="true">₹ India</button><button type="button" data-c="usd" aria-pressed="false">$ Overseas</button></div>`;
+const close = (h, p, about = 'scan', label = 'Book a free Quick-Scan') => `<section class="band dark close"><div class="wrap"><div><h2>${h}</h2><p class="lead">${p}</p></div><div class="go"><a class="btn" href="/contact/?about=${about}">${label}</a></div></div></section>`;
+
+/* ---------- sample work ---------- */
+const desk = `<figure>
+<div class="desk">
+  <div class="bar"><b>Notice Reply Drafter</b><span class="state">Waiting for partner review</span></div>
+  <div class="body">
+    <div class="sheet">
+      <p><b>Subject: Response to intimation under section 143(1), AY 2026-27</b></p>
+      <p>Sir/Madam,</p>
+      <p>The intimation allows TDS credit that is lower than the amount claimed by <mark>₹18,400</mark>.</p>
+      <p>The difference relates to one deductor, whose TDS statement was filed late. The credit <mark>now appears in the assessee's Form 26AS</mark>, a copy of which is attached.</p>
+      <p>We request that the credit be allowed and the intimation be rectified under <mark>section 154</mark>.</p>
+    </div>
+    <ul class="notes">
+      <li><b>Amount matched</b>Form 26AS and Form 16A both show ₹18,400.</li>
+      <li><b>Old Act applies</b>AY 2026-27 falls under the 1961 Act, so its section numbers are kept.</li>
+      <li class="ask"><b>Please confirm</b>Has the client already filed a rectification request?</li>
+    </ul>
+  </div>
+  <div class="foot" aria-hidden="true"><span>Approve draft</span><span>Send back with a note</span></div>
+</div>
+<figcaption class="under">Sample with made-up client details. The agent drafts, shows its sources and asks. A partner decides.</figcaption>
+</figure>`;
+
+const chat = `<figure><div class="panel"><header>WhatsApp assistant <span>Coaching institute</span></header><div class="in chat">
+<p>Hi, is there a weekend batch for class 11 physics?</p>
+<p class="us">Yes. Saturday and Sunday, 10 am to 12 noon, starting 9 January. Would you like a free demo class first?</p>
+<p>Yes please. Also can I pay the fees in 3 parts?</p>
+<p class="us">I've booked you for a demo on Saturday at 10 am. For the fee plan, I'm asking our office to message you here.</p>
+<p class="sys">Handed to the office: fee instalments need a person's approval</p>
+</div></div><figcaption>Sample conversation. The assistant answers what it knows and passes on what it shouldn't decide.</figcaption></figure>`;
+
+const report = `<figure><div class="panel"><header>Monday summary <span>Sent to the owner at 8:30 am</span></header><div class="in">
+<div class="kpis"><div><b>42</b><span>new leads</span></div><div><b>₹3.1 lakh</b><span>collected</span></div><div><b>₹86,000</b><span>overdue</span></div></div>
+<div class="bars" role="img" aria-label="Leads by source: website 18, IndiaMART 14, referrals 10">
+<div><span>Website</span><i style="width:100%"></i><span>18</span></div><div><span>IndiaMART</span><i style="width:78%"></i><span>14</span></div><div><span>Referrals</span><i style="width:56%"></i><span>10</span></div></div>
+<p class="say">Two invoices make up most of the overdue amount. Both are more than 30 days late, so they may need a call from you this week.</p>
+</div></div><figcaption>Sample report with made-up figures.</figcaption></figure>`;
+
+const leads = `<figure><div class="panel"><header>Lead log <span>Property agency</span></header><div class="in"><ul class="track">
+<li><span>11:02 Enquiry arrives from IndiaMART</span><b>Logged</b></li>
+<li><span>11:03 First reply with two matching flats</span><b>Sent</b></li>
+<li><span>Next day: follow-up, no answer yet</span><b>Sent</b></li>
+<li><span>Day 3: asks for a site visit on Sunday</span><b>Booked</b></li>
+<li><span>Asks for a lower price</span><b class="w">With sales team</b></li>
+</ul></div></div><figcaption>Sample log. Every step is recorded in your own CRM or sheet.</figcaption></figure>`;
+
+const onboard = `<figure><div class="panel"><header>New client checklist <span>Consulting firm</span></header><div class="in"><ul class="track">
+<li><span>Intake form</span><b>Complete</b></li><li><span>PAN and address proof</span><b>Received</b></li><li><span>GST certificate</span><b class="w">Reminder sent</b></li><li><span>Engagement letter</span><b>Drafted for review</b></li><li><span>Welcome pack</span><b class="w">Waits for signature</b></li>
+</ul></div></div><figcaption>Sample checklist for a new client.</figcaption></figure>`;
+
+const agent = `<figure><div class="panel"><header>Quotation agent <span>Draft for approval</span></header><div class="in chat" style="background:#fff">
+<p class="us">Quote for Mehta Interiors: 40 office chairs, delivery to Pune, usual terms.</p>
+<p style="background:var(--tint)">Draft ready. I used the current price list and your standard 30-day terms. Freight to Pune isn't in the rate card, so I left that line blank for you.</p>
+<p class="sys">Sources: price list, terms template, rate card. Nothing is sent until you approve it.</p>
+</div></div><figcaption>Sample exchange with a made-up customer.</figcaption></figure>`;
+
+/* ---------- services ---------- */
+const services = [
+  { id: 'whatsapp', name: 'WhatsApp AI Assistant', short: 'Answers questions, books appointments and captures leads on WhatsApp, then hands tricky chats to a person.', inr: 'From ₹39,999', usd: 'On request', time: '7 to 10 days',
+    long: 'Your customers already message you on WhatsApp. The assistant replies from your own FAQs and price list at any hour, books people in, and passes anything sensitive to your team with the full conversation.',
+    list: ['Built on the official WhatsApp Business API', 'Answers up to 30 of your real customer questions', 'Connected to your sheet, calendar or CRM', 'Suits coaching, real estate, D2C and local services'], fig: chat },
+  { id: 'leads', name: 'Lead Follow&#8209;up Automation', short: 'Collects enquiries from every channel, replies within minutes and keeps following up.', inr: 'From ₹24,999', usd: 'From $750', time: '5 to 7 days',
+    long: 'Enquiries from your website, ads, IndiaMART, JustDial and email land in one place. Each gets a quick first reply and polite follow-ups until they book, say no or need a person.',
+    list: ['One list of leads instead of five inboxes', 'First reply in minutes, day or night', 'Follow-ups stop as soon as someone answers', 'Suits real estate, education and B2B sellers'], fig: leads },
+  { id: 'onboarding', name: 'Client Onboarding Automation', short: 'Forms, KYC documents, engagement letters and welcome packs, prepared and tracked for you.', inr: 'Quoted after a Quick-Scan', usd: 'Quoted after a Quick-Scan', time: 'Agreed in the scope',
+    long: 'A new client should not mean a week of emails. The automation sends the intake form, collects documents, drafts the engagement letter for review and shows you what is still missing.',
+    list: ['Reminders until each item arrives', 'Letters drafted from your own templates', 'Files saved in your own Drive or folder', 'Suits professional firms and agencies'], fig: onboard },
+  { id: 'reports', name: 'Reports on Autopilot', short: 'Pulls numbers from your tools into a daily or weekly report with a short written summary.', inr: 'From ₹24,999', usd: 'From $750', time: '5 to 7 days',
+    long: 'The report you mean to make every Monday, made every Monday. It gathers sales, leads and collections from the tools you use and says in two sentences what needs your attention.',
+    list: ['Delivered on WhatsApp or email', 'The same definitions every time, agreed with you', 'Links back to the source figures', 'Suits any owner who works from several tools'], fig: report },
+  { id: 'agent', name: 'Custom AI Agent', short: 'A purpose-built agent for one internal job, such as quotations, support triage or staff questions.', inr: 'From ₹75,000', usd: 'From $2,500', time: '3 to 4 weeks',
+    long: 'When the job needs judgement across several steps, we build an agent for it. It works from your documents, follows limits you set and logs what it did, so you can check it like you would a new colleague.',
+    list: ['Success measures agreed before we build', 'Clear rules on what needs approval', 'Training for the people who will use it', 'First month of Managed Agents included'], fig: agent },
+];
+
+const phases = [
+  ['Find', 'We map the process as it really happens, collect examples and agree how success will be measured.', 'Process map and written measures'],
+  ['Outline', 'We design the agent: which tools it uses, what it may do alone, and where it must stop and ask.', 'Solution design for your approval'],
+  ['Realise', 'We build it in a test environment, away from live customers and live data.', 'Working system and a set of test cases'],
+  ['Guard', 'We test it on at least 30 real examples, plus awkward cases and attempts to trick it. You test it too.', 'Test report and your sign-off'],
+  ['Evolve', 'It starts in draft mode for a week, with a person approving each action. Then we monitor and improve it.', 'Monthly report on results and fixes'],
+];
+
+const sections = [['80C', '123', 'Deduction for investments and payments'], ['80D', '126', 'Health insurance premiums'], ['139', '263', 'Return of income'], ['142', '268', 'Inquiry before assessment'], ['143', '270', 'Processing of return and assessment'], ['154', '287', 'Rectification of mistake'], ['44AB', '63', 'Tax audit'], ['44AD', '58', 'Presumptive taxation']];
+
+/* ---------- pages ---------- */
+export const pages = [
+{ path: '/', title: 'Forgenbit | AI agents and automation for accounting firms and small businesses',
+  desc: 'Forgenbit designs, builds and runs AI agents for CA firms and small businesses in India and overseas. Fixed prices, tested on your real work, with your people in control.',
+  body: `
+<section class="band dark hero"><div class="wrap">
+  <div><h1>Forge your AI workforce</h1>
+  <p class="lead">We design, build and run AI agents that take drafting, follow-ups and reporting off your team. Your people check the work and make the decisions.</p>
+  <div class="go"><a class="btn" href="/contact/?about=scan">Book a free Quick-Scan</a><a class="btn line" href="/services/">See our services</a></div></div>
+  ${desk}
+</div></section>
+
+<section class="band tint" style="padding-block:clamp(36px,4vw,56px)"><div class="wrap"><ul class="facts">
+  <li><b>Fixed price in writing</b>You know the cost and the scope before any work starts.</li>
+  <li><b>Tested on your real work</b>At least 30 of your own examples before anything goes live.</li>
+  <li><b>A person approves</b>Agents don't pay, delete or message customers without your say.</li>
+  <li><b>Yours to keep</b>Built on your accounts and documented, so there is no lock-in.</li>
+</ul></div></section>
+
+<section class="band"><div class="wrap split">
+  <div><h2>Five services, each with one clear result</h2><p class="lead">Start with the job that costs your team the most time. Add the next one when the first is paying off.</p></div>
+  <ul class="index">${services.map(s => `<li><a href="/services/#${s.id}"><h3>${s.name}</h3><p>${s.short}</p><span class="cost">${money(s.inr, s.usd)}</span></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="band dark"><div class="wrap split">
+  <div><h2>CA AI Office, for the work your practice software doesn't do</h2>
+  <p class="lead">Practice software handles filing and reminders. The drafting still lands on the partners. CA AI Office gives firms with 2 to 20 staff a set of assistants for that work, and someone to keep improving them.</p>
+  <div class="go"><a class="btn" href="/ca-firms/">See CA AI Office</a></div></div>
+  <dl class="defs">
+    <div><dt>Notice Reply Drafter</dt><dd>First drafts of replies to tax notices, with sources, for a partner to review.</dd></div>
+    <div><dt>New Act Navigator</dt><dd>Finds where an old Income Tax Act section sits in the new Act, and what changed.</dd></div>
+    <div><dt>Client Communication Writer</dt><dd>Letters, reminders and explanations in your firm's own style, in English or Hindi.</dd></div>
+    <div><dt>Audit and Report Helper</dt><dd>Working-paper notes, checklists and report narratives from the firm's own data.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What the work looks like</h2><p class="lead">Two samples of what lands with your customers and on your desk.</p>
+  <div class="split even" style="margin-top:44px;align-items:start">${chat}${report}</div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <h2>From first call to a working agent</h2>
+  <ol class="path">
+    <li><span class="when">2 days, free</span><h3>Quick-Scan</h3><p>A 30-minute call, then a one-page list of three ideas for your business.</p></li>
+    <li><span class="when">1 week, optional</span><h3>Opportunity Review</h3><p>A closer look at your processes, with savings estimates and a 90-day plan.</p></li>
+    <li><span class="when">5 days to 4 weeks</span><h3>Build and test</h3><p>One fixed-scope automation or agent, tested on your real examples.</p></li>
+    <li><span class="when">Every month</span><h3>Run and improve</h3><p>We monitor it, fix it and report what it did for you.</p></li>
+  </ol>
+  <p style="margin-top:36px"><a class="more" href="/how-we-work/">How we build, test and protect your data</a></p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <h2>You work with the founder, directly</h2>
+  <div><p class="lead" style="margin-top:0">Forgenbit is founded and led by Gyan. The person on your first call is the person responsible for your project. We run our own research, drafting and reporting on AI agents too, with Gyan approving what goes out, so we use the same approach we recommend.</p>
+  <p style="margin-top:22px"><a class="more" href="/about/">About Forgenbit</a></p></div>
+</div></section>
+${close('Bring us one job your team is tired of doing', 'We will tell you whether AI is a good fit, what it would cost and what to try first. If it isn’t a fit, we will say so.')}` },
+
+{ path: '/services/', title: 'Services | Forgenbit', desc: 'WhatsApp assistants, lead follow-up, client onboarding, automatic reports and custom AI agents, with fixed prices and clear timelines.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>Services built around one job at a time</h1><p class="lead">Each service takes on one repetitive job, connects to the tools you already use and has a price you can see before we talk.</p>${curSwitch}</div></section>
+<div class="svcs" style="padding:0 max(5vw,20px)"><div class="wrap">
+${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.name}</h2><p class="d">${s.long}</p>${ticks(s.list)}<div class="terms"><div>Price<b>${money(s.inr, s.usd)}</b></div><div>Delivery<b>${s.time}</b></div></div></div>${s.fig}</section>`).join('\n')}
+</div></div>
+<section class="band tint"><div class="wrap"><h2>Support around the build</h2><div class="cols">
+  <div><h3>Opportunity Review</h3><p>One week to walk through your processes, rank the ideas by likely savings and write a 90-day plan. ${money('₹14,999', '$499')}, credited in full against a project within 60 days.</p></div>
+  <div><h3>Managed Agents</h3><p>Monitoring, fixes and monthly improvements, so an agent keeps working after launch. From ${money('₹4,999', '$299')} a month.</p></div>
+  <div><h3>AI Team Workshop</h3><p>Practical training for your staff on ChatGPT, Claude and Gemini, including what is safe to share. From ${money('₹15,000 for a half day', '$750 for a remote half day')}.</p></div>
+</div></div></section>
+${close('Not sure which one you need?', 'A Quick-Scan is a free 30-minute call. You get three ideas on one page within two days.')}` },
+
+{ path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'AI assistants for CA firms with 2 to 20 staff: notice reply drafts, new Income Tax Act mapping, client letters and audit reports, set up and run for you.',
+  body: `
+<section class="band dark hero"><div class="wrap">
+  <div><h1>Give your partners their drafting hours back</h1><p class="lead">CA AI Office sets up four assistants around how your firm works, teaches your staff to use them and improves them every month. For CA firms with 2 to 20 staff.</p>
+  <div class="go"><a class="btn" href="/contact/?about=ca">Book a demo</a><a class="btn line" href="#price">See the price</a></div></div>
+  ${desk}
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div><h2>Four assistants for writing, checking and explaining</h2><p class="lead">Every output is a draft. A qualified person in your firm reviews it, changes it and signs it.</p></div>
+  <dl class="defs">
+    <div><dt>Notice Reply Drafter</dt><dd>Reads the notice and the client's documents, then drafts a reply in your firm's format. It shows where each figure came from and lists what the client still has to confirm.</dd></div>
+    <div><dt>New Act Navigator</dt><dd>Maps sections of the Income Tax Act 1961 to the new Act in force since 1 April 2026, and explains what changed for the client in front of you.</dd></div>
+    <div><dt>Client Communication Writer</dt><dd>Engagement letters, fee reminders and plain explanations of tax matters, in your firm's style, in English or Hindi.</dd></div>
+    <div><dt>Audit and Report Helper</dt><dd>Checklists, working-paper drafts, management letter points and project report narratives from the firm's own data.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band tint"><div class="wrap split even">
+  <div><h2>Try the simplest part: old section to new</h2><p class="lead">This small table covers eight common sections. In CA AI Office, the Navigator also explains the change and drafts the note to your client.</p>
+  <p class="note" style="margin-top:18px">For reference only. Always check the text of the Act. Earlier years, up to AY 2026-27, stay under the 1961 Act.</p></div>
+  <div class="panel"><header>Section finder <span>Income Tax Act</span></header><div class="in look">
+    <label for="old-section">Section in the 1961 Act<select id="old-section">${sections.map(([o, n, t], i) => `<option value="${o}" data-n="${n}"${i === 4 ? ' selected' : ''}>${o}: ${t}</option>`).join('')}</select></label>
+    <div class="res" aria-live="polite"><div><span>1961 Act</span><b id="sec-old">143</b></div><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M0 8h30M24 2l7 6-7 6" fill="none" stroke="#a8274a" stroke-width="2.5"/></svg><div><span>2025 Act</span><b id="sec-new">270</b></div></div>
+  </div></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div><h2>What we set up, and what we leave alone</h2></div>
+  <div class="split even" style="align-items:start;gap:40px">
+    <div><h3 style="margin-bottom:16px">Included</h3>${ticks(['Private AI workspace for your firm', 'Four assistants set up with your formats', 'Template library, updated as the law changes', 'Two hours of staff training, then a short monthly session', 'Two hours of custom automation a month', 'Written rules on what may go into AI tools'])}</div>
+    <div><h3 style="margin-bottom:16px">Use existing tools for</h3><p style="color:var(--mute)">GST document chasing, invoice entry and Tally sync. Products such as CAflow, Turia and Tally already do this well at a low price. We will help you pick one and connect it, and we won't charge you to rebuild it.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="price" style="padding-top:0"><div class="wrap"><div class="lead-offer">
+  <div><h2>Founding offer for the first five firms</h2><p class="lead">Free setup and a lower monthly price for three months, in return for a short case study and a referral.</p><div class="go"><a class="btn" href="/contact/?about=ca">Ask about a founding place</a></div></div>
+  <div><p class="big">₹2,999 <small>a month for 3 months</small></p><p style="margin-top:16px">Then ₹4,999 a month. The standard price is ₹9,999 for setup and ₹4,999 a month, with a 3-month minimum.</p><p class="note" style="margin-top:14px">Plus GST. Your firm pays for its own AI tool seats.</p></div>
+</div>
+<p style="margin-top:28px"><b>Practice outside India?</b> Practice AI Office is the same service adapted to your country's rules, for bookkeeping and accounting practices with 1 to 15 staff. It costs $499 for setup and $249 a month.</p>
+</div></section>
+
+<section class="band tint"><div class="wrap split"><h2>Questions partners ask</h2>${faq([
+  ['Can the assistants file or send anything on their own?', 'No. They produce drafts for a person in your firm to review. Nothing is filed or sent to a client or the department by an assistant.'],
+  ['Where does our client data go?', 'It stays in your firm’s own accounts, with access limited to the people you choose. We write down with you what may and may not be put into AI tools, with the DPDP Act and your confidentiality duties in mind.'],
+  ['Couldn’t we just use ChatGPT?', 'You can, and some staff probably do. What firms usually lack is the setup: assistants that know your formats, shared templates, clear data rules, training and someone to keep it all current.'],
+  ['What if a draft is wrong?', 'Some will be. That is why each draft shows its sources and flags what it isn’t sure of, and why a qualified person signs off. We use the mistakes you report to improve the assistants.'],
+])}</div></section>
+${close('See it work on a sample notice', 'In a 30-minute demo we go through a made-up client file from notice to draft reply.', 'ca', 'Book a demo')}` },
+
+{ path: '/how-we-work/', title: 'How we work | Forgenbit', desc: 'How Forgenbit designs, builds, tests and runs AI agents: five phases, a written quality check before launch and clear rules for your data.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>Careful before launch, accountable after it</h1><p class="lead">An AI agent acts in your name. This is how we decide what it may do, test that it does it and keep an eye on it once it is live.</p></div></section>
+<section class="band"><div class="wrap split">
+  <div><h2>The FORGE method</h2><p class="lead">Five phases. Each ends with something you can read, check and approve.</p></div>
+  <table><thead><tr><th scope="col">Phase</th><th scope="col">What happens</th><th scope="col">What you get</th></tr></thead><tbody>${phases.map(([n, d, o]) => `<tr><th scope="row">${n}</th><td>${d}</td><td data-l="You get">${o}</td></tr>`).join('')}</tbody></table>
+</div></section>
+<section class="band dark"><div class="wrap split">
+  <div><h2>Nothing goes live until it passes</h2><p class="lead">We run this check on every build and share the results with you.</p></div>
+  ${ticks(['Tested on at least 30 real examples from your business', 'Target of 90% or better for drafts, and 98% or better for anything sent automatically', 'Hands over to a person when it isn’t confident', 'Ignores instructions hidden in the emails and documents it reads', 'Cannot pay, delete or message customers unless you have signed off that action', 'Keeps a log of every run and alerts someone when it fails', 'Comes with a short guide on how to pause it and who to call'])}
+</div></section>
+<section class="band"><div class="wrap"><h2>Your data stays yours</h2><div class="cols">
+  <div><h3>Your own accounts</h3><p>We build inside your Google Workspace, WhatsApp, Zoho or other tools. If we stop working together, everything stays with you.</p></div>
+  <div><h3>The least access needed</h3><p>You invite us as a user and can remove us at any time. We never ask for personal passwords.</p></div>
+  <div><h3>Terms in writing</h3><p>When personal data is involved, we sign a data processing agreement before work begins.</p></div>
+  <div><h3>Not used for training</h3><p>We don't use your data to train AI models or show it to other clients.</p></div>
+  <div><h3>Keys kept safe</h3><p>Passwords and access keys live in a credential store, never in prompts or documents.</p></div>
+  <div><h3>A clean exit</h3><p>If you leave, we hand over the workflows, prompts and documents and give up our access within five working days.</p></div>
+</div></div></section>
+<section class="band tint"><div class="wrap split"><h2>What we need from you</h2>${faq([
+  ['How much of our time will it take?', 'A 45-minute kickoff call, someone who can show us the process, 10 to 20 real examples to start with, and a named person to review drafts during testing.'],
+  ['Do we need technical staff?', 'No. We handle the setup and give your team a 30-minute training session and a one-page guide.'],
+  ['What happens if the scope changes?', 'We quote the change in writing before doing it. You decide whether it is worth it.'],
+  ['What if AI isn’t right for our process?', 'We will tell you. Sometimes a simple form, a cheaper product or a small change in how the work is done is the better answer.'],
+])}</div></section>
+${close('Show us the process, we will show you the plan', 'Start with a free 30-minute call.')}` },
+
+{ path: '/pricing/', title: 'Pricing | Forgenbit', desc: 'Published, fixed prices for AI automations, custom agents and monthly support, in rupees and US dollars.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>Prices you can plan around</h1><p class="lead">We publish what things cost and confirm a fixed price in writing before we start.</p>${curSwitch}</div></section>
+<section class="band"><div class="wrap">
+  <div class="lead-offer"><div><h2><span class="inr">CA AI Office</span><span class="usd">Practice AI Office</span></h2><p class="lead"><span class="inr">Four AI assistants for CA firms, with setup, training, templates and two hours of custom automation a month.</span><span class="usd">Four AI assistants for bookkeeping and accounting practices, adapted to your country, with training, templates and two hours of custom automation a month.</span></p><div class="go"><a class="btn" href="/ca-firms/">See what's included</a></div></div>
+  <div><p class="big">${money('₹4,999', '$249')} <small>a month</small></p><p style="margin-top:14px">Plus ${money('₹9,999', '$499')} for setup. 3-month minimum.</p><p class="inr" style="margin-top:14px"><b>First five firms:</b> free setup and ₹2,999 a month for 3 months.</p></div></div>
+
+  <h2 style="margin-top:clamp(56px,7vw,96px)">Projects</h2>
+  <table style="margin-top:28px"><thead><tr><th scope="col">Service</th><th scope="col">What you get</th><th scope="col">Time</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr><th scope="row">Quick-Scan</th><td>A 30-minute call and one page with three automation ideas</td><td data-l="Time">2 days</td><td class="p">Free</td></tr>
+  <tr><th scope="row">Opportunity Review</th><td>Process walkthrough, ranked ideas with savings estimates and a 90-day plan. Credited in full against a project within 60 days</td><td data-l="Time">1 week</td><td class="p">${money('₹14,999', '$499')}</td></tr>
+  <tr><th scope="row">Quick Automation</th><td>One workflow, such as lead follow-up or a daily sales report</td><td data-l="Time">5 to 7 days</td><td class="p">${money('From ₹24,999', 'From $750')}</td></tr>
+  <tr class="inr"><th scope="row">WhatsApp AI Assistant</th><td>Assistant on the WhatsApp Business API with up to 30 FAQs, connected to your sheet or CRM, with hand-off to a person</td><td data-l="Time">7 to 10 days</td><td class="p">From ₹39,999</td></tr>
+  <tr><th scope="row">Pilot Project</th><td>One custom AI agent or 3 to 5 connected workflows, with agreed success measures and training. First month of Managed Agents is free</td><td data-l="Time">3 to 4 weeks</td><td class="p">${money('From ₹75,000', 'From $2,500')}</td></tr>
+  <tr><th scope="row">Department Build</th><td>Several agents and automations across one team</td><td data-l="Time">6 to 8 weeks</td><td class="p">${money('From ₹2,00,000', 'From $7,500')}</td></tr>
+  <tr><th scope="row">AI Team Workshop</th><td>Hands-on training for your staff, including safe use</td><td data-l="Time">Half a day</td><td class="p">${money('₹15,000', '$750')}</td></tr>
+  </tbody></table>
+</div></section>
+<section class="band tint"><div class="wrap split">
+  <div><h2>Managed Agents</h2><p class="lead">We keep your agents running, fix what breaks and improve them each month. 3-month minimum, then cancel with 30 days' notice.</p></div>
+  <table><thead><tr><th scope="col">Plan</th><th scope="col">Covers</th><th scope="col">Improvements and fixes</th><th scope="col">Per month</th></tr></thead><tbody>
+  <tr><th scope="row">Basic</th><td>1 workflow or assistant</td><td>Monitoring, fixes and a monthly report</td><td class="p">${money('₹4,999', '$299')}</td></tr>
+  <tr><th scope="row">Standard</th><td>Up to 4 workflows or 2 agents</td><td>4 improvement hours, fixes in the same week</td><td class="p">${money('₹12,999', '$699')}</td></tr>
+  <tr><th scope="row">Pro</th><td>Up to 10 workflows or 4 agents</td><td>10 improvement hours, one new small workflow a month, next-day fixes</td><td class="p">${money('₹29,999', '$1,499')}</td></tr>
+  </tbody></table>
+</div></section>
+<section class="band"><div class="wrap split"><h2>The small print, in plain words</h2>${faq([
+  ['When do we pay?', 'Half to start and half when it goes live. Projects under ₹30,000 or $1,000 are paid upfront. Managed Agents is billed monthly in advance.'],
+  ['What isn’t included?', 'WhatsApp message fees, AI usage and software subscriptions. You pay for those on your own accounts, so you always see the real cost. We estimate them for you before you decide.'],
+  ['Is GST extra?', 'Yes. Rupee prices are shown before GST. Dollar prices are for clients outside India.'],
+  ['Do you guarantee savings?', 'No. We agree on what to measure before we build and report on it honestly. The result depends on your process, and we won’t promise a number we can’t control.'],
+])}</div></section>
+${close('Get a fixed price for your idea', 'Tell us the job. We reply within two working days.', 'unsure', 'Send an enquiry')}` },
+
+{ path: '/about/', title: 'About | Forgenbit', desc: 'Forgenbit is a founder-led AI agency based in India, helping accounting firms and small businesses put AI agents to work.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>A small company, built the way we think work is going</h1><p class="lead">Forgenbit is founder-led and based in India. We help accounting firms and small businesses put AI agents to work, carefully and at a price that makes sense.</p></div></section>
+<section class="band"><div class="wrap split"><h2>Why we started</h2><div class="prose">
+  <p>Small firms hear about AI every day, but the options are hard to use. A freelancer may build something and move on. A do-it-yourself tool needs time nobody has. A large IT company won't take a small job.</p>
+  <p>We think there is room for a partner in between: one that picks a single job worth fixing, builds it for a fixed price, tests it properly and stays to keep it running.</p>
+  <p>We are a new company and we say so. We won't show you logos we haven't earned. Instead, you can see our prices, our method and samples of the work, and judge us on a small first project.</p>
+</div></div></section>
+<section class="band tint"><div class="wrap split">
+  <div><h2>Gyan, founder</h2></div>
+  <div><p class="lead" style="margin-top:0">Gyan leads every client relationship: the first call, the scope, the approval of each launch and the monthly review. You won't be passed to an account manager.</p>
+  <p style="margin-top:20px;color:var(--mute)">Behind Gyan is a set of AI agents that help with research, drafting, building and checking. They work to the same rule we set for clients: agents prepare the work, and a person approves what goes out.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>What we hold ourselves to</h2><div class="cols">
+  <div><h3>Say what AI can't do</h3><p>If a process isn't a good fit, we tell you before you spend money.</p></div>
+  <div><h3>Don't rebuild what exists</h3><p>When a cheaper product already does the job, we recommend it and help you connect it.</p></div>
+  <div><h3>Keep people in charge</h3><p>Actions that matter need a person's approval until you decide otherwise.</p></div>
+  <div><h3>Show the numbers</h3><p>Prices are public, and each project has a measure we agreed with you.</p></div>
+  <div><h3>Start small</h3><p>One useful automation in a week teaches you more than a long strategy document.</p></div>
+  <div><h3>Leave you able to leave</h3><p>Your accounts, your data, your documentation. You stay because it works.</p></div>
+</div></div></section>
+${close('Talk to Gyan', 'Thirty minutes, no slides. Bring the job you would most like to stop doing.')}` },
+
+{ path: '/contact/', title: 'Contact | Forgenbit', desc: 'Book a free AI Quick-Scan or ask Forgenbit about a project.',
+  body: `
+<section class="band tint" style="padding-top:clamp(48px,6vw,88px)"><div class="wrap split">
+  <div><h1 style="font-size:clamp(36px,4.4vw,54px)">Tell us what you want off your plate</h1><p class="lead">A sentence or two is enough. We reply within two working days.</p>
+    <h3 style="margin:40px 0 16px">What happens next</h3>${ticks(['We read it and reply by email with a time for a call', 'We talk for 30 minutes about how the work is done today', 'You get one page with three ideas and what each would cost'])}
+    <h3 style="margin:36px 0 4px">Prefer email?</h3><a href="mailto:${EMAIL}">${EMAIL}</a></div>
+  <div class="panel"><div class="in" style="padding:clamp(20px,3vw,36px)"><form id="enquiry" data-to="${EMAIL}" novalidate>
+    <div class="two"><label for="name">Your name<input id="name" name="name" autocomplete="name" required></label><label for="email">Work email<input id="email" name="email" type="email" autocomplete="email" required></label></div>
+    <div class="two"><label for="company">Company<input id="company" name="company" autocomplete="organization"></label><label for="size">Team size<select id="size" name="size"><option>1 to 10</option><option>11 to 50</option><option>51 to 250</option><option>More than 250</option></select></label></div>
+    <label for="interest">Interested in<select id="interest" name="interest"><option data-k="scan">Free AI Quick-Scan</option><option data-k="ca">CA AI Office or Practice AI Office</option>${services.map(s => `<option>${s.name}</option>`).join('')}<option>Managed Agents</option><option>AI Team Workshop</option><option data-k="unsure">Something else</option></select></label>
+    <label for="message">What would you like help with?<textarea id="message" name="message"></textarea></label>
+    <button class="btn" type="submit" style="justify-self:start">Write the email</button>
+    <p class="note">This opens your email app with your message filled in, so you can check it before sending.</p>
+    <p id="form-note" class="msg" role="status" hidden></p>
+  </form></div></div>
+</div></section>` },
+
+{ path: '/privacy/', title: 'Privacy | Forgenbit', desc: 'What this website collects and how Forgenbit handles enquiries.',
+  body: `
+<section class="band"><div class="wrap prose"><h1 style="font-size:clamp(34px,4vw,48px)">Privacy</h1><p class="note">Last updated 22 December 2026</p>
+<h2>This website</h2><p>We don't use advertising trackers, analytics or cookies on this website. If you choose a currency, your browser remembers it on your own device. The site is hosted by GitHub Pages, which may log technical details such as IP addresses to keep the service secure.</p>
+<h2>When you contact us</h2><p>The contact form doesn't store anything. It prepares an email in your own email app, and we receive what you choose to send. We use it to reply to you and to discuss the work you asked about. We don't sell it or add you to a mailing list.</p>
+<h2>Client projects</h2><p>Data used in client work is covered by a separate written agreement with each client.</p>
+<h2>Your choices</h2><p>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> to ask what we hold about you, to correct it or to have it deleted.</p></div></section>` },
+
+{ path: '/404.html', file: '404.html', noindex: true, title: 'Page not found | Forgenbit', desc: 'This page does not exist.',
+  body: `<section class="band dark phead"><div class="wrap"><h1>We can't find that page</h1><p class="lead">It may have moved. The home page is a good place to start.</p><div class="go"><a class="btn" href="/">Go to the home page</a></div></div></section>` },
+];
