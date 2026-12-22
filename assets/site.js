@@ -38,7 +38,7 @@
     f.addEventListener('submit', e => {
       e.preventDefault();
       ok.hidden = false;
-      if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) { ok.textContent = 'Please add your name and a valid work email.'; return; }
+      if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) { ok.textContent = 'Please add your name and a valid email.'; return; }
       const body = `Name: ${v('name')}\nEmail: ${v('email')}\nCompany: ${v('company')}\nTeam size: ${v('size')}\nInterested in: ${v('interest')}\n\n${v('message')}`;
       location.href = `mailto:${to}?subject=${encodeURIComponent('Enquiry: ' + v('interest'))}&body=${encodeURIComponent(body)}`;
       ok.textContent = `Your email app should open with the message ready to send. If it doesn't, write to ${to}.`;

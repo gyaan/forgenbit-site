@@ -222,3 +222,21 @@ footer.site a.logo{display:flex;color:#fff;padding:0}
 footer.site a.logo:hover{text-decoration:none}
 @media(min-width:641px){.index a{grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) 128px}.index .cost{white-space:normal;text-align:right}}
 @media(min-width:701px){td[data-l=Time]{white-space:nowrap}}
+
+/* use cases */
+.uc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px clamp(32px,6vw,96px);padding:40px 0;border-top:1px solid var(--line)}
+.uc h3{font-size:clamp(22px,2vw,26px);line-height:1.25;max-width:24ch}
+.uc .who{color:var(--rose);font-weight:600;font-size:15px;margin-bottom:8px}
+.uc .what{display:grid;gap:16px;color:var(--mute);max-width:68ch}
+.uc .what b{display:block;color:var(--ink);font-weight:600}
+.uc .src{font-size:14px;white-space:normal}
+.uc .fit{color:var(--ink);font-weight:600}
+.uc .fit>span{margin-left:14px;font-weight:400;color:var(--mute)}
+.uc summary{cursor:pointer;color:var(--rose);font-weight:600;padding:6px 0}
+.uc blockquote{margin:12px 0 0;padding:16px 18px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:16px}
+.uchead{display:flex;flex-wrap:wrap;gap:0 40px;align-items:end;justify-content:space-between}
+.uchead+.uc,.note+.uc{margin-top:44px}
+@media(max-width:800px){.uc{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:641px){.uclinks a{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.uchead .cur button[aria-pressed=true]{background:var(--plum);color:#fff}
+.uc .fit>span{display:inline-block}
