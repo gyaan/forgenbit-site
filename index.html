@@ -32,7 +32,7 @@ p{margin:0}
 
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .wrap{display:flex;align-items:center;gap:24px;max-width:calc(1240px + 2*max(5vw,16px));padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 20px "Inter Tight",sans-serif}
 nav ul{display:flex;gap:4px 20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 nav ul a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0;display:inline-block}
@@ -212,30 +212,30 @@ footer a{color:var(--soft);text-decoration:none}
       <text x="280" y="232" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="15" fill="#1a0f1f">Your systems</text>
       <!-- agent cards -->
       <g font-family="Inter,sans-serif">
-        <g transform="translate(30 58)">
-          <rect x="4" y="8" width="168" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="168" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
+        <g transform="translate(12 58)">
+          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
+          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
           <circle cx="30" cy="33" r="14" fill="#ff8fa3"/><path d="M24 33h12M30 27v12" stroke="#1a0f1f" stroke-width="2.4"/>
           <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">WhatsApp assistant</text>
           <text x="54" y="47" font-size="12" fill="#d9cfe2">Answers customers 24/7</text>
         </g>
-        <g transform="translate(362 58)">
-          <rect x="4" y="8" width="168" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="168" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
+        <g transform="translate(340 58)">
+          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
+          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
           <circle cx="30" cy="33" r="14" fill="#8f7aa8"/><path d="M22 30h16v8h-10l-4 4v-4h-2z" fill="#1a0f1f"/>
           <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">Lead follow-up</text>
           <text x="54" y="47" font-size="12" fill="#d9cfe2">Replies in minutes</text>
         </g>
-        <g transform="translate(20 290)">
-          <rect x="4" y="8" width="168" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="168" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
+        <g transform="translate(8 290)">
+          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
+          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
           <circle cx="30" cy="33" r="14" fill="#8f7aa8"/><circle cx="30" cy="33" r="5" fill="none" stroke="#1a0f1f" stroke-width="3"/>
           <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">Onboarding agent</text>
           <text x="54" y="47" font-size="12" fill="#d9cfe2">Collects forms and KYC</text>
         </g>
-        <g transform="translate(372 290)">
-          <rect x="4" y="8" width="168" height="66" rx="14" fill="#0d0710" opacity=".55"/>
-          <rect width="168" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
+        <g transform="translate(344 290)">
+          <rect x="4" y="8" width="208" height="66" rx="14" fill="#0d0710" opacity=".55"/>
+          <rect width="208" height="66" rx="14" fill="url(#card)" stroke="#4a3354"/>
           <circle cx="30" cy="33" r="14" fill="#ff8fa3"/><path d="M22 40V32M28 40V26M34 40V30M40 40V24" stroke="#1a0f1f" stroke-width="3"/>
           <text x="54" y="29" font-size="14" font-weight="600" fill="#fff">Reports agent</text>
           <text x="54" y="47" font-size="12" fill="#d9cfe2">Morning owner summary</text>
@@ -465,7 +465,7 @@ footer a{color:var(--soft);text-decoration:none}
   document.getElementById('whys').innerHTML = whys.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
   // Where enquiries go. Leave empty to hide the form and the email address.
-  const ENQUIRY_EMAIL = '';
+  const ENQUIRY_EMAIL = 'hello@forgenbit.com';
   const f = document.getElementById('f'), ok = document.getElementById('ok');
   if(ENQUIRY_EMAIL){
     const a = document.getElementById('maillink');
