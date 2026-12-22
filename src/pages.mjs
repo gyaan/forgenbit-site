@@ -132,6 +132,11 @@ const demos = [
     text: 'A supervisor’s spoken note, in Hindi or English, becomes a message for the client. Every extra goes into a record with its cost, who agreed to it and the words they used.',
     list: ['Keeps internal matters, such as payment disputes, out of the client’s message', 'Asks before quoting a price the client has not approved', 'The designer approves every message'], href: '/demos/site-update/', cta: 'Try the demo',
     note: 'The ₹2,999 ($99) starter covers the daily client message for one site. The record of extras is quoted separately.' },
+  { id: 'lead-follow-up', who: 'Small businesses that get enquiries online', name: 'Lead Follow-up', img: 'lead-follow-up.webp', w: 1400, h: 972,
+    alt: 'A website enquiry form on the left, the instant reply to the customer in the middle and a list of what happened on the right.',
+    text: 'A website enquiry is saved, gets a reply straight away and up to two follow-ups, which stop when the person answers.',
+    list: ['One record per person, even if they ask twice', 'If the CRM is offline, the team gets the enquiry by email', 'Someone who replies STOP gets no more messages'], href: '/demos/lead-follow-up/', cta: 'Try the demo',
+    note: 'The page acts out the steps and sends no email. The ₹3,999 ($99) starter saves leads in a Google Sheet. Connecting a CRM is quoted separately.' },
   { id: 'client-report', who: 'Accounting firms and their clients', name: 'Monthly client report', img: 'client-report.webp', w: 1588, h: 1050, kind: 'Sample report',
     alt: 'Page one of a sample monthly report: sales and profit are up, cash is down, with a short explanation of each.',
     text: 'A client’s trial balance becomes a two-page report the business owner can understand: what changed, where the cash went, who owes money and what to ask next.',
@@ -239,9 +244,9 @@ ${forPeople.map(useCase).join('\n')}
 </div></section>
 ${close('Is your problem missing from the list?', 'Tell us what takes up your time. We will say whether AI can help, and it may become the next use case here.', 'unsure', 'Tell us the problem')}` },
 
-{ path: '/portfolio/', title: 'Portfolio: demos and samples | Forgenbit', desc: 'Demos and samples of the AI tools Forgenbit builds: a site update writer for interior designers, a tax notice reply drafter for CA firms and a monthly client report.',
+{ path: '/portfolio/', title: 'Portfolio: demos and samples | Forgenbit', desc: 'Demos and samples of the AI tools Forgenbit builds: a site update writer for interior designers, lead follow-up for small businesses, a tax notice reply drafter for CA firms and a monthly client report.',
   body: `
-<section class="band dark phead"><div class="wrap"><h1>See the work before you hire us</h1><p class="lead">Two working demos and a sample report, made by us with made-up clients and figures. They show what you would get, and where the work stops and asks a person.</p></div></section>
+<section class="band dark phead"><div class="wrap"><h1>See the work before you hire us</h1><p class="lead">Three demos and a sample report, made by us with made-up clients and figures. They show what you would get, and where the work stops and asks a person.</p></div></section>
 <div class="svcs" style="padding:0 max(5vw,20px)"><div class="wrap">
 ${demos.map(d => `<section class="demo" id="${d.id}"><figure><img src="/assets/portfolio/${d.img}" width="${d.w}" height="${d.h}" alt="${d.alt}"${d === demos[0] ? '' : ' loading="lazy"'}><figcaption>${d.kind || 'Demo'} with made-up details.${d.note ? ' ' + d.note : ''}</figcaption></figure>
 <div class="split"><div><p class="who">${d.who}</p><h2>${d.name}</h2></div><div><p class="d">${d.text}</p>${ticks(d.list)}<div class="go"><a class="btn" href="${d.href}">${d.cta}</a></div></div></div></section>`).join('\n')}
