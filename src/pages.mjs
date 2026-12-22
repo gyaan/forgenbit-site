@@ -69,7 +69,7 @@ const leads = `<figure><div class="panel"><header>Lead log <span>Property agency
 <li><span>Next day: follow-up, no answer yet</span><b>Sent</b></li>
 <li><span>Day 3: asks for a site visit on Sunday</span><b>Booked</b></li>
 <li><span>Asks for a lower price</span><b class="w">With sales team</b></li>
-</ul></div></div><figcaption>Sample log. Every step is recorded in your own sheet.</figcaption></figure>`;
+</ul></div></div><figcaption>Sample log. Every step is recorded in your own sheet or CRM.</figcaption></figure>`;
 
 const onboard = `<figure><div class="panel"><header>New client checklist <span>Consulting firm</span></header><div class="in"><ul class="track">
 <li><span>Intake form</span><b>Complete</b></li><li><span>PAN and address proof</span><b>Received</b></li><li><span>GST certificate</span><b class="w">Still missing</b></li><li><span>Welcome letter</span><b class="w">Waits for signature</b></li>
@@ -86,9 +86,9 @@ const services = [
   { id: 'whatsapp', name: 'WhatsApp AI Assistant', short: 'Answers questions and captures leads on WhatsApp, then hands tricky chats to a person.', inr: '₹4,999', usd: '$199', scope: '1 WhatsApp number, up to 20 FAQs, 1 revision', time: 'Live in 5 days',
     long: 'Your customers already message you on WhatsApp. The assistant replies from your own FAQs and price list at any hour, notes down who is interested, and passes anything sensitive to your team with the full conversation.',
     list: ['Built on the official WhatsApp Business API', 'Answers up to 20 of your real customer questions', 'Calendar or CRM links can be quoted as an extra', 'Suits coaching, real estate, D2C and local services'], fig: chat },
-  { id: 'leads', name: 'Lead Follow&#8209;up Automation', short: 'Collects enquiries from one source, replies within minutes and follows up twice.', inr: '₹3,999', usd: '$99', scope: '1 lead source, instant reply, 2 follow-ups, 1 revision', time: 'Agreed before you pay',
-    long: 'Pick the place most of your enquiries come from: your website form, ads, IndiaMART or JustDial. Each one lands in a sheet, gets a quick first reply and up to two polite follow-ups, and goes to a person when it needs one.',
-    list: ['Every lead from that source in one sheet', 'First reply in minutes, day or night', 'Follow-ups stop as soon as someone answers', 'Suits real estate, education and B2B sellers'], fig: leads },
+  { id: 'leads', name: 'Lead Follow&#8209;up Automation', short: 'Collects enquiries from one source, replies within minutes and follows up twice.', inr: '₹3,999', usd: '$99', scope: '1 lead source into a Google Sheet or your existing Zoho CRM or HubSpot, instant reply, 2 follow-ups, 1 revision', time: 'Agreed before you pay',
+    long: 'Pick the place most of your enquiries come from: your website form, ads, IndiaMART or JustDial. Each one lands in a Google Sheet, or in the Zoho CRM or HubSpot you already use, gets a quick first reply and up to two polite follow-ups, and goes to a person when it needs one.',
+    list: ['Every lead from that source in one place', 'First reply in minutes, day or night', 'Follow-ups stop as soon as someone answers', 'CRM set-up, custom fields, data clean-up and moving data are quoted separately', 'Suits real estate, education and B2B sellers'], fig: leads },
   { id: 'onboarding', name: 'Client Onboarding Automation', short: 'An intake form, a document checklist and a welcome letter, sent and tracked for you.', inr: '₹4,999', usd: '$99', scope: '1 intake form, 1 checklist, 1 welcome letter, 1 revision', time: 'Agreed before you pay',
     long: 'A new client should not mean a week of emails. The automation sends the intake form, lists the documents you need, prepares the welcome letter and shows you in a sheet what is still missing.',
     list: ['One sheet shows where each client stands', 'Welcome letter based on your own template', 'Files saved in your own Drive or folder', 'Suits professional firms and agencies'], fig: onboard },
@@ -136,7 +136,7 @@ const demos = [
     alt: 'A website enquiry form on the left, the instant reply to the customer in the middle and a list of what happened on the right.',
     text: 'A website enquiry is saved, gets a reply straight away and up to two follow-ups, which stop when the person answers.',
     list: ['One record per person, even if they ask twice', 'If the CRM is offline, the team gets the enquiry by email', 'Someone who replies STOP gets no more messages'], href: '/demos/lead-follow-up/', cta: 'Try the demo',
-    note: 'The page acts out the steps and sends no email. The ₹3,999 ($99) starter saves leads in a Google Sheet. Connecting a CRM is quoted separately.' },
+    note: 'The page acts out the steps and sends no email. The ₹3,999 ($99) starter saves leads in a Google Sheet, or in the Zoho CRM or HubSpot you already use, with its standard fields. CRM set-up, custom fields, data clean-up and moving data are quoted separately.' },
   { id: 'client-report', who: 'Accounting firms and their clients', name: 'Monthly client report', img: 'client-report.webp', w: 1588, h: 1050, kind: 'Sample report',
     alt: 'Page one of a sample monthly report: sales and profit are up, cash is down, with a short explanation of each.',
     text: 'A client’s trial balance becomes a two-page report the business owner can understand: what changed, where the cash went, who owes money and what to ask next.',
@@ -375,7 +375,7 @@ ${close('Show us the process, we will show you the plan', 'Start with a free 20-
   <table style="margin-top:28px"><thead><tr><th scope="col">Starter</th><th scope="col">What the price covers</th><th scope="col">Time</th><th scope="col">Price</th></tr></thead><tbody>
   <tr><th scope="row">Quick Automation</th><td>1 workflow between 2 apps you already use, such as a form that fills a sheet and sends you an alert</td><td data-l="Time">Live in 3 days</td><td class="p">${money('₹2,999', '$99')}</td></tr>
   <tr><th scope="row">Reports on Autopilot</th><td>1 daily or weekly report from 1 data source, with a short AI summary, by email or WhatsApp</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹2,999', '$99')}</td></tr>
-  <tr><th scope="row">Lead Follow-up</th><td>Leads from 1 source into a sheet, an instant reply and 2 automatic follow-ups</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹3,999', '$99')}</td></tr>
+  <tr><th scope="row">Lead Follow-up</th><td>Leads from 1 source into a Google Sheet or your existing Zoho CRM or HubSpot (standard fields), an instant reply and 2 automatic follow-ups</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹3,999', '$99')}</td></tr>
   <tr><th scope="row">Client Onboarding</th><td>1 intake form, a document checklist and a welcome email or letter, tracked in a sheet</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹4,999', '$99')}</td></tr>
   <tr><th scope="row">WhatsApp AI Assistant</th><td>AI answers on 1 WhatsApp Business number, up to 20 FAQs, with hand-off to a person</td><td data-l="Time">Live in 5 days</td><td class="p">${money('₹4,999', '$199')}</td></tr>
   <tr><th scope="row">Personal set-up</th><td>For individuals. 1 AI assistant or tracker set up with you, such as a job-search or family-papers workspace, in up to two hours</td><td data-l="Time">1 session</td><td class="p">${money('₹2,999', '$99')}</td></tr>
