@@ -107,6 +107,27 @@ const useCase = u => {
 </article>`;
 };
 
+/* ---------- portfolio ---------- */
+// Demos and samples we made ourselves. `href` is optional: leave it out when the demo is shown on calls only.
+const demos = [
+  { id: 'site-update', who: 'Interior designers and contractors', name: 'Site Update Writer', img: 'site-update.webp', w: 1400, h: 910,
+    alt: 'A supervisor’s Hindi site note on the left, the English message to the client in the middle and private checks for the designer on the right.',
+    text: 'A supervisor’s spoken note, in Hindi or English, becomes a message for the client. Every extra goes into a record with its cost, who agreed to it and the words they used.',
+    list: ['Keeps internal matters, such as payment disputes, out of the client’s message', 'Asks before quoting a price the client has not approved', 'The designer approves every message'], href: '/demos/site-update/', cta: 'Try the demo' },
+  { id: 'notice-reply', who: 'CA firms', name: 'Notice Reply Drafter', img: 'notice-reply.webp', w: 1400, h: 1030,
+    alt: 'A sample tax notice on the left, the drafted reply in the middle and open questions for the partner on the right.',
+    text: 'It reads a tax notice and the client’s papers, then drafts a reply. Each figure links back to the paper it came from, and open questions are listed for the partner.',
+    list: ['Checks that each amount and date appears in the client’s file', 'Marks gaps instead of guessing', 'A partner reviews and signs every reply'], href: '/contact/?about=ca', cta: 'See it on a call',
+    note: 'The sample draft has not been reviewed by a CA. It shows how the tool works and is not tax advice.' },
+  { id: 'client-report', who: 'Accounting firms and their clients', name: 'Monthly client report', img: 'client-report.webp', w: 1588, h: 1050, kind: 'Sample report',
+    alt: 'Page one of a sample monthly report: sales and profit are up, cash is down, with a short explanation of each.',
+    text: 'A client’s trial balance becomes a two-page report the business owner can understand: what changed, where the cash went, who owes money and what to ask next.',
+    list: ['Carries the accounting firm’s own logo', 'Every figure is calculated from the trial balance and closing stock', 'A CA would check each report before it goes out'], href: '/assets/portfolio/sample-client-report.pdf', cta: 'Open the sample (PDF)',
+    note: 'This shows the finished report. It is not a tool you can sign up for yet.' },
+];
+// Real client projects, added only with the client's written permission: { client, problem, built, result, quote }.
+const caseStudies = [];
+
 /* ---------- pages ---------- */
 export const pages = [
 { path: '/', title: 'Forgenbit | AI agents and automation for accounting firms and small businesses',
@@ -151,6 +172,7 @@ export const pages = [
 <section class="band"><div class="wrap">
   <h2>What the work looks like</h2><p class="lead">Two samples of what lands with your customers and on your desk.</p>
   <div class="split even" style="margin-top:44px;align-items:start">${chat}${report}</div>
+  <p style="margin-top:36px"><a class="more" href="/portfolio/">Try a working demo in our portfolio</a></p>
 </div></section>
 
 <section class="band tint"><div class="wrap">
@@ -192,12 +214,24 @@ ${close('Not sure which one you need?', 'A Quick-Scan is a free 30-minute call. 
 <section class="band" id="companies"><div class="wrap"><div class="uchead"><div><h2>For companies</h2><p class="lead">Each links to the service it falls under and its starting price.</p></div>${curSwitch}</div>
 ${forCompanies.map(useCase).join('\n')}
 </div></section>
-<section class="band tint" id="individuals"><div class="wrap"><h2>For individuals</h2><p class="lead">Each comes with something to try yourself, free. If you would like it set up for you, tell us what you need and we will give you a price before any work starts.</p>
+<section class="band tint" id="individuals"><div class="wrap"><h2>For individuals</h2><p class="lead">Each comes with something to try yourself, free. If you would like it set up for you, a personal set-up is one session of up to two hours for ${money('₹4,999', '$99')}, with no monthly plan. If your idea needs more, we will tell you the price before any work starts.</p>
 <p class="note" style="margin-top:14px">Remove names, account numbers and ID numbers before you paste a document into an AI tool.</p>
 ${forPeople.map(useCase).join('\n')}
 <div class="go"><a class="btn" href="/contact/?about=personal">Ask about a personal set-up</a></div>
 </div></section>
 ${close('Is your problem missing from the list?', 'Tell us what takes up your time. We will say whether AI can help, and it may become the next use case here.', 'unsure', 'Tell us the problem')}` },
+
+{ path: '/portfolio/', title: 'Portfolio: demos and samples | Forgenbit', desc: 'Demos and samples of the AI tools Forgenbit builds: a site update writer for interior designers, a tax notice reply drafter for CA firms and a monthly client report.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>See the work before you hire us</h1><p class="lead">Two working demos and a sample report, made by us with made-up clients and figures. They show what you would get, and where the work stops and asks a person.</p></div></section>
+<div class="svcs" style="padding:0 max(5vw,20px)"><div class="wrap">
+${demos.map(d => `<section class="demo" id="${d.id}"><figure><img src="/assets/portfolio/${d.img}" width="${d.w}" height="${d.h}" alt="${d.alt}"${d === demos[0] ? '' : ' loading="lazy"'}><figcaption>${d.kind || 'Demo'} with made-up details.${d.note ? ' ' + d.note : ''}</figcaption></figure>
+<div class="split"><div><p class="who">${d.who}</p><h2>${d.name}</h2></div><div><p class="d">${d.text}</p>${ticks(d.list)}<div class="go"><a class="btn" href="${d.href}">${d.cta}</a></div></div></div></section>`).join('\n')}
+</div></div>
+<section class="band tint"><div class="wrap split"><div><h2>Client projects</h2></div>
+${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h3><p>${c.problem}</p><p>${c.built}</p><p>${c.result}</p></article>`).join('')}</div>` : `<div><p class="lead" style="margin-top:0">We are a new company, so there are none here yet. Yours could be the first.</p><p style="margin-top:18px;color:var(--mute)">Our first clients get a free Opportunity Review and 25% off their first project, in return for a short case study and a referral. We publish nothing about you without your written permission.</p><div class="go"><a class="btn" href="/contact/?about=first">Ask about being a first client</a></div></div>`}
+</div></section>
+${close('Want to see this with your own work?', 'Send us one example of the job you want help with. We will show you what a tool like this would do with it.', 'unsure', 'Send an example')}` },
 
 { path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'AI assistants for CA firms with 2 to 20 staff: notice reply drafts, new Income Tax Act mapping, client letters and audit reports, set up and run for you.',
   body: `
@@ -292,6 +326,7 @@ ${close('Show us the process, we will show you the plan', 'Start with a free 30-
   <tr><th scope="row">Pilot Project</th><td>One custom AI agent or 3 to 5 connected workflows, with agreed success measures and training. First month of Managed Agents is free</td><td data-l="Time">3 to 4 weeks</td><td class="p">${money('From ₹75,000', 'From $2,500')}</td></tr>
   <tr><th scope="row">Department Build</th><td>Several agents and automations across one team</td><td data-l="Time">6 to 8 weeks</td><td class="p">${money('From ₹2,00,000', 'From $7,500')}</td></tr>
   <tr><th scope="row">AI Team Workshop</th><td>Hands-on training for your staff, including safe use</td><td data-l="Time">Half a day</td><td class="p">${money('₹15,000', '$750')}</td></tr>
+  <tr><th scope="row">Personal set-up</th><td>For individuals. One AI assistant or tracker set up with you, such as a job-search or family-papers workspace, in a session of up to two hours</td><td data-l="Time">1 session</td><td class="p">${money('₹4,999', '$99')}</td></tr>
   </tbody></table>
 </div></section>
 <section class="band tint"><div class="wrap split">
@@ -342,7 +377,7 @@ ${close('Talk to Gyan', 'Thirty minutes, no slides. Bring the job you would most
   <div class="panel"><div class="in" style="padding:clamp(20px,3vw,36px)"><form id="enquiry" data-to="${EMAIL}" novalidate>
     <div class="two"><label for="name">Your name<input id="name" name="name" autocomplete="name" required></label><label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label></div>
     <div class="two"><label for="company">Company<input id="company" name="company" autocomplete="organization"></label><label for="size">Team size<select id="size" name="size"><option>1 to 10</option><option>11 to 50</option><option>51 to 250</option><option>More than 250</option></select></label></div>
-    <label for="interest">Interested in<select id="interest" name="interest"><option data-k="scan">Free AI Quick-Scan</option><option data-k="ca">CA AI Office or Practice AI Office</option>${services.map(s => `<option>${s.name}</option>`).join('')}<option>Managed Agents</option><option>AI Team Workshop</option><option data-k="personal">Something for myself, not a company</option><option data-k="unsure">Something else</option></select></label>
+    <label for="interest">Interested in<select id="interest" name="interest"><option data-k="scan">Free AI Quick-Scan</option><option data-k="ca">CA AI Office or Practice AI Office</option>${services.map(s => `<option>${s.name}</option>`).join('')}<option>Managed Agents</option><option>AI Team Workshop</option><option data-k="first">Being a first client</option><option data-k="personal">Something for myself, not a company</option><option data-k="unsure">Something else</option></select></label>
     <label for="message">What would you like help with?<textarea id="message" name="message"></textarea></label>
     <button class="btn" type="submit" style="justify-self:start">Write the email</button>
     <p class="note">This opens your email app with your message filled in, so you can check it before sending.</p>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Site Update Writer demo | Forgenbit</title>
+<meta name="description" content="A demo that turns a site supervisor's note into a client update and a record of extras and approvals.">
+<link rel="canonical" href="https://forgenbit.com/demos/site-update/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-rupee.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+:root{color-scheme:dark;--plum:#1a0f1f;--deep:#0d0710;--panel:#2a1a31;--edge:#46324f;--mist:#d9cfe2;--pink:#ff8fa3;--ink:#1f1424;--mute:#5c4e65;--rose:#a8274a;--ok:#8fd9b6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--plum);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:18px;line-height:1.3}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px "Inter Tight",sans-serif}
+.small{font-size:14px;color:var(--mist);line-height:1.5}
+.intro{padding-block:14px 26px;display:grid;gap:12px}
+.intro p{color:var(--mist);max-width:62ch}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--edge);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--pink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:var(--pink);border-color:var(--pink);color:var(--plum)}
+button[aria-pressed=true]{background:var(--mist);color:var(--plum);border-color:var(--mist)}
+input,textarea,select{width:100%;font-size:16px;background:var(--deep);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;color:#fff;min-height:44px}
+textarea{resize:vertical;line-height:1.55}
+#note{min-height:270px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mist)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.95fr);gap:26px;padding-block:26px 44px;align-items:start;border-top:1px solid var(--edge)}
+.desk>section{display:grid;gap:14px}
+.err{color:var(--pink);font-size:15px}
+.phone{background:#efe6f0;color:var(--ink);border-radius:14px;padding:16px;min-height:330px;display:grid;gap:10px;align-content:start;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.phone .who{font-weight:600;font-size:15px;border-bottom:1px solid #d3c5d6;padding-bottom:10px}
+.msg{background:#fff;border-radius:4px 14px 14px 14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.55}
+.wait{color:var(--mute);font-size:15px}
+.phone textarea{background:#fff;color:var(--ink);border-color:#94859e;min-height:300px}
+.state{font-size:14px;font-weight:600;background:var(--pink);color:var(--plum);border-radius:5px;padding:4px 10px}
+.state.done{background:var(--ok)}
+.notes{list-style:none;padding:0;display:grid;gap:10px;font-size:14.5px;line-height:1.5;color:var(--mist)}
+.notes li{border:1px solid var(--edge);background:var(--panel);border-radius:8px;padding:11px 14px;overflow-wrap:anywhere}
+.notes li.ask{border-color:var(--pink)}
+.notes b{display:block;color:#fff;font-weight:600}
+.notes label{display:flex;gap:12px;align-items:flex-start;font-size:inherit;font-weight:400;cursor:pointer}
+.notes input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pink);margin:0}
+.cta{color:var(--pink);font-weight:600}
+.rec{background:var(--deep);border-top:1px solid var(--edge);padding-block:44px 56px}
+.rec .wrap{display:grid;gap:18px}
+.rec h2{font-size:clamp(25px,3vw,34px);max-width:28ch}
+.rec p{color:var(--mist);max-width:66ch}
+.rec .find{max-width:420px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--edge)}
+th{font-weight:600}td{color:var(--mist)}td:nth-child(2){color:#fff}
+td q{display:block;font-size:14px;color:var(--mist);margin-top:4px}
+tr.new td:first-child{color:var(--pink);font-weight:600}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--pink);font-weight:600}
+@media(max-width:1040px){.desk{grid-template-columns:minmax(0,1fr)}.phone{min-height:0}}
+@media(max-width:700px){thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--edge)}td{border:0;padding:3px 0}td::before{content:attr(data-l) ": ";color:var(--mist);font-weight:400}}
+</style></head><body>
+<div class="wrap top">
+  <a class="logo" href="/portfolio/" aria-label="Forgenbit portfolio" style="color:#fff;text-decoration:none"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>forgenbit</a>
+  <span class="small">Demo for designers and contractors. The sample sites, people and prices are made up.</span>
+</div>
+<header class="wrap intro">
+  <h1>One site note in, a client update out</h1>
+  <p>The supervisor speaks the way they do now, in Hindi or English. You get a message for the client, and a record of every extra and who agreed to it. Nothing is sent from here.</p>
+</header>
+<main>
+<div class="wrap desk">
+  <section aria-label="Site note"><h2>Supervisor's note</h2>
+    <div class="row" id="cases" role="group" aria-label="Choose a note"></div>
+    <textarea id="note" aria-label="The site note" readonly></textarea>
+    
+    <div class="row"><button class="main" id="prepared">Write the update</button></div>
+    <p class="small">This public version shows two examples prepared in advance. On a call, we run it live on a note from your own site.</p>
+    <p><a class="cta" href="/contact/?about=unsure">Try it with your own note</a></p>
+  </section>
+  <section aria-label="Client message"><div class="row" style="justify-content:space-between"><h2>Message for the client</h2><span class="state" id="state"></span></div>
+    <div class="phone"><p class="who" id="to"></p><p class="wait" id="wait"></p><div class="msg" id="msg" hidden></div><textarea id="edit" aria-label="Edit the message" hidden></textarea></div>
+    <div class="row"><button class="main" id="ok">Approve</button><button id="change">Edit</button><button id="copy">Copy message</button></div>
+    <p class="small" id="say" aria-live="polite"></p>
+  </section>
+  <section aria-label="For you only"><h2>For you only</h2><ul class="notes" id="mine"></ul></section>
+</div>
+</main>
+<section class="rec"><div class="wrap">
+  <h2>“I never approved that.” Now you can check.</h2>
+  <p>Every extra, decision and pending item goes into one list, with the supervisor's own words beside it. New items appear at the top.</p>
+  <label class="find">Search the record<input id="q" type="search" placeholder="Try: drawer, tile or a name"></label>
+  <table><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">Site</th><th scope="col">Cost</th><th scope="col">Agreed by</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="small" id="none" hidden>Nothing in the record matches that.</p>
+</div></section>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+
+const CASES = [
+  {id:'flat', name:'Flat, in Hindi', site:'Andheri flat', client:'Mrs Shah',
+   note:'Aaj master bedroom ka false ceiling complete ho gaya hai, sirf primer baaki hai. Kitchen mein client ne bola ki platform ke neeche do extra drawer chahiye, carpenter bol raha hai 18 hazaar extra lagega. Maine client ko abhi price nahi bataya. Plumber aaj nahi aaya, kal subah 10 baje ka bola hai. Aur bathroom tile ka sample client ko pasand aaya, woh matt grey wala, phone pe haan bola Mrs Shah ne. Electrician ka payment pending hai, woh naraz hai, yeh client ko mat batana. Kal se painting start karenge.',
+   prepared:{client_message:'Hello Mrs Shah, here is today’s update from your flat.\n\nDone today: the false ceiling in the master bedroom is complete. Only the primer is left.\n\nConfirmed: matt grey tiles for the bathroom, as you agreed on the phone.\n\nFor your approval: the two extra drawers under the kitchen platform will cost ₹18,000 more. Please reply “yes” if you would like us to go ahead.\n\nTomorrow: painting starts, and the plumber is due at 10 am.',
+    site_note:['Master bedroom false ceiling complete, primer left','Plumber did not come. Now due tomorrow at 10 am','Painting starts tomorrow'],
+    items:[{type:'extra',what:'Two extra drawers under the kitchen platform',cost:18000,agreed_by:null,heard:'platform ke neeche do extra drawer chahiye, carpenter bol raha hai 18 hazaar extra lagega'},{type:'decision',what:'Matt grey tile for the bathroom',cost:null,agreed_by:'Mrs Shah, by phone',heard:'woh matt grey wala, phone pe haan bola Mrs Shah ne'}],
+    kept_back:[{what:'The electrician’s payment is pending and they are unhappy',why:'The supervisor asked for this to stay internal'},{what:'The plumber did not come today',why:'The client only needs the new time. Tell them if it affects the finish date'}],
+    confirm:['Is ₹18,000 the price you want to quote? It is the carpenter’s figure, so add your margin if needed.','Can painting start tomorrow if the primer is still left?']}},
+  {id:'office', name:'Office, in English', site:'Baner office', client:'Mr Kulkarni',
+   note:'Site visit done at the Baner office at 4. The glass partition was delivered but one panel is cracked, the vendor will replace it by Friday. Workstation wiring is about 70 percent done. Mr Kulkarni asked us to shift the server rack to the other wall and he approved 12,500 rupees for it on site today. We need his decision on the carpet colour by Wednesday or the flooring will slip. Pantry shutters are finished.',
+   prepared:{client_message:'Hello Mr Kulkarni, here is today’s update from the Baner office.\n\nDone: the pantry shutters are finished, and the workstation wiring is about 70% complete.\n\nGlass partition: it has arrived, but one panel is cracked. The vendor will replace it by Friday.\n\nServer rack: we will move it to the other wall for ₹12,500, as you approved on site today.\n\nWe need from you: the carpet colour by Wednesday, so the flooring stays on schedule.',
+    site_note:['Pantry shutters finished','Workstation wiring about 70% done','Glass partition delivered with one cracked panel. Vendor to replace by Friday'],
+    items:[{type:'extra',what:'Move the server rack to the other wall',cost:12500,agreed_by:'Mr Kulkarni, on site',heard:'he approved 12,500 rupees for it on site today'},{type:'pending',what:'Carpet colour needed by Wednesday',cost:null,agreed_by:null,heard:'We need his decision on the carpet colour by Wednesday'}],
+    kept_back:[],
+    confirm:['Do you have the ₹12,500 approval in writing? A reply to this message would do.']}},
+];
+const PAST = [
+  {date:'18 Dec', site:'Andheri flat', type:'extra', what:'Extra loft above the wardrobe', cost:22000, agreed_by:'Mrs Shah, on WhatsApp', heard:'loft ke liye Mrs Shah ne WhatsApp pe okay bhej diya, 22 hazaar'},
+  {date:'16 Dec', site:'Baner office', type:'decision', what:'Meeting room door to open outwards', cost:null, agreed_by:'Mr Kulkarni, on site', heard:'Mr Kulkarni said the meeting room door should open outwards'},
+  {date:'15 Dec', site:'Andheri flat', type:'extra', what:'Two more plug points beside the bed', cost:3500, agreed_by:'Mr Shah, by phone', heard:'bed ke paas do aur plug point, 3500, Mr Shah ne phone pe haan bola'},
+];
+const fresh = c => ({note:c.note, client:c.client, r:null, src:'', msg:'', ticks:{}, ok:false, day:''});
+let S = {id:'flat', d:Object.fromEntries(CASES.map(c => [c.id, fresh(c)]))};
+let editing = false, say = '';
+const kase = () => CASES.find(c => c.id === S.id), cur = () => S.d[S.id];
+
+/* ---- Checks done by code, not by the AI ---- */
+const flat = s => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+const said = (note, words) => !!flat(words) && (' ' + flat(note) + ' ').includes(' ' + flat(words) + ' ');
+const MULT = [[/^\s*(hazaa?r|thousand|k\b|हज़ार|हज़ार|हजार)/i, 1e3], [/^\s*(lakhs?|lacs?|लाख)/i, 1e5]];
+function numbers(note) {
+  const t = note.replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)), out = new Set();
+  for (const m of t.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+    const n = parseFloat(m[0].replace(/,/g, '')), rest = t.slice(m.index + m[0].length), k = MULT.find(([re]) => re.test(rest));
+    out.add(Math.round(n * (k ? k[1] : 1)));
+  }
+  return out;
+}
+const rupees = s => [...s.matchAll(/(?:₹|Rs\.?)\s*(\d[\d,]*)/gi)].map(m => +m[1].replace(/,/g, ''));
+function asks() {
+  const c = cur(); if (!c.r) return [];
+  const have = numbers(c.note), out = c.r.confirm.slice();
+  const odd = [...new Set([...rupees(c.msg), ...c.r.items.map(i => i.cost).filter(Boolean)])].filter(n => !have.has(n));
+  if (odd.length) out.push(`Check ${odd.map(inr).join(' and ')}. This page could not find that figure in the note.`);
+  for (const i of c.r.items) if (!said(c.used, i.heard)) out.push(`Check “${i.what}”. The words quoted for it are not in the note.`);
+  return out;
+}
+function clean(r) {
+  const list = x => Array.isArray(x) ? x : [], text = x => typeof x === 'string' ? x.trim() : '';
+  if (!text(r?.client_message)) throw {};
+  return {client_message:text(r.client_message), site_note:list(r.site_note).map(text).filter(Boolean),
+    items:list(r.items).filter(i => text(i?.what)).map(i => ({type:['extra','decision','pending'].includes(i.type) ? i.type : 'pending', what:text(i.what), cost:Number.isFinite(i.cost) && i.cost > 0 ? i.cost : null, agreed_by:text(i.agreed_by) || null, heard:text(i.heard)})),
+    kept_back:list(r.kept_back).filter(i => text(i?.what)).map(i => ({what:text(i.what), why:text(i.why)})), confirm:list(r.confirm).map(text).filter(Boolean)};
+}
+
+/* ---- Drawing ---- */
+const today = () => new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+const agreed = i => i.agreed_by ? `<span class="yes">${esc(i.agreed_by)}</span>` : `<span class="no">${i.type === 'pending' ? 'Waiting' : 'Not agreed yet'}</span>`;
+function drawRows() {
+  const now = CASES.flatMap(c => (S.d[c.id].r?.items || []).map(i => ({...i, site:c.site, date:S.d[c.id].day, fresh:true})));
+  const q = flat($('q').value), all = [...now, ...PAST].filter(i => !q || flat([i.what, i.site, i.agreed_by, i.heard].join(' ')).includes(q));
+  $('rows').innerHTML = all.map(i => `<tr class="${i.fresh ? 'new' : ''}"><td data-l="Date">${esc(i.date)}</td><td data-l="Item">${esc(i.what)}${i.heard ? `<q>${esc(i.heard)}</q>` : ''}</td><td data-l="Site">${esc(i.site)}</td><td data-l="Cost">${i.cost ? inr(i.cost) : i.type === 'extra' ? '<span class="no">Not given</span>' : 'None'}</td><td data-l="Agreed by">${agreed(i)}</td></tr>`).join('');
+  $('none').hidden = all.length > 0;
+}
+function draw() {
+  const c = cur(), a = asks(), left = a.filter(x => !c.ticks[x]).length, ready = !!c.r;
+  $('cases').innerHTML = CASES.map(k => `<button data-case="${k.id}" aria-pressed="${k.id === S.id}">${k.name}</button>`).join('');
+  $('note').value = c.note;
+  $('to').textContent = c.client || 'Client';
+  $('wait').hidden = ready; $('wait').textContent = 'Press “Write the update” to turn the note into a message.';
+  $('msg').hidden = !ready || editing; $('msg').textContent = c.msg; $('edit').hidden = !ready || !editing;
+  $('state').hidden = !ready; $('state').className = 'state' + (c.ok ? ' done' : '');
+  $('state').textContent = c.ok ? 'Approved' : 'Waiting for you';
+  $('ok').disabled = !ready || editing || c.ok || left > 0; $('change').disabled = !ready; $('change').textContent = editing ? 'Save' : 'Edit'; $('copy').disabled = !ready || !c.ok || editing;
+  $('say').textContent = !ready || editing ? '' : say || (c.ok ? 'Approved. Copy it into WhatsApp.' : left ? `Tick ${left} check${left > 1 ? 's' : ''} on the “For you only” list, then approve.` : 'Ready for you to approve.');
+  const li = (t, x) => `<li><b>${t}</b>${x}</li>`;
+  $('mine').innerHTML = !ready ? '<li>Checks, internal notes and anything kept away from the client will appear here.</li>'
+    : a.map((x, i) => `<li class="ask"><label><input type="checkbox" id="t${i}" data-tick="${esc(x)}"${c.ticks[x] ? ' checked' : ''}><span>${esc(x)}</span></label></li>`).join('')
+    + c.r.kept_back.map(k => li('Kept from the client', esc(k.what) + (k.why ? '. ' + esc(k.why) : '') + '.')).join('')
+    + (c.r.site_note.length ? li('Site diary, ' + esc(c.day), c.r.site_note.map(esc).join('<br>')) : '');
+  drawRows();
+}
+
+/* ---- Events ---- */
+$('cases').onclick = e => { const b = e.target.closest('[data-case]'); if (b) { S.id = b.dataset.case; editing = false; say = ''; draw(); } };
+$('prepared').onclick = () => { const k = kase(), c = cur(), r = clean(k.prepared); editing = false; say = ''; Object.assign(c, {note:k.note, client:k.client, used:k.note, r, src:'prepared', msg:r.client_message, ticks:{}, ok:false, day:today()}); draw(); };
+$('mine').onchange = e => { if (e.target.dataset.tick) { const c = cur(), id = e.target.id; c.ticks[e.target.dataset.tick] = e.target.checked; if (!e.target.checked) c.ok = false; say = ''; draw(); $(id)?.focus(); } };
+$('ok').onclick = () => { cur().ok = true; say = ''; draw(); };
+$('change').onclick = () => { const c = cur(); if (editing) { const v = $('edit').value.trim(); if (v && v !== c.msg) { c.msg = v; c.ok = false; } } else $('edit').value = c.msg; editing = !editing; say = ''; draw(); if (editing) $('edit').focus(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(cur().msg); say = 'Copied. Paste it into WhatsApp.'; } catch { say = 'Copying is blocked here. Select the message and copy it.'; } draw(); };
+$('q').oninput = drawRows;
+draw();
+}
+</script></body></html>

@@ -4,6 +4,7 @@ The Forgenbit company website: static pages hosted on GitHub Pages.
 
 - **Edit text:** change `src/pages.mjs`, run `node src/build.mjs`, and commit the rebuilt HTML files. Don't edit the HTML directly.
 - **Use cases:** add them at the top of the list in `src/use-cases.mjs`, then run the same build.
+- **Portfolio:** demos and client case studies are lists near the top of `src/pages.mjs`. Images go in `assets/portfolio/`. The public demo is a single page, `demos/site-update/index.html`, edited directly.
 - **Header, footer and page tags:** `src/build.mjs`. **Styles:** `assets/site.css`. **Behaviour:** `assets/site.js`.
 - **Enquiries email:** `EMAIL` at the top of `src/pages.mjs`. The contact form opens the visitor's email app with the message filled in.
 - **Preview locally:** `python3 -m http.server`, then open http://localhost:8000.

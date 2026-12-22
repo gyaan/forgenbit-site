@@ -51,7 +51,7 @@ a{color:var(--rose);text-underline-offset:3px}
 .top nav a[aria-current]{color:#fff;border-color:var(--pink)}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 .top details{display:none}
-@media(max-width:960px){
+@media(max-width:1080px){
   .top .wrap>nav{display:none}.top .btn{margin-left:auto}
   .top details{display:block}
   .top summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 4px;font-weight:600;font-size:15px;cursor:pointer}
@@ -240,3 +240,11 @@ footer.site a.logo:hover{text-decoration:none}
 @media(min-width:641px){.uclinks a{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .uchead .cur button[aria-pressed=true]{background:var(--plum);color:#fff}
 .uc .fit>span{display:inline-block}
+
+/* portfolio */
+.demo{padding-block:clamp(44px,5.5vw,80px);border-bottom:1px solid var(--line)}
+.demo:last-child{border:0}
+.demo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.demo .split{margin-top:32px}
+.demo .who{color:var(--rose);font-weight:600;font-size:15px;margin-bottom:8px}
+.demo .d{font-size:18px;color:var(--mute);margin-bottom:20px}
