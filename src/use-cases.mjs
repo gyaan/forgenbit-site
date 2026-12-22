@@ -22,12 +22,6 @@ export const offers = {
 };
 
 export const useCases = [
-  { id: 'tax-notices', added: '2026-12-22', audience: 'company', who: 'CA and accounting firms',
-    title: 'Get a tax notice reply drafted before the partner sits down',
-    problem: 'A new Income Tax Act has applied since 1 April 2026, while earlier years stay under the old one. Partners now check two sets of section numbers on top of the usual drafting.',
-    source: ['Free Press Journal', 'https://www.freepressjournal.in/business/new-income-tax-act-replaces-1961-law-from-april-1-2026'],
-    build: 'An assistant that reads the notice and the client’s documents, drafts a reply in the firm’s format and shows where each figure came from.',
-    person: 'A qualified person checks, edits and signs every reply.', offer: 'ca' },
   { id: 'late-payments', added: '2026-12-22', audience: 'company', who: 'Traders, manufacturers and service firms',
     title: 'Chase late invoices without the awkward calls',
     problem: 'Small businesses in India wait 73 days on average for an invoice to be paid, according to a 2026 Recordent report on about 1.1 lakh firms.',
@@ -64,6 +58,12 @@ export const useCases = [
     source: ['Slite', 'https://slite.com/en/learn/enterprise-search-survey-findings'],
     build: 'An assistant that answers from your own documents, links to the page it used and says so when it can’t find an answer.',
     person: 'You choose which documents it can read and who can ask.', offer: 'agent' },
+  { id: 'tax-notices', added: '2026-12-22', audience: 'company', who: 'CA and accounting firms',
+    title: 'Get a tax notice reply drafted before the partner sits down',
+    problem: 'A new Income Tax Act has applied since 1 April 2026, while earlier years stay under the old one. Partners now check two sets of section numbers on top of the usual drafting.',
+    source: ['Free Press Journal', 'https://www.freepressjournal.in/business/new-income-tax-act-replaces-1961-law-from-april-1-2026'],
+    build: 'An assistant that reads the notice and the client’s documents, drafts a reply in the firm’s format and shows where each figure came from.',
+    person: 'A qualified person checks, edits and signs every reply. Low-cost apps draft notice replies too, so if that is all you need, we will point you to one.', offer: 'ca' },
   { id: 'hiring', added: '2026-12-22', audience: 'company', who: 'Small firms hiring without an HR team',
     title: 'Get through 200 applications fairly',
     problem: 'Applicants per open role in India have more than doubled since early 2022, according to LinkedIn. In a small firm, the owner often reads them at night.',

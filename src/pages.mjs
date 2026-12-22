@@ -11,25 +11,33 @@ const close = (h, p, about = 'scan', label = 'Book a free Quick-Scan') => `<sect
 /* ---------- sample work ---------- */
 const desk = `<figure>
 <div class="desk">
-  <div class="bar"><b>Notice Reply Drafter</b><span class="state">Waiting for partner review</span></div>
+  <div class="bar"><b>Quotation agent</b><span class="state">Waiting for your approval</span></div>
   <div class="body">
     <div class="sheet">
-      <p><b>Subject: Response to intimation under section 143(1), AY 2026-27</b></p>
-      <p>Sir/Madam,</p>
-      <p>The intimation allows TDS credit that is lower than the amount claimed by <mark>₹18,400</mark>.</p>
-      <p>The difference relates to one deductor, whose TDS statement was filed late. The credit <mark>now appears in the assessee's Form 26AS</mark>, a copy of which is attached.</p>
-      <p>We request that the credit be allowed and the intimation be rectified under <mark>section 154</mark>.</p>
+      <p><b>Quotation: 40 office chairs, delivered to Pune</b></p>
+      <p>Dear Ms Mehta,</p>
+      <p>Thank you for your enquiry. We can supply 40 mesh-back office chairs at <mark>₹4,250 each</mark>, a total of ₹1,70,000 plus GST.</p>
+      <p>Delivery takes <mark>7 working days</mark> from your order. Payment is due within 30 days of the invoice.</p>
+      <p>Freight to Pune: <mark>to be confirmed</mark></p>
     </div>
     <ul class="notes">
-      <li><b>Amount matched</b>Form 26AS and Form 16A both show ₹18,400.</li>
-      <li><b>Old Act applies</b>AY 2026-27 falls under the 1961 Act, so its section numbers are kept.</li>
-      <li class="ask"><b>Please confirm</b>Has the client already filed a rectification request?</li>
+      <li><b>Price checked</b>From your current price list, for 25 chairs or more.</li>
+      <li><b>Terms matched</b>Same payment terms as this customer's last order.</li>
+      <li class="ask"><b>Please confirm</b>Pune isn't on the freight rate card. What should we charge?</li>
     </ul>
   </div>
-  <div class="foot" aria-hidden="true"><span>Approve draft</span><span>Send back with a note</span></div>
+  <div class="foot" aria-hidden="true"><span>Approve and send</span><span>Send back with a note</span></div>
 </div>
-<figcaption class="under">Sample with made-up client details. The agent drafts, shows its sources and asks. A partner decides.</figcaption>
+<figcaption class="under">Sample with a made-up customer. The agent drafts, shows its sources and asks. You decide.</figcaption>
 </figure>`;
+
+const monthly = `<figure><div class="panel"><header>Your firm this month <span>CA AI Office update</span></header><div class="in"><ul class="track">
+<li><span>Staff session: writing clear client letters with AI</span><b>Done</b></li>
+<li><span>Built for you: fee reminder list from the billing sheet</span><b>Live</b></li>
+<li><span>Templates updated for the new Income Tax Act</span><b>Done</b></li>
+<li><span>Staff question: can client PAN details go into the AI tool?</span><b>Answered</b></li>
+<li><span>Next month's two hours of automation</span><b class="w">You choose</b></li>
+</ul></div></div><figcaption>Sample monthly update for a made-up firm.</figcaption></figure>`;
 
 const chat = `<figure><div class="panel"><header>WhatsApp assistant <span>Coaching institute</span></header><div class="in chat">
 <p>Hi, is there a weekend batch for class 11 physics?</p>
@@ -58,11 +66,11 @@ const onboard = `<figure><div class="panel"><header>New client checklist <span>C
 <li><span>Intake form</span><b>Complete</b></li><li><span>PAN and address proof</span><b>Received</b></li><li><span>GST certificate</span><b class="w">Reminder sent</b></li><li><span>Engagement letter</span><b>Drafted for review</b></li><li><span>Welcome pack</span><b class="w">Waits for signature</b></li>
 </ul></div></div><figcaption>Sample checklist for a new client.</figcaption></figure>`;
 
-const agent = `<figure><div class="panel"><header>Quotation agent <span>Draft for approval</span></header><div class="in chat" style="background:#fff">
-<p class="us">Quote for Mehta Interiors: 40 office chairs, delivery to Pune, usual terms.</p>
-<p style="background:var(--tint)">Draft ready. I used the current price list and your standard 30-day terms. Freight to Pune isn't in the rate card, so I left that line blank for you.</p>
-<p class="sys">Sources: price list, terms template, rate card. Nothing is sent until you approve it.</p>
-</div></div><figcaption>Sample exchange with a made-up customer.</figcaption></figure>`;
+const agent = `<figure><div class="panel"><header>Staff assistant <span>Internal questions</span></header><div class="in chat" style="background:#fff">
+<p class="us">A customer wants to return a chair after 20 days. Is that allowed?</p>
+<p style="background:var(--tint)">Not under the standard policy, which allows 14 days. Page 3 says a manager can make an exception for a fault. Is the chair faulty?</p>
+<p class="sys">Source: Returns policy, page 3. The exception goes to a manager to approve.</p>
+</div></div><figcaption>Sample exchange with a made-up policy.</figcaption></figure>`;
 
 /* ---------- services ---------- */
 const services = [
@@ -114,16 +122,16 @@ const demos = [
     alt: 'A supervisor’s Hindi site note on the left, the English message to the client in the middle and private checks for the designer on the right.',
     text: 'A supervisor’s spoken note, in Hindi or English, becomes a message for the client. Every extra goes into a record with its cost, who agreed to it and the words they used.',
     list: ['Keeps internal matters, such as payment disputes, out of the client’s message', 'Asks before quoting a price the client has not approved', 'The designer approves every message'], href: '/demos/site-update/', cta: 'Try the demo' },
-  { id: 'notice-reply', who: 'CA firms', name: 'Notice Reply Drafter', img: 'notice-reply.webp', w: 1400, h: 1030,
-    alt: 'A sample tax notice on the left, the drafted reply in the middle and open questions for the partner on the right.',
-    text: 'It reads a tax notice and the client’s papers, then drafts a reply. Each figure links back to the paper it came from, and open questions are listed for the partner.',
-    list: ['Checks that each amount and date appears in the client’s file', 'Marks gaps instead of guessing', 'A partner reviews and signs every reply'], href: '/contact/?about=ca', cta: 'See it on a call',
-    note: 'The sample draft has not been reviewed by a CA. It shows how the tool works and is not tax advice.' },
   { id: 'client-report', who: 'Accounting firms and their clients', name: 'Monthly client report', img: 'client-report.webp', w: 1588, h: 1050, kind: 'Sample report',
     alt: 'Page one of a sample monthly report: sales and profit are up, cash is down, with a short explanation of each.',
     text: 'A client’s trial balance becomes a two-page report the business owner can understand: what changed, where the cash went, who owes money and what to ask next.',
     list: ['Carries the accounting firm’s own logo', 'Every figure is calculated from the trial balance and closing stock', 'A CA would check each report before it goes out'], href: '/assets/portfolio/sample-client-report.pdf', cta: 'Open the sample (PDF)',
     note: 'This shows the finished report. It is not a tool you can sign up for yet.' },
+  { id: 'notice-reply', who: 'CA firms', name: 'Notice Reply Drafter', img: 'notice-reply.webp', w: 1400, h: 1030,
+    alt: 'A sample tax notice on the left, the drafted reply in the middle and open questions for the partner on the right.',
+    text: 'It reads a tax notice and the client’s papers, then drafts a reply. Each figure links back to the paper it came from, and open questions are listed for the partner.',
+    list: ['Checks that each amount and date appears in the client’s file', 'Marks gaps instead of guessing', 'A partner reviews and signs every reply'], href: '/contact/?about=ca', cta: 'See it on a call',
+    note: 'The sample draft has not been reviewed by a CA. It shows how the tool works and is not tax advice.' },
 ];
 // Real client projects, added only with the client's written permission: { client, problem, built, result, quote }.
 const caseStudies = [];
@@ -158,14 +166,14 @@ export const pages = [
 </div></section>
 
 <section class="band dark"><div class="wrap split">
-  <div><h2>CA AI Office, for the work your practice software doesn't do</h2>
-  <p class="lead">Practice software handles filing and reminders. The drafting still lands on the partners. CA AI Office gives firms with 2 to 20 staff a set of assistants for that work, and someone to keep improving them.</p>
+  <div><h2>CA AI Office: your firm's AI, set up and run for you</h2>
+  <p class="lead">There are plenty of AI tools for CA firms. The hard part is choosing them, setting them up and getting staff to use them well. We do that for firms with 2 to 20 staff, and keep building every month.</p>
   <div class="go"><a class="btn" href="/ca-firms/">See CA AI Office</a></div></div>
   <dl class="defs">
-    <div><dt>Notice Reply Drafter</dt><dd>First drafts of replies to tax notices, with sources, for a partner to review.</dd></div>
-    <div><dt>New Act Navigator</dt><dd>Finds where an old Income Tax Act section sits in the new Act, and what changed.</dd></div>
-    <div><dt>Client Communication Writer</dt><dd>Letters, reminders and explanations in your firm's own style, in English or Hindi.</dd></div>
-    <div><dt>Audit and Report Helper</dt><dd>Working-paper notes, checklists and report narratives from the firm's own data.</dd></div>
+    <div><dt>Setup and staff training</dt><dd>Your AI tools set up in about a week, with two hours of hands-on training and written rules for client data.</dd></div>
+    <div><dt>Two hours of custom automation every month</dt><dd>You choose a repetitive job. We build the automation for it on your own accounts.</dd></div>
+    <div><dt>A monthly session and updates</dt><dd>Thirty minutes with your staff, and templates kept current as the law and the tools change.</dd></div>
+    <div><dt>Ongoing support</dt><dd>Someone to ask when a tool misbehaves or a new one looks tempting.</dd></div>
   </dl>
 </div></section>
 
@@ -233,26 +241,47 @@ ${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h
 </div></section>
 ${close('Want to see this with your own work?', 'Send us one example of the job you want help with. We will show you what a tool like this would do with it.', 'unsure', 'Send an example')}` },
 
-{ path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'AI assistants for CA firms with 2 to 20 staff: notice reply drafts, new Income Tax Act mapping, client letters and audit reports, set up and run for you.',
+{ path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, two hours of custom automation every month and ongoing support.',
   body: `
 <section class="band dark hero"><div class="wrap">
-  <div><h1>Give your partners their drafting hours back</h1><p class="lead">CA AI Office sets up four assistants around how your firm works, teaches your staff to use them and improves them every month. For CA firms with 2 to 20 staff.</p>
+  <div><h1>Your firm's AI, set up and run for you</h1><p class="lead">CA AI Office is a done-for-you service for CA firms with 2 to 20 staff. We set up the tools, train your people and build something new for your firm every month.</p>
   <div class="go"><a class="btn" href="/contact/?about=ca">Book a demo</a><a class="btn line" href="#price">See the price</a></div></div>
-  ${desk}
+  ${monthly}
 </div></section>
 
 <section class="band"><div class="wrap split">
-  <div><h2>Four assistants for writing, checking and explaining</h2><p class="lead">Every output is a draft. A qualified person in your firm reviews it, changes it and signs it.</p></div>
+  <div><h2>What we do for your firm</h2><p class="lead">Good AI tools for CAs are easy to buy. Getting a busy firm to use them safely, every day, takes someone's time. We make it our job.</p></div>
   <dl class="defs">
-    <div><dt>Notice Reply Drafter</dt><dd>Reads the notice and the client's documents, then drafts a reply in your firm's format. It shows where each figure came from and lists what the client still has to confirm.</dd></div>
-    <div><dt>New Act Navigator</dt><dd>Maps sections of the Income Tax Act 1961 to the new Act in force since 1 April 2026, and explains what changed for the client in front of you.</dd></div>
-    <div><dt>Client Communication Writer</dt><dd>Engagement letters, fee reminders and plain explanations of tax matters, in your firm's style, in English or Hindi.</dd></div>
-    <div><dt>Audit and Report Helper</dt><dd>Checklists, working-paper drafts, management letter points and project report narratives from the firm's own data.</dd></div>
+    <div><dt>Setup and training</dt><dd>A private AI workspace for your firm, ready in about a week. Your staff get two hours of hands-on training with your own kind of work.</dd></div>
+    <div><dt>Two hours of custom automation, every month</dt><dd>Pick a job your team repeats, such as a fee reminder list or a report that is copied together by hand. We build it and connect it to the tools you use.</dd></div>
+    <div><dt>A monthly session and updates</dt><dd>Thirty minutes to answer questions and show what is new. We update your templates as the law and the tools change.</dd></div>
+    <div><dt>Ongoing support</dt><dd>We keep everything working, fix what breaks and tell you plainly when a new tool is worth your money.</dd></div>
+    <div><dt>Written data rules</dt><dd>One clear page on what staff may and may not put into AI tools, with the DPDP Act and your confidentiality duties in mind.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <h2>What a month looks like</h2><p class="lead">A sample plan. Yours depends on where your team loses the most time.</p>
+  <ol class="path">
+    <li><span class="when">Week 1</span><h3>Choose</h3><p>You pick the job to automate. We agree what a good result is.</p></li>
+    <li><span class="when">Week 2</span><h3>Build</h3><p>We build it on your accounts and test it on your examples.</p></li>
+    <li><span class="when">Week 3</span><h3>Put to use</h3><p>We show your staff, then fix whatever gets in their way.</p></li>
+    <li><span class="when">Week 4</span><h3>Review</h3><p>The monthly session, template updates and a short summary.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div><h2>Four assistants are included</h2><p class="lead">We set them up with your firm's formats and templates. Every output is a draft that a qualified person reviews, changes and signs.</p></div>
+  <dl class="defs">
+    <div><dt>Client letters</dt><dd>Engagement letters, fee reminders and plain explanations of tax matters, in your firm's style, in English or Hindi.</dd></div>
+    <div><dt>Audit and report drafting</dt><dd>Checklists, working-paper drafts, management letter points and project report narratives from the firm's own data.</dd></div>
+    <div><dt>New Income Tax Act lookups</dt><dd>Finds where a section of the 1961 Act sits in the new Act in force since 1 April 2026, and explains what changed.</dd></div>
+    <div><dt>Notice replies</dt><dd>First drafts in your firm's format, showing where each figure came from and what the client still has to confirm.</dd></div>
   </dl>
 </div></section>
 
 <section class="band tint"><div class="wrap split even">
-  <div><h2>Try the simplest part: old section to new</h2><p class="lead">This small table covers eight common sections. In CA AI Office, the Navigator also explains the change and drafts the note to your client.</p>
+  <div><h2>Try a small one: old section to new</h2><p class="lead">This table covers eight common sections. The assistant we set up also explains the change and drafts the note to your client.</p>
   <p class="note" style="margin-top:18px">For reference only. Always check the text of the Act. Earlier years, up to AY 2026-27, stay under the 1961 Act.</p></div>
   <div class="panel"><header>Section finder <span>Income Tax Act</span></header><div class="in look">
     <label for="old-section">Section in the 1961 Act<select id="old-section">${sections.map(([o, n, t], i) => `<option value="${o}" data-n="${n}"${i === 4 ? ' selected' : ''}>${o}: ${t}</option>`).join('')}</select></label>
@@ -261,11 +290,9 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 </div></section>
 
 <section class="band"><div class="wrap split">
-  <div><h2>What we set up, and what we leave alone</h2></div>
-  <div class="split even" style="align-items:start;gap:40px">
-    <div><h3 style="margin-bottom:16px">Included</h3>${ticks(['Private AI workspace for your firm', 'Four assistants set up with your formats', 'Template library, updated as the law changes', 'Two hours of staff training, then a short monthly session', 'Two hours of custom automation a month', 'Written rules on what may go into AI tools'])}</div>
-    <div><h3 style="margin-bottom:16px">Use existing tools for</h3><p style="color:var(--mute)">GST document chasing, invoice entry and Tally sync. Products such as CAflow, Turia and Tally already do this well at a low price. We will help you pick one and connect it, and we won't charge you to rebuild it.</p></div>
-  </div>
+  <h2>We don't rebuild what you can buy cheaply</h2>
+  <div><p class="lead" style="margin-top:0">Good low-cost products already handle GST document chasing, invoice entry and Tally sync, including CAflow, Turia and Tally's own tools. Others draft notice replies.</p>
+  <p style="margin-top:18px;color:var(--mute)">If one of them is all you need, we will tell you. If you use several, we help you choose, connect them and train your staff, so you pay us for the work around the tools and not for copies of them.</p></div>
 </div></section>
 
 <section class="band" id="price" style="padding-top:0"><div class="wrap"><div class="lead-offer">
@@ -278,10 +305,11 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 <section class="band tint"><div class="wrap split"><h2>Questions partners ask</h2>${faq([
   ['Can the assistants file or send anything on their own?', 'No. They produce drafts for a person in your firm to review. Nothing is filed or sent to a client or the department by an assistant.'],
   ['Where does our client data go?', 'It stays in your firm’s own accounts, with access limited to the people you choose. We write down with you what may and may not be put into AI tools, with the DPDP Act and your confidentiality duties in mind.'],
-  ['Couldn’t we just use ChatGPT?', 'You can, and some staff probably do. What firms usually lack is the setup: assistants that know your formats, shared templates, clear data rules, training and someone to keep it all current.'],
+  ['Couldn’t we just use ChatGPT?', 'You can, and some staff probably do. What firms usually lack is time: to set it up around their own formats, agree data rules, train everyone and keep it current. That is the part we do.'],
+  ['We already pay for a CA tool with AI. Is this still useful?', 'It can be. We work with the tools you have, connect them where possible and use the monthly hours for jobs they don’t cover. If your tool already does everything you need, we will say so on the first call.'],
   ['What if a draft is wrong?', 'Some will be. That is why each draft shows its sources and flags what it isn’t sure of, and why a qualified person signs off. We use the mistakes you report to improve the assistants.'],
 ])}</div></section>
-${close('See it work on a sample notice', 'In a 30-minute demo we go through a made-up client file from notice to draft reply.', 'ca', 'Book a demo')}` },
+${close('See what we would set up for your firm', 'In a 30-minute demo we show the workspace on a made-up client file and talk through what to automate first.', 'ca', 'Book a demo')}` },
 
 { path: '/how-we-work/', title: 'How we work | Forgenbit', desc: 'How Forgenbit designs, builds, tests and runs AI agents: five phases, a written quality check before launch and clear rules for your data.',
   body: `
@@ -314,7 +342,7 @@ ${close('Show us the process, we will show you the plan', 'Start with a free 30-
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Prices you can plan around</h1><p class="lead">We publish what things cost and confirm a fixed price in writing before we start.</p>${curSwitch}</div></section>
 <section class="band"><div class="wrap">
-  <div class="lead-offer"><div><h2><span class="inr">CA AI Office</span><span class="usd">Practice AI Office</span></h2><p class="lead"><span class="inr">Four AI assistants for CA firms, with setup, training, templates and two hours of custom automation a month.</span><span class="usd">Four AI assistants for bookkeeping and accounting practices, adapted to your country, with training, templates and two hours of custom automation a month.</span></p><div class="go"><a class="btn" href="/ca-firms/">See what's included</a></div></div>
+  <div class="lead-offer"><div><h2><span class="inr">CA AI Office</span><span class="usd">Practice AI Office</span></h2><p class="lead"><span class="inr">A done-for-you AI service for CA firms: setup, staff training, two hours of custom automation every month, updates and support. Four assistants are included.</span><span class="usd">A done-for-you AI service for bookkeeping and accounting practices, adapted to your country: setup, staff training, two hours of custom automation every month, updates and support. Four assistants are included.</span></p><div class="go"><a class="btn" href="/ca-firms/">See what's included</a></div></div>
   <div><p class="big">${money('₹4,999', '$249')} <small>a month</small></p><p style="margin-top:14px">Plus ${money('₹9,999', '$499')} for setup. 3-month minimum.</p><p class="inr" style="margin-top:14px"><b>First five firms:</b> free setup and ₹2,999 a month for 3 months.</p></div></div>
 
   <h2 style="margin-top:clamp(56px,7vw,96px)">Projects</h2>
