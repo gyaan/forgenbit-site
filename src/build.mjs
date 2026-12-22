@@ -7,7 +7,7 @@ import { useCases, offers } from './use-cases.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://forgenbit.com';
-const nav = [['/services/', 'Services'], ['/use-cases/', 'Use cases'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
+const nav = [['/services/', 'Services'], ['/use-cases/', 'Use cases'], ['/portfolio/', 'Portfolio'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
 const mark = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>';
 const links = path => nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
@@ -45,7 +45,7 @@ ${body}
 <footer class="site"><div class="wrap">
   <div class="g">
     <div><a class="logo" href="/">${mark}forgenbit</a><p>AI agents and automations, designed, built and run for accounting firms and small businesses. Based in India, working with clients in India and overseas.</p></div>
-    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/use-cases/">Use cases</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
+    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/use-cases/">Use cases</a><br><a href="/portfolio/">Portfolio</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
     <div><h3>Company</h3><a href="/about/">About</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
     <div><h3>Contact</h3><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/contact/">Send an enquiry</a></div>
   </div>
@@ -74,6 +74,6 @@ for (const p of pages) {
   writeFileSync(file, layout(p));
 }
 const listed = pages.filter(p => !p.noindex);
-writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `  <url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...listed.map(p => p.path), '/demos/site-update/'].map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages`);
