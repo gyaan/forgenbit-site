@@ -3,10 +3,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, EMAIL } from './pages.mjs';
+import { useCases, offers } from './use-cases.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://forgenbit.com';
-const nav = [['/services/', 'Services'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
+const nav = [['/services/', 'Services'], ['/use-cases/', 'Use cases'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
 const mark = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>';
 const links = path => nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
@@ -44,7 +45,7 @@ ${body}
 <footer class="site"><div class="wrap">
   <div class="g">
     <div><a class="logo" href="/">${mark}forgenbit</a><p>AI agents and automations, designed, built and run for accounting firms and small businesses. Based in India, working with clients in India and overseas.</p></div>
-    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
+    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/use-cases/">Use cases</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
     <div><h3>Company</h3><a href="/about/">About</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
     <div><h3>Contact</h3><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/contact/">Send an enquiry</a></div>
   </div>
@@ -54,6 +55,18 @@ ${body}
 </body>
 </html>
 `;
+
+// Stop the build if a use case is incomplete.
+const seen = new Set();
+for (const u of useCases) {
+  const missing = ['id', 'added', 'who', 'title', 'problem', 'build', 'person'].filter(k => !u[k]);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(u.added)) missing.push('added as YYYY-MM-DD');
+  if (u.audience === 'company' ? !offers[u.offer] : u.audience !== 'person' || !u.prompt) missing.push('audience with its offer or prompt');
+  if (u.source && !/^https:\/\//.test(u.source[1])) missing.push('https source link');
+  if (seen.has(u.id)) missing.push('unique id');
+  if (missing.length) throw new Error(`Use case "${u.id}" needs: ${missing.join(', ')}`);
+  seen.add(u.id);
+}
 
 for (const p of pages) {
   const file = join(root, p.file ?? join(p.path, 'index.html'));

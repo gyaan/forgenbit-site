@@ -1,3 +1,5 @@
+import { useCases, offers } from './use-cases.mjs';
+
 export const EMAIL = 'hello@forgenbit.com';
 
 const money = (inr, usd) => `<span class="inr">${inr}</span><span class="usd">${usd}</span>`;
@@ -91,6 +93,20 @@ const phases = [
 
 const sections = [['80C', '123', 'Deduction for investments and payments'], ['80D', '126', 'Health insurance premiums'], ['139', '263', 'Return of income'], ['142', '268', 'Inquiry before assessment'], ['143', '270', 'Processing of return and assessment'], ['154', '287', 'Rectification of mistake'], ['44AB', '63', 'Tax audit'], ['44AD', '58', 'Presumptive taxation']];
 
+/* ---------- use cases ---------- */
+const forCompanies = useCases.filter(u => u.audience === 'company');
+const forPeople = useCases.filter(u => u.audience === 'person');
+const newest = new Date(useCases.map(u => u.added).sort().at(-1)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const useCase = u => {
+  const o = offers[u.offer];
+  return `<article class="uc" id="${u.id}">
+  <div><p class="who">${u.who}</p><h3>${u.title}</h3></div>
+  <div class="what"><p>${u.problem}${u.source ? ` <a class="src" href="${u.source[1]}" rel="noopener">Source: ${u.source[0]}</a>` : ''}</p>
+  <p><b>What we can build</b>${u.build}</p><p><b>What stays with you</b>${u.person}</p>
+  ${o ? `<p class="fit"><a href="${o.href}">${o.name}</a> <span>${money(o.inr, o.usd)}</span></p>` : `<details><summary>Try it yourself first</summary><p>Paste this into the AI assistant you already use:</p><blockquote>${u.prompt}</blockquote></details>`}</div>
+</article>`;
+};
+
 /* ---------- pages ---------- */
 export const pages = [
 { path: '/', title: 'Forgenbit | AI agents and automation for accounting firms and small businesses',
@@ -113,6 +129,11 @@ export const pages = [
 <section class="band"><div class="wrap split">
   <div><h2>Five services, each with one clear result</h2><p class="lead">Start with the job that costs your team the most time. Add the next one when the first is paying off.</p></div>
   <ul class="index">${services.map(s => `<li><a href="/services/#${s.id}"><h3>${s.name}</h3><p>${s.short}</p><span class="cost">${money(s.inr, s.usd)}</span></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="band tint"><div class="wrap split">
+  <div><h2>Where AI can take work off you</h2><p class="lead">Real problems for companies and for individuals, with what we can build for each. We keep adding to the list.</p><p style="margin-top:22px"><a class="more" href="/use-cases/">See all ${useCases.length} use cases</a></p></div>
+  <ul class="index uclinks">${[...forCompanies.slice(0, 3), ...forPeople.slice(0, 3)].map(u => `<li><a href="/use-cases/#${u.id}"><h3>${u.title}</h3><p>${u.who}</p></a></li>`).join('')}</ul>
 </div></section>
 
 <section class="band dark"><div class="wrap split">
@@ -162,6 +183,21 @@ ${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.n
   <div><h3>AI Team Workshop</h3><p>Practical training for your staff on ChatGPT, Claude and Gemini, including what is safe to share. From ${money('₹15,000 for a half day', '$750 for a remote half day')}.</p></div>
 </div></div></section>
 ${close('Not sure which one you need?', 'A Quick-Scan is a free 30-minute call. You get three ideas on one page within two days.')}` },
+
+{ path: '/use-cases/', title: 'AI use cases for companies and individuals | Forgenbit', desc: 'Everyday problems AI can help with, from late invoices and tenders to rejected insurance claims and job searches, and what Forgenbit can build for each.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>Problems AI can take off your hands</h1><p class="lead">Each one starts with a real problem and says what we can build, and what a person still decides. These are ideas we can build for you. We are a new company, so they are not past client projects.</p>
+<div class="go"><a class="btn" href="#companies">For companies</a><a class="btn line" href="#individuals">For individuals</a></div>
+<p class="note" style="margin-top:24px">${useCases.length} use cases. Last added on ${newest}.</p></div></section>
+<section class="band" id="companies"><div class="wrap"><div class="uchead"><div><h2>For companies</h2><p class="lead">Each links to the service it falls under and its starting price.</p></div>${curSwitch}</div>
+${forCompanies.map(useCase).join('\n')}
+</div></section>
+<section class="band tint" id="individuals"><div class="wrap"><h2>For individuals</h2><p class="lead">Each comes with something to try yourself, free. If you would like it set up for you, tell us what you need and we will give you a price before any work starts.</p>
+<p class="note" style="margin-top:14px">Remove names, account numbers and ID numbers before you paste a document into an AI tool.</p>
+${forPeople.map(useCase).join('\n')}
+<div class="go"><a class="btn" href="/contact/?about=personal">Ask about a personal set-up</a></div>
+</div></section>
+${close('Is your problem missing from the list?', 'Tell us what takes up your time. We will say whether AI can help, and it may become the next use case here.', 'unsure', 'Tell us the problem')}` },
 
 { path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'AI assistants for CA firms with 2 to 20 staff: notice reply drafts, new Income Tax Act mapping, client letters and audit reports, set up and run for you.',
   body: `
@@ -304,9 +340,9 @@ ${close('Talk to Gyan', 'Thirty minutes, no slides. Bring the job you would most
     <h3 style="margin:40px 0 16px">What happens next</h3>${ticks(['We read it and reply by email with a time for a call', 'We talk for 30 minutes about how the work is done today', 'You get one page with three ideas and what each would cost'])}
     <h3 style="margin:36px 0 4px">Prefer email?</h3><a href="mailto:${EMAIL}">${EMAIL}</a></div>
   <div class="panel"><div class="in" style="padding:clamp(20px,3vw,36px)"><form id="enquiry" data-to="${EMAIL}" novalidate>
-    <div class="two"><label for="name">Your name<input id="name" name="name" autocomplete="name" required></label><label for="email">Work email<input id="email" name="email" type="email" autocomplete="email" required></label></div>
+    <div class="two"><label for="name">Your name<input id="name" name="name" autocomplete="name" required></label><label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label></div>
     <div class="two"><label for="company">Company<input id="company" name="company" autocomplete="organization"></label><label for="size">Team size<select id="size" name="size"><option>1 to 10</option><option>11 to 50</option><option>51 to 250</option><option>More than 250</option></select></label></div>
-    <label for="interest">Interested in<select id="interest" name="interest"><option data-k="scan">Free AI Quick-Scan</option><option data-k="ca">CA AI Office or Practice AI Office</option>${services.map(s => `<option>${s.name}</option>`).join('')}<option>Managed Agents</option><option>AI Team Workshop</option><option data-k="unsure">Something else</option></select></label>
+    <label for="interest">Interested in<select id="interest" name="interest"><option data-k="scan">Free AI Quick-Scan</option><option data-k="ca">CA AI Office or Practice AI Office</option>${services.map(s => `<option>${s.name}</option>`).join('')}<option>Managed Agents</option><option>AI Team Workshop</option><option data-k="personal">Something for myself, not a company</option><option data-k="unsure">Something else</option></select></label>
     <label for="message">What would you like help with?<textarea id="message" name="message"></textarea></label>
     <button class="btn" type="submit" style="justify-self:start">Write the email</button>
     <p class="note">This opens your email app with your message filled in, so you can check it before sending.</p>

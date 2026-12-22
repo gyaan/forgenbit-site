@@ -1,0 +1,108 @@
+// Use cases shown on /use-cases/. Put new ones at the top of the list, then run: node src/build.mjs
+//
+// id       short and unique; it becomes the link /use-cases/#id
+// added    date added, YYYY-MM-DD
+// audience 'company' or 'person'
+// who      who has this problem
+// title    the result, in the reader's words
+// problem  the problem in one or two sentences. A figure needs a source, and the text must say whose figure it is
+// source   [name, link], only when the problem quotes a figure or a report
+// build    what we would build. We can build these; never describe them as past client work
+// person   what a person still decides
+// offer    company only: a key of `offers` below
+// prompt   person only: something to try in any AI assistant today
+
+export const offers = {
+  quick: { name: 'Quick Automation', href: '/pricing/', inr: 'From ₹24,999', usd: 'From $750' },
+  leads: { name: 'Lead Follow-up Automation', href: '/services/#leads', inr: 'From ₹24,999', usd: 'From $750' },
+  reports: { name: 'Reports on Autopilot', href: '/services/#reports', inr: 'From ₹24,999', usd: 'From $750' },
+  whatsapp: { name: 'WhatsApp AI Assistant', href: '/services/#whatsapp', inr: 'From ₹39,999', usd: 'On request' },
+  agent: { name: 'Custom AI Agent', href: '/services/#agent', inr: 'From ₹75,000', usd: 'From $2,500' },
+  ca: { name: 'CA AI Office', href: '/ca-firms/', inr: '₹9,999 setup, then ₹4,999 a month', usd: '$499 setup, then $249 a month' },
+};
+
+export const useCases = [
+  { id: 'tax-notices', added: '2026-12-22', audience: 'company', who: 'CA and accounting firms',
+    title: 'Get a tax notice reply drafted before the partner sits down',
+    problem: 'A new Income Tax Act has applied since 1 April 2026, while earlier years stay under the old one. Partners now check two sets of section numbers on top of the usual drafting.',
+    source: ['Free Press Journal', 'https://www.freepressjournal.in/business/new-income-tax-act-replaces-1961-law-from-april-1-2026'],
+    build: 'An assistant that reads the notice and the client’s documents, drafts a reply in the firm’s format and shows where each figure came from.',
+    person: 'A qualified person checks, edits and signs every reply.', offer: 'ca' },
+  { id: 'late-payments', added: '2026-12-22', audience: 'company', who: 'Traders, manufacturers and service firms',
+    title: 'Chase late invoices without the awkward calls',
+    problem: 'Small businesses in India wait 73 days on average for an invoice to be paid, according to a 2026 Recordent report on about 1.1 lakh firms.',
+    source: ['MediaBrief on the Recordent report', 'https://mediabrief.com/recordent-report-highlights-working-capital-stress-for-indian-smes-as-average-overdue-receivables-cross-%E2%82%B93-83-crore/'],
+    build: 'A daily check of your invoice list that writes a polite reminder for each late customer, changes the tone as the delay grows and stops once payment is recorded.',
+    person: 'You approve the reminders and make the call when a customer disputes a bill.', offer: 'quick' },
+  { id: 'property-leads', added: '2026-12-22', audience: 'company', who: 'Property agents and developers',
+    title: 'Find the serious buyers in a pile of enquiries',
+    problem: 'One developer’s marketing head says it is not unusual for 70 to 80% of raw digital leads to drop out before a site visit. The sales team still has to call them all.',
+    source: ['exchange4media', 'https://www.exchange4media.com/marketing-news/the-click-that-goes-nowhere-realtys-growing-lead-to-sale-gap-158636.html'],
+    build: 'A first reply within minutes that asks about budget, area and timing, saves the answers in your CRM or sheet and offers a visit slot to buyers who fit.',
+    person: 'Your sales team handles price, visits and every serious buyer.', offer: 'leads' },
+  { id: 'customer-questions', added: '2026-12-22', audience: 'company', who: 'Coaching institutes, shops and local services',
+    title: 'Answer the same WhatsApp questions at any hour',
+    problem: 'Timings, fees, stock and delivery dates get asked all day and after closing. In a global ServiceNow study, 44% of customers said they would switch to a competitor over poor or slow service.',
+    source: ['Business Today on the ServiceNow study', 'https://www.businesstoday.in/technology/news/story/servicenow-report-reveals-how-speed-empathy-and-ai-are-transforming-customer-experience-in-india-519325-2026-03-05'],
+    build: 'An assistant on your WhatsApp Business number that answers from your own price list and FAQs, and books people in.',
+    person: 'Refunds, complaints and discounts go to your team with the full chat.', offer: 'whatsapp' },
+  { id: 'owner-report', added: '2026-12-22', audience: 'company', who: 'Owners who work from several tools',
+    title: 'Stop rebuilding the same spreadsheet every week',
+    problem: 'Small business owners in the US spend 11.9 hours a week in spreadsheets on average, according to a 2026 Xero survey of 1,000 owners.',
+    source: ['Xero', 'https://www.xero.com/uk/media-releases/spreadsheet-tax/'],
+    build: 'A report that collects sales, dues and enquiries from your tools, then reaches you on WhatsApp or email with two sentences on what needs attention.',
+    person: 'You agree what each number means and decide what to do about it.', offer: 'reports' },
+  { id: 'tenders', added: '2026-12-22', audience: 'company', who: 'Contractors and suppliers to government',
+    title: 'Know what a tender needs before you spend a week on it',
+    problem: 'Tata nexarc, a tender platform, lists improper documentation as the most common reason bids are rejected. The requirements are often spread across a long file and its annexures.',
+    source: ['Tata nexarc', 'https://blog.tatanexarc.com/tenders/reasons-of-tender-rejection'],
+    build: 'An agent that reads the tender, lists every document, date and eligibility rule with page numbers, and marks what your company already has on file.',
+    person: 'You decide whether to bid, set the price and submit it.', offer: 'agent' },
+  { id: 'staff-answers', added: '2026-12-22', audience: 'company', who: 'Teams of 10 or more',
+    title: 'Give staff one place to ask “how do we do this?”',
+    problem: 'Policies, price lists and past work sit in folders, chats and one senior person’s head. In a small survey by Slite, a software company, workers spent 3.2 hours a week searching for information.',
+    source: ['Slite', 'https://slite.com/en/learn/enterprise-search-survey-findings'],
+    build: 'An assistant that answers from your own documents, links to the page it used and says so when it can’t find an answer.',
+    person: 'You choose which documents it can read and who can ask.', offer: 'agent' },
+  { id: 'hiring', added: '2026-12-22', audience: 'company', who: 'Small firms hiring without an HR team',
+    title: 'Get through 200 applications fairly',
+    problem: 'Applicants per open role in India have more than doubled since early 2022, according to LinkedIn. In a small firm, the owner often reads them at night.',
+    source: ['People Matters on LinkedIn research', 'https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949'],
+    build: 'A summary of each application against the requirements you wrote, with the matching lines quoted, plus draft replies to every applicant.',
+    person: 'You read the summaries and decide. Nobody is rejected automatically.', offer: 'quick' },
+
+  { id: 'insurance-claim', added: '2026-12-22', audience: 'person', who: 'Anyone with a rejected health claim',
+    title: 'Understand why your claim was rejected, and reply',
+    problem: 'Insurers in India rejected about 8% of health claims in 2024-25, close to one in 12, according to reported IRDAI figures.',
+    source: ['NewsBytes on IRDAI data', 'https://www.newsbytesapp.com/news/business/1-in-12-health-insurance-claims-rejected-in-fy25-irdai/story'],
+    build: 'A private assistant that puts the rejection letter beside your policy wording, explains the clause in plain words, lists the papers to collect and drafts your letter to the insurer.',
+    person: 'You check the facts and send the letter. For a large claim, speak to a qualified adviser too.',
+    prompt: 'Here is my claim rejection letter and my policy wording, with my personal details removed. Quote the exact clause the insurer relied on, explain it in simple words, and list the documents that would help me ask for a review. Tell me what you are unsure about.' },
+  { id: 'job-search', added: '2026-12-22', audience: 'person', who: 'Job seekers',
+    title: 'Apply to fewer jobs, with a better CV for each',
+    problem: 'In LinkedIn research, 84% of professionals in India said they felt unprepared to find a new job in 2026.',
+    source: ['People Matters on LinkedIn research', 'https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949'],
+    build: 'A job-search workspace that compares each opening with your real experience, suggests CV edits, tracks what you sent and prepares interview questions.',
+    person: 'You keep every claim true and press send yourself.',
+    prompt: 'Here are my CV and a job description. List the five things this employer cares about most. For each, quote the line in my CV that proves it, or say it is missing. Do not invent experience.' },
+  { id: 'family-papers', added: '2026-12-22', audience: 'person', who: 'Families',
+    title: 'Keep a list of accounts and policies your family can find',
+    problem: 'About ₹2.2 lakh crore lies unclaimed in Indian banks, shares, insurance and provident funds, according to a 1 Finance Magazine report. Old contact details and missing nominees are among the reasons.',
+    source: ['Business Today', 'https://www.businesstoday.in/personal-finance/news/story/rs-22-lakh-crore-unclaimed-funds-lie-idle-across-banks-epf-insurance-stocks-mfs-524958-2026-04-10'],
+    build: 'A private register in your own Drive, filled in from the papers you scan, with nominees, renewal dates and reminders before anything lapses.',
+    person: 'You decide who can see it. Passwords and PINs never go in.',
+    prompt: 'Make me a one-page checklist of the accounts, policies and papers an Indian family should list for each other, with columns for the institution, the nominee, where the paper is kept and the renewal date. Leave out passwords and account numbers.' },
+  { id: 'freelance-admin', added: '2026-12-22', audience: 'person', who: 'Freelancers and consultants',
+    title: 'Spend less of your week on proposals and invoices',
+    problem: 'Freelancers lose 204 hours a year to admin, according to a 2026 Smallpdf survey of 397 freelancers and solo operators.',
+    source: ['Smallpdf', 'https://smallpdf.com/blog/freelancer-freedom-index'],
+    build: 'A set-up that turns your call notes into a draft proposal, the accepted proposal into an invoice, and an unpaid invoice into a reminder.',
+    person: 'You set the price and approve what clients receive.',
+    prompt: 'Turn these call notes into a one-page proposal with the client’s goal, what I will deliver, what is not included, the timeline and the price. Leave a blank wherever my notes do not give the answer.' },
+  { id: 'exam-revision', added: '2026-12-22', audience: 'person', who: 'Students and their parents',
+    title: 'Turn your own notes into a revision plan',
+    problem: 'The notes are in three places, the syllabus is long and the exam date will not move. Planning the revision takes time away from doing it.',
+    build: 'A study assistant that works from your syllabus and notes, plans each week, sets practice questions and returns to the topics you got wrong.',
+    person: 'You do the work. Check answers against your textbook, because AI makes mistakes.',
+    prompt: 'Here are my syllabus, my notes and my exam date. Make a weekly revision plan, then ask me five questions on the first topic, one at a time. Do not show an answer until I have tried.' },
+];
