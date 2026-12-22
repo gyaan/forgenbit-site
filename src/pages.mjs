@@ -441,6 +441,7 @@ ${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most
   body: `
 <section class="band"><div class="wrap prose"><h1 style="font-size:clamp(34px,4vw,48px)">Privacy</h1><p class="note">Last updated 22 December 2026</p>
 <h2>This website</h2><p>We don't use advertising trackers, analytics or cookies on this website. If you choose a currency, your browser remembers it on your own device. The site is hosted by GitHub Pages, which may log technical details such as IP addresses to keep the service secure.</p>
+<h2>The Site notes page</h2><p>Customers of our site notes service use a private page here to record notes. A recording stays on the phone until it is sent, then goes straight to the customer's own Google account and from there to Google's Gemini AI to be written up. This website doesn't receive or store it.</p>
 <h2>When you contact us</h2><p>The contact form doesn't store anything. It prepares an email in your own email app, and we receive what you choose to send. We use it to reply to you and to discuss the work you asked about. We don't sell it or add you to a mailing list.</p>
 <h2>Client projects</h2><p>Data used in client work is covered by a separate written agreement with each client.</p>
 <h2>Your choices</h2><p>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> to ask what we hold about you, to correct it or to have it deleted.</p></div></section>` },

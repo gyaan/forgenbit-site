@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Site notes | Forgenbit</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="description" content="A private page for Forgenbit site notes customers.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#1a0f1f"><meta name="apple-mobile-web-app-title" content="Site notes">
+<style>
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-rupee.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+:root{color-scheme:dark;--plum:#1a0f1f;--deep:#0d0710;--panel:#2a1a31;--edge:#5a4464;--mist:#d9cfe2;--pink:#ff8fa3;--ink:#1f1424;--rose:#a8274a;--ok:#8fd9b6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--plum);color:#fff;font:17px/1.5 Inter,"Noto Sans Devanagari",system-ui,sans-serif;min-height:100dvh}
+main{max-width:600px;margin:0 auto;padding:20px 18px 48px;display:grid;gap:18px}
+h1,h2,p,ul{margin:0}h1{font:600 26px/1.2 "Inter Tight",system-ui,sans-serif}h2{font:600 18px/1.3 "Inter Tight",system-ui,sans-serif}
+.logo{display:flex;align-items:center;gap:9px;font:600 18px "Inter Tight",system-ui,sans-serif;color:var(--mist)}
+.small{font-size:15px;color:var(--mist)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button,a.btn{font:inherit;font-weight:600;min-height:52px;padding:10px 20px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:#fff;cursor:pointer;text-align:center;text-decoration:none;display:grid;place-content:center}
+button.main,a.btn{background:var(--pink);border-color:var(--pink);color:var(--plum)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stack{display:grid;gap:14px}
+#rec{width:min(230px,64vw);height:min(230px,64vw);border-radius:50%;margin:14px auto;font-size:21px;line-height:1.3;background:var(--pink);border:0;color:var(--plum)}
+#rec.on{background:var(--rose);color:#fff;box-shadow:0 0 0 calc(4px + var(--lv,0)*26px) rgba(255,143,163,.28)}
+#clock{text-align:center;font:600 30px "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+audio{width:100%}
+textarea{width:100%;font:inherit;font-size:17px;min-height:230px;background:#fff;color:var(--ink);border:1px solid #94859e;border-radius:10px;padding:14px;resize:vertical}
+#typed{min-height:130px}
+.box{border-radius:10px;padding:14px 16px;background:var(--panel);border:1px solid var(--edge);overflow-wrap:anywhere}
+.box.bad{border-color:var(--pink)}.box.good{border-color:var(--ok)}
+details>summary::before{content:"+";margin-right:10px;color:var(--pink)}details[open]>summary::before{content:"\2013"}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks label{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--pink);background:var(--panel);border-radius:10px;padding:13px 14px;cursor:pointer}
+.checks input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--pink)}
+.kept{padding-left:20px;display:grid;gap:6px}
+.pick{display:grid;gap:10px}.pick button{text-align:left;place-content:center start}
+.said{white-space:pre-wrap}
+</style></head><body><main>
+<p class="logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>Site notes</p>
+<div id="none" class="stack" hidden><h1>This page needs your private link</h1><p class="small">Open the link you were sent. If it does not work, ask for a new one.</p></div>
+
+<section id="s" class="stack" hidden>
+  <h1 id="site">Today’s site note</h1>
+  <p class="small" id="hint" lang="hi-Latn">Kya kaam hua, client ne kya bola, kal kya hoga. Teen minute tak bol sakte hain.<br><span lang="en">Say what was done, what the client said and what is next. Up to three minutes.</span></p>
+  <button id="rec">Record</button>
+  <p id="clock" role="timer" hidden>0:00</p>
+  <div id="after" class="stack" hidden><audio id="play" controls></audio><button class="main" id="send">Bhejein / Send</button><button id="redo">Phir se record karein / Record again</button></div>
+  <details id="type"><summary>Likhkar bhejein / Type it instead</summary><div class="stack"><textarea id="typed" aria-label="Type the site note" maxlength="4000"></textarea><button id="sendText">Bhejein / Send</button></div></details>
+</section>
+
+<section id="d" class="stack" hidden>
+  <h1 id="dt">Client updates</h1>
+  <div id="pick" class="pick"></div>
+  <div id="one" class="stack" hidden>
+    <button id="back">Back to all notes</button>
+    <label class="stack"><h2 id="to">Message for the client</h2><textarea id="msg" maxlength="3000"></textarea></label>
+    <div id="keptBox" class="box" hidden><h2>Kept from the client</h2><ul class="kept" id="kept"></ul></div>
+    <div id="chBox" class="stack"><h2>Tick each check before you approve</h2><ul class="checks" id="checks"></ul></div>
+    <button class="main" id="ok">Approve</button>
+    <a class="btn" id="wa" target="_blank" rel="noopener" hidden>Open in WhatsApp</a>
+    <p class="small" id="waNote" hidden>WhatsApp opens with the message filled in. It is sent only when you press send there.</p>
+    <details><summary>What the supervisor said</summary><p class="said small" id="said"></p></details>
+  </div>
+</section>
+<p id="say" class="box" role="status" hidden></p>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const link = /^#([sd])\.([\w-]{20,200})\.([\w-]{20,100})$/, hash = link.test(location.hash) ? location.hash : store.get('site-note');
+const [, mode, dep, key] = link.exec(hash || '') || [];
+if (mode) store.set('site-note', hash);
+const MAX = 180;
+const say = (t, kind = '') => { $('say').hidden = !t; $('say').className = 'box ' + kind; $('say').textContent = t; };
+const call = async (a, more, wait = 150000) => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), wait);
+  try {
+    // Plain text keeps this a simple request, which Apps Script can answer from another site.
+    const r = await fetch(`https://script.google.com/macros/s/${dep}/exec`, { method: 'POST', body: JSON.stringify({ a, k: key, ...more }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', signal: c.signal });
+    return await r.json();
+  } catch { return { ok: false, offline: true, error: '' }; } finally { clearTimeout(t); }
+};
+
+/* ---------- supervisor ---------- */
+const db = () => new Promise((ok, no) => { const r = indexedDB.open('site-note', 1); r.onupgradeneeded = () => r.result.createObjectStore('n'); r.onsuccess = () => ok(r.result); r.onerror = no; });
+const keep = async v => { try { const s = (await db()).transaction('n', 'readwrite').objectStore('n'); v ? s.put(v, 'now') : s.delete('now'); } catch {} };
+const kept = async () => { try { const s = (await db()).transaction('n').objectStore('n'); return await new Promise(ok => { const r = s.get('now'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(); }); } catch {} };
+const uid = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+/** Any recording the phone makes becomes a 16 kHz mono WAV, so every phone sends the same thing. */
+async function toWav(blob) {
+  const ac = new (window.AudioContext || window.webkitAudioContext)(), src = await ac.decodeAudioData(await blob.arrayBuffer()); ac.close();
+  const secs = Math.min(src.duration, MAX + 1), off = new OfflineAudioContext(1, Math.max(1, Math.ceil(secs * 16000)), 16000), n = off.createBufferSource();
+  n.buffer = src; n.connect(off.destination); n.start();
+  const pcm = (await off.startRendering()).getChannelData(0), out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const txt = (p, s) => [...s].forEach((c, i) => out.setUint8(p + i, c.charCodeAt(0)));
+  txt(0, 'RIFF'); out.setUint32(4, 36 + pcm.length * 2, true); txt(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, 16000, true); out.setUint32(28, 32000, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); txt(36, 'data'); out.setUint32(40, pcm.length * 2, true);
+  let sum = 0; for (let i = 0; i < pcm.length; i++) { const v = Math.max(-1, Math.min(1, pcm[i])); sum += v * v; out.setInt16(44 + i * 2, v * 32767, true); }
+  return { wav: new Blob([out], { type: 'audio/wav' }), secs, loud: Math.sqrt(sum / pcm.length) };
+}
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+
+let mr = null, note = null, tick = 0, busy = false;
+const idle = () => { $('rec').className = ''; $('rec').innerHTML = 'Bolne ke liye dabayein<br>Tap to record'; $('clock').hidden = true; };
+const showNote = () => { const has = !!note?.wav; $('rec').hidden = has; $('hint').hidden = has; $('after').hidden = !has; $('type').hidden = has; if (has) $('play').src = URL.createObjectURL(note.wav); else idle(); };
+async function record() {
+  if (mr) { mr.stop(); return; }
+  say('');
+  let st;
+  $('rec').disabled = true;
+  try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+  catch { say('Microphone band hai. Phone settings mein is page ko microphone ki permission dein, ya note likhkar bhejein. / The microphone is blocked. Allow it for this page, or type the note.', 'bad'); return; }
+  finally { $('rec').disabled = false; }
+  const parts = [], t0 = Date.now(), ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), lv = new Uint8Array(an.fftSize);
+  ac.createMediaStreamSource(st).connect(an);
+  mr = new MediaRecorder(st);
+  mr.ondataavailable = e => parts.push(e.data);
+  mr.onstop = async () => {
+    clearInterval(tick); st.getTracks().forEach(t => t.stop()); ac.close(); const type = mr.mimeType; mr = null; idle();
+    try {
+      const r = await toWav(new Blob(parts, { type }));
+      if (r.secs < 2 || r.loud < .002) { say('Awaaz nahi aayi. Phone paas rakhkar phir se bolein. / We heard nothing. Hold the phone closer and try again.', 'bad'); return; }
+      note = { id: uid(), wav: r.wav }; await keep(note); showNote();
+    } catch { say('Recording nahi bani. Phir se koshish karein, ya likhkar bhejein. / The recording did not work. Try again, or type the note.', 'bad'); }
+  };
+  mr.start(1000);
+  $('rec').className = 'on'; $('rec').innerHTML = 'Rokne ke liye dabayein<br>Tap to stop'; $('clock').hidden = false; $('clock').textContent = '0:00';
+  tick = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000); $('clock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    an.getByteTimeDomainData(lv); $('rec').style.setProperty('--lv', Math.min(1, Math.max(...lv.map(v => Math.abs(v - 128))) / 60));
+    if (s >= MAX) mr?.stop();
+  }, 200);
+}
+async function send(what) {
+  if (busy) return; busy = true;
+  const bs = ['send', 'redo', 'sendText'].map($); bs.forEach(b => b.disabled = true);
+  say('Bheja ja raha hai. Ek minute tak lag sakta hai, page band mat karein. / Sending. This can take a minute, so keep the page open.');
+  const r = await call('note', what.wav ? { id: what.id, audio: await b64(what.wav) } : { id: what.id, text: what.text });
+  busy = false; bs.forEach(b => b.disabled = false);
+  if (r.ok) { await keep(); note = null; $('typed').value = ''; typedId = null; showNote(); say('Ho gaya. Note pahunch gaya. / Done. The note has been received.', 'good'); }
+  else say(r.offline ? 'Network nahi mila. Note phone mein safe hai, thodi der mein phir Send dabayein. / No network. The note is safe on this phone. Press Send again in a while.' : r.error, 'bad');
+}
+let typedId = null;
+$('rec').onclick = record;
+$('redo').onclick = async () => { await keep(); note = null; say(''); showNote(); };
+$('send').onclick = () => note && send(note);
+$('typed').oninput = () => { typedId = null; };
+$('sendText').onclick = () => { const text = $('typed').value.trim(); if (text) send({ id: typedId ||= uid(), text }); };
+
+/* ---------- designer ---------- */
+let L = null, cur = null, ticks = new Set();
+const el = (tag, text) => { const n = document.createElement(tag); n.textContent = text; return n; };
+async function load() {
+  say('Loading the latest notes.');
+  const r = await call('list', {}, 60000);
+  if (!r.ok) { say(r.error || 'Could not load the notes. Check your connection and open the link again.', 'bad'); return; }
+  L = r; say(''); $('dt').textContent = r.site || 'Client updates';
+  $('pick').replaceChildren(...(r.notes.length ? r.notes.map(n => { const b = el('button', `${n.when}: ${n.approved ? 'approved' : 'waiting for you'}`); if (!n.approved) b.className = 'main'; b.onclick = () => open(n); return b; }) : [el('p', 'No notes yet. New ones appear here after the supervisor sends them.')]));
+  const wait = r.notes.filter(n => !n.approved); if (wait.length === 1) open(wait[0]);
+}
+function open(n) {
+  cur = n; ticks = new Set(); say('');
+  $('pick').hidden = true; $('one').hidden = false; $('to').textContent = 'Message for ' + (L.client || 'the client');
+  $('msg').value = n.message; $('said').textContent = n.said;
+  $('kept').replaceChildren(...n.kept.map(k => el('li', k.what + (k.why ? '. ' + k.why : '')))); $('keptBox').hidden = !n.kept.length;
+  draw(); if (n.approved) ready(L.number); scrollTo(0, 0);
+}
+function draw() {
+  $('wa').hidden = $('waNote').hidden = true; $('ok').hidden = false;
+  $('chBox').hidden = !cur.checks.length;
+  $('checks').replaceChildren(...cur.checks.map(c => { const li = el('li', ''), l = el('label', ''), i = document.createElement('input'); i.type = 'checkbox'; i.checked = ticks.has(c); i.onchange = () => { i.checked ? ticks.add(c) : ticks.delete(c); state(); }; l.append(i, el('span', c)); li.append(l); return li; }));
+  state();
+}
+const state = () => { const left = cur.checks.filter(c => !ticks.has(c)).length; $('ok').disabled = left > 0 || !$('msg').value.trim(); $('ok').textContent = left ? `Approve (${left} to tick)` : 'Approve'; };
+const ready = num => { $('ok').hidden = $('chBox').hidden = true; $('wa').hidden = $('waNote').hidden = false; $('wa').href = `https://wa.me/${num || ''}?text=${encodeURIComponent($('msg').value.trim())}`; };
+$('msg').oninput = () => { if ($('ok').hidden) { ticks = new Set(); draw(); } else state(); };
+$('ok').onclick = async () => {
+  if (busy) return; busy = true; $('ok').disabled = $('msg').readOnly = true; say('Saving your approval.');
+  const r = await call('approve', { id: cur.id, message: $('msg').value, ticks: [...ticks] }, 60000);
+  busy = false; $('msg').readOnly = false;
+  if (r.ok) { cur.approved = true; cur.message = $('msg').value.trim(); say('Approved and saved in your sheet.', 'good'); ready(r.number); }
+  else { if (r.checks) { cur.checks = r.checks; draw(); } state(); say(r.error || 'No network. Press Approve again in a while.', 'bad'); }
+};
+$('back').onclick = () => { $('one').hidden = true; $('pick').hidden = false; load(); };
+
+/* ---------- start ---------- */
+addEventListener('hashchange', () => location.reload());
+if (!mode) $('none').hidden = false;
+else if (mode === 'd') { $('d').hidden = false; load(); }
+else {
+  $('s').hidden = false; idle();
+  kept().then(n => { if (n) { note = n; showNote(); say('Pichla note abhi bheja nahi gaya. Send dabayein. / Your last note was not sent yet. Press Send.'); } });
+  call('site', {}, 30000).then(r => { if (r.ok && r.site) $('site').textContent = r.site; else if (!r.ok && !r.offline) say(r.error, 'bad'); });
+}
+}
+</script></body></html>
