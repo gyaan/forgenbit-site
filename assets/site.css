@@ -261,3 +261,10 @@ footer.site a.logo:hover{text-decoration:none}
 .opt .cost{color:var(--mute);font-size:16px}
 .opt .cost b{color:var(--ink)}
 @media(max-width:800px){.opts{grid-template-columns:minmax(0,1fr)}}
+
+/* social links */
+.social{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none;padding:0}
+.social a,footer.site .social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0}
+footer.site .end{align-items:center}
+footer.site .end .social{margin-left:auto}
+@media(max-width:700px){footer.site .end .social{margin-left:0;width:100%}}

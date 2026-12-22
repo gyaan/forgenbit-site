@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pages, EMAIL } from './pages.mjs';
+import { pages, EMAIL, socialLinks } from './pages.mjs';
 import { useCases, offers } from './use-cases.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,7 +49,7 @@ ${body}
     <div><h3>Company</h3><a href="/about/">About</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
     <div><h3>Contact</h3><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/contact/">Send an enquiry</a></div>
   </div>
-  <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span></div>
+  <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span>${socialLinks}</div>
 </div></footer>
 <script src="/assets/site.js"></script>
 </body>

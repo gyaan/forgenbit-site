@@ -2,6 +2,14 @@ import { useCases, offers } from './use-cases.mjs';
 
 export const EMAIL = 'hello@forgenbit.com';
 
+// Social accounts, shown in the footer and on the contact page. Add only confirmed addresses.
+const social = [
+  ['LinkedIn', 'https://www.linkedin.com/company/forgenbit/', '<path d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.2v1.6c.6-1.1 1.8-1.9 3.6-1.9 3.4 0 4.7 2 4.7 5.300v6.500h-3.400v-6c0-1.700-.5-2.700-1.900-2.700-1.800 0-2.700 1.200-2.700 3v5.700H9z" fill="currentColor"/>'],
+  ['Instagram', 'https://www.instagram.com/forgenbit/', '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.800" r="1.300" fill="currentColor"/>'],
+  ['X', 'https://x.com/forgenbit', '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/>'],
+];
+export const socialLinks = `<ul class="social" aria-label="Social media">${social.map(([name, url, icon]) => `<li><a href="${url}" rel="me noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${name}</a></li>`).join('')}</ul>`;
+
 const money = (inr, usd) => `<span class="inr">${inr}</span><span class="usd">${usd}</span>`;
 const ticks = a => `<ul class="ticks">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const faq = a => `<div class="faq">${a.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div>`;
@@ -415,7 +423,8 @@ ${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most
 <section class="band tint" style="padding-top:clamp(48px,6vw,88px)"><div class="wrap split">
   <div><h1 style="font-size:clamp(36px,4.4vw,54px)">Tell us what you want off your plate</h1><p class="lead">A sentence or two is enough. We reply within two working days.</p>
     <h3 style="margin:40px 0 16px">What happens next</h3>${ticks(['We read it and reply by email with a time for a call', 'We talk for 20 minutes about how the work is done today', 'You get three written ideas and what each would cost'])}
-    <h3 style="margin:36px 0 4px">Prefer email?</h3><a href="mailto:${EMAIL}">${EMAIL}</a></div>
+    <h3 style="margin:36px 0 4px">Prefer email?</h3><a href="mailto:${EMAIL}">${EMAIL}</a>
+    <h3 style="margin:32px 0 4px">Follow us</h3>${socialLinks}</div>
   <div class="panel"><div class="in" style="padding:clamp(20px,3vw,36px)"><form id="enquiry" data-to="${EMAIL}" novalidate>
     <div class="two"><label for="name">Your name<input id="name" name="name" autocomplete="name" required></label><label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label></div>
     <div class="two"><label for="company">Company<input id="company" name="company" autocomplete="organization"></label><label for="size">Team size<select id="size" name="size"><option>1 to 10</option><option>11 to 50</option><option>51 to 250</option><option>More than 250</option></select></label></div>
