@@ -210,7 +210,7 @@ textarea{min-height:130px;resize:vertical}
 .close .go{margin:0}
 
 footer.site{background:var(--plum);color:var(--mist);border-top:1px solid var(--edge);padding:56px max(5vw,20px) 32px;font-size:15px}
-footer.site .g{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:36px}
+footer.site .g{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:36px}
 footer.site a{color:var(--mist);text-decoration:none;display:inline-block;padding:5px 0}
 footer.site a:hover{color:#fff;text-decoration:underline}
 footer.site h3{font-size:15px;color:#fff;margin-bottom:8px}
@@ -268,3 +268,4 @@ footer.site a.logo:hover{text-decoration:none}
 footer.site .end{align-items:center}
 footer.site .end .social{margin-left:auto}
 @media(max-width:700px){footer.site .end .social{margin-left:0;width:100%}}
+.prose ul,.prose ol{padding-left:24px;display:grid;gap:10px}
