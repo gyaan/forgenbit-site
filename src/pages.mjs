@@ -1,9 +1,10 @@
 import { useCases, offers } from './use-cases.mjs';
+import { landingPages } from './landing-pages.mjs';
 
 export const EMAIL = 'hello@forgenbit.com';
 
 // Social accounts, shown in the footer and on the contact page. Add only confirmed addresses.
-const social = [
+export const social = [
   ['LinkedIn', 'https://www.linkedin.com/company/forgenbit/', '<path d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.2v1.6c.6-1.1 1.8-1.9 3.6-1.9 3.4 0 4.7 2 4.7 5.300v6.500h-3.400v-6c0-1.700-.5-2.700-1.900-2.700-1.800 0-2.700 1.200-2.700 3v5.700H9z" fill="currentColor"/>'],
   ['Instagram', 'https://www.instagram.com/forgenbit/', '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.800" r="1.300" fill="currentColor"/>'],
   ['Facebook', 'https://www.facebook.com/forgenbit', '<path d="M13.6 21.500v-8.200h2.800l.5-3.300h-3.300V7.900c0-1 .4-1.700 1.800-1.700H17V3.300c-.4-.1-1.300-.2-2.300-.2-2.600 0-4.300 1.500-4.300 4.300V10H7.500v3.300h2.900v8.200z" fill="currentColor"/>'],
@@ -85,7 +86,7 @@ const agent = `<figure><div class="panel"><header>Staff assistant <span>Internal
 const services = [
   { id: 'whatsapp', name: 'WhatsApp AI Assistant', short: 'Answers questions and captures leads on WhatsApp, then hands tricky chats to a person.', inr: '₹4,999', usd: '$199', scope: '1 WhatsApp number, up to 20 FAQs, 1 revision', time: 'Live in 5 days',
     long: 'Your customers already message you on WhatsApp. The assistant replies from your own FAQs and price list at any hour, notes down who is interested, and passes anything sensitive to your team with the full conversation.',
-    list: ['Built on the official WhatsApp Business API', 'Answers up to 20 of your real customer questions', 'Calendar or CRM links can be quoted as an extra', 'Suits coaching, real estate, D2C and local services'], fig: chat },
+    list: ['Built on the official WhatsApp Business API', 'Answers up to 20 of your real customer questions', 'Calendar or CRM links can be quoted as an extra', 'Suits coaching, real estate, D2C and local services'], more: ['/whatsapp-ai-assistant/', 'See the full cost, including WhatsApp’s own fees'], fig: chat },
   { id: 'leads', name: 'Lead Follow&#8209;up Automation', short: 'Collects enquiries from one source, replies within minutes and follows up twice.', inr: '₹3,999', usd: '$99', scope: '1 lead source into a Google Sheet or your existing Zoho CRM or HubSpot, instant reply, 2 follow-ups, 1 revision', time: 'Agreed before you pay',
     long: 'Pick the place most of your enquiries come from: your website form, ads, IndiaMART or JustDial. Each one lands in a Google Sheet, or in the Zoho CRM or HubSpot you already use, gets a quick first reply and up to two polite follow-ups, and goes to a person when it needs one.',
     list: ['Every lead from that source in one place', 'First reply in minutes, day or night', 'Follow-ups stop as soon as someone answers', 'CRM set-up, custom fields, data clean-up and moving data are quoted separately', 'Suits real estate, education and B2B sellers'], fig: leads },
@@ -153,7 +154,7 @@ const caseStudies = [];
 
 /* ---------- pages ---------- */
 export const pages = [
-{ path: '/', title: 'Forgenbit | AI agents and automation for accounting firms and small businesses',
+{ path: '/', title: 'AI agents and automation for small businesses | Forgenbit',
   desc: 'Forgenbit designs, builds and runs AI agents for CA firms and small businesses in India and overseas. Fixed prices, tested on your real work, with your people in control.',
   body: `
 <section class="band dark hero"><div class="wrap">
@@ -176,7 +177,7 @@ export const pages = [
 </div></section>
 
 <section class="band tint"><div class="wrap split">
-  <div><h2>Where AI can take work off you</h2><p class="lead">Real problems for companies and for individuals, with what we can build for each. We keep adding to the list.</p><p style="margin-top:22px"><a class="more" href="/use-cases/">See all ${useCases.length} use cases</a></p></div>
+  <div><h2>Where AI can take work off you</h2><p class="lead">Real problems for companies and for individuals, with what we can build for each. We keep adding to the list.</p><p style="margin-top:22px"><a class="more" href="/use-cases/">See all ${useCases.length} use cases</a></p><p style="margin-top:14px">Made for one trade: <a href="/interior-designers/">interior designers</a>, <a href="/distributors/">distributors</a> and <a href="/ca-firms/">CA firms</a>.</p></div>
   <ul class="index uclinks">${[...forCompanies.slice(0, 3), ...forPeople.slice(0, 3)].map(u => `<li><a href="/use-cases/#${u.id}"><h3>${u.title}</h3><p>${u.who}</p></a></li>`).join('')}</ul>
 </div></section>
 
@@ -216,11 +217,11 @@ export const pages = [
 </div></section>
 ${close('Bring us one job your team is tired of doing', 'We will tell you whether AI is a good fit, what it would cost and what to try first. If it isn’t a fit, we will say so.')}` },
 
-{ path: '/services/', title: 'Services | Forgenbit', desc: 'WhatsApp assistants, lead follow-up, client onboarding, automatic reports and custom AI agents, with fixed prices and clear timelines.',
+{ path: '/services/', crumb: 'Services', title: 'AI automation services at fixed prices | Forgenbit', desc: 'WhatsApp assistants, lead follow-up, client onboarding, automatic reports and custom AI agents, with fixed prices and clear timelines.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Services built around one job at a time</h1><p class="lead">Each service takes on one repetitive job, works with tools you already use and shows its price and limits before we talk.</p>${curSwitch}</div></section>
 <div class="svcs" style="padding:0 max(5vw,20px)"><div class="wrap">
-${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.name}</h2><p class="d">${s.long}</p>${ticks(s.list)}<div class="terms"><div>Price<b>${money(s.inr, s.usd)}</b></div><div>Delivery<b>${s.time}</b></div><div class="lim">What the price covers<b>${s.scope}</b></div></div></div>${s.fig}</section>`).join('\n')}
+${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.name}</h2><p class="d">${s.long}</p>${ticks(s.list)}${s.more ? `<p style="margin-top:20px"><a class="more" href="${s.more[0]}">${s.more[1]}</a></p>` : ''}<div class="terms"><div>Price<b>${money(s.inr, s.usd)}</b></div><div>Delivery<b>${s.time}</b></div><div class="lim">What the price covers<b>${s.scope}</b></div></div></div>${s.fig}</section>`).join('\n')}
 </div></div>
 <section class="band tint"><div class="wrap"><h2>Support around the build</h2><div class="cols">
   <div><h3>AI Plan</h3><p>A 45-minute call and a two-page plan of your top five automation ideas, with rough savings. ${money('₹1,999', '$29')}, and the price comes off any starter.</p></div>
@@ -229,7 +230,7 @@ ${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.n
 </div></div></section>
 ${close('Not sure which one you need?', 'A Quick-Scan is a free 20-minute call. You get three written ideas within two days.')}` },
 
-{ path: '/use-cases/', title: 'AI use cases for companies and individuals | Forgenbit', desc: 'Everyday problems AI can help with, from late invoices and machine breakdowns to rejected insurance claims and job searches, and what Forgenbit can build for each.',
+{ path: '/use-cases/', crumb: 'Use cases', title: 'AI use cases for companies and individuals | Forgenbit', desc: 'Everyday problems AI can help with, from late invoices and machine breakdowns to rejected insurance claims and job searches, and what Forgenbit can build for each.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Problems AI can take off your hands</h1><p class="lead">Each one starts with a real problem and says what we can build, and what a person still decides. These are ideas we can build for you. We are a new company, so they are not past client projects.</p>
 <div class="go"><a class="btn" href="#companies">For companies</a><a class="btn line" href="#individuals">For individuals</a></div>
@@ -244,7 +245,7 @@ ${forPeople.map(useCase).join('\n')}
 </div></section>
 ${close('Is your problem missing from the list?', 'Tell us what takes up your time. We will say whether AI can help, and it may become the next use case here.', 'unsure', 'Tell us the problem')}` },
 
-{ path: '/portfolio/', title: 'Portfolio: demos and samples | Forgenbit', desc: 'Demos and samples of the AI tools Forgenbit builds: a site update writer for interior designers, lead follow-up for small businesses, a tax notice reply drafter for CA firms and a monthly client report.',
+{ path: '/portfolio/', crumb: 'Portfolio', title: 'AI automation demos and samples | Forgenbit', desc: 'Demos and samples of the AI tools Forgenbit builds: a site update writer for interior designers, lead follow-up for small businesses, a tax notice reply drafter for CA firms and a monthly client report.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>See the work before you hire us</h1><p class="lead">Three demos and a sample report, made by us with made-up clients and figures. They show what you would get, and where the work stops and asks a person.</p></div></section>
 <div class="svcs" style="padding:0 max(5vw,20px)"><div class="wrap">
@@ -256,7 +257,7 @@ ${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h
 </div></section>
 ${close('Want to see this with your own work?', 'Send us one example of the job you want help with. We will show you what a tool like this would do with it.', 'unsure', 'Send an example')}` },
 
-{ path: '/ca-firms/', title: 'CA AI Office for CA firms | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, an hour of custom automation every month and ongoing support. ₹2,499 a month with AI included, cancel any time.',
+{ path: '/ca-firms/', crumb: 'For CA firms', title: 'AI for CA firms, set up and run for you | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, an hour of custom automation every month and ongoing support. ₹2,499 a month with AI included, cancel any time.',
   body: `
 <section class="band dark hero"><div class="wrap">
   <div><h1>Your firm's AI, set up and run for you</h1><p class="lead">CA AI Office is a done-for-you service for CA firms with 2 to 20 staff. We set up the tools, train your people and build something new for your firm every month. <span class="inr">₹2,499 a month with the AI included.</span><span class="usd">$69 a month with the AI included.</span></p>
@@ -265,7 +266,7 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 </div></section>
 
 <section class="band"><div class="wrap split">
-  <div><h2>What we do for your firm</h2><p class="lead">Good AI tools for CAs are easy to buy. Getting a busy firm to use them safely, every day, takes someone's time. We make it our job.</p></div>
+  <div><h2>What we do for your firm</h2><p class="lead">Good AI tools for CAs are easy to buy. Getting a busy firm to use them safely, every day, takes someone's time. We make it our job.</p><p style="margin-top:22px"><a class="more" href="/ca-firms/ai-guide/">Prefer to do it yourself? Read our free guide</a></p></div>
   <dl class="defs">
     <div><dt>Setup and training</dt><dd>A private AI workspace with a login for up to five staff, ready in about a week. No separate AI account is needed. Your staff get an hour of hands-on training with your own kind of work.</dd></div>
     <div><dt>An hour of custom automation, every month</dt><dd>Pick a job your team repeats, such as a fee reminder list or a report that is copied together by hand. We build it and connect it to the tools you use.</dd></div>
@@ -337,7 +338,7 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 ])}</div></section>
 ${close('See what we would set up for your firm', 'In a 30-minute demo we show the workspace on a made-up client file and talk through what to automate first.', 'ca', 'Book a demo')}` },
 
-{ path: '/how-we-work/', title: 'How we work | Forgenbit', desc: 'How Forgenbit designs, builds, tests and runs AI agents: five phases, a written quality check before launch and clear rules for your data.',
+{ path: '/how-we-work/', crumb: 'How we work', title: 'How we build and test AI agents | Forgenbit', desc: 'How Forgenbit designs, builds, tests and runs AI agents: five phases, a written quality check before launch and clear rules for your data.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Careful before launch, accountable after it</h1><p class="lead">An AI agent acts in your name. This is how we decide what it may do, test that it does it and keep an eye on it once it is live.</p></div></section>
 <section class="band"><div class="wrap split">
@@ -364,7 +365,7 @@ ${close('See what we would set up for your firm', 'In a 30-minute demo we show t
 ])}</div></section>
 ${close('Show us the process, we will show you the plan', 'Start with a free 20-minute call.')}` },
 
-{ path: '/pricing/', title: 'Pricing | Forgenbit', desc: 'Small AI automations at fixed prices from ₹2,999 or $99, with the limits of each job written next to its price.',
+{ path: '/pricing/', crumb: 'Pricing', title: 'AI automation prices from ₹2,999 or $99 | Forgenbit', desc: 'Small AI automations at fixed prices from ₹2,999 or $99, with the limits of each job written next to its price.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Small jobs at small prices</h1><p class="lead">Try us on one job from ${money('₹2,999', '$99')}. Every price shows exactly what it covers.</p>${curSwitch}</div></section>
 <section class="band"><div class="wrap">
@@ -402,7 +403,7 @@ ${close('Show us the process, we will show you the plan', 'Start with a free 20-
 ])}</div></section>
 ${close('Get a fixed price for your idea', 'Tell us the job. We reply within two working days.', 'unsure', 'Send an enquiry')}` },
 
-{ path: '/about/', title: 'About | Forgenbit', desc: 'Forgenbit is a founder-led AI agency based in India, helping accounting firms and small businesses put AI agents to work.',
+{ path: '/about/', crumb: 'About', title: 'About Forgenbit, an AI automation company in India', desc: 'Forgenbit is a founder-led AI agency based in India, helping accounting firms and small businesses put AI agents to work.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>A small company, built the way we think work is going</h1><p class="lead">Forgenbit is founder-led and based in India. We help accounting firms and small businesses put AI agents to work, carefully and at a price that makes sense.</p></div></section>
 <section class="band"><div class="wrap split"><h2>Why we started</h2><div class="prose">
@@ -425,7 +426,7 @@ ${close('Get a fixed price for your idea', 'Tell us the job. We reply within two
 </div></div></section>
 ${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most like to stop doing.')}` },
 
-{ path: '/contact/', title: 'Contact | Forgenbit', desc: 'Book a free AI Quick-Scan or ask Forgenbit about a project.',
+{ path: '/contact/', crumb: 'Contact', title: 'Contact us for a free AI Quick-Scan | Forgenbit', desc: 'Tell Forgenbit about one job you want off your plate. Get a free 20-minute call, three written ideas and a price. We reply within two working days.',
   body: `
 <section class="band tint" style="padding-top:clamp(48px,6vw,88px)"><div class="wrap split">
   <div><h1 style="font-size:clamp(36px,4.4vw,54px)">Tell us what you want off your plate</h1><p class="lead">A sentence or two is enough. We reply within two working days.</p>
@@ -443,7 +444,7 @@ ${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most
   </form></div></div>
 </div></section>` },
 
-{ path: '/privacy/', title: 'Privacy | Forgenbit', desc: 'What this website collects and how Forgenbit handles enquiries.',
+{ path: '/privacy/', crumb: 'Privacy', title: 'Privacy | Forgenbit', desc: 'What this website collects and how Forgenbit handles enquiries.',
   body: `
 <section class="band"><div class="wrap prose"><h1 style="font-size:clamp(34px,4vw,48px)">Privacy</h1><p class="note">Last updated 22 December 2026</p>
 <h2>This website</h2><p>We don't use advertising trackers, analytics or cookies on this website. If you choose a currency, your browser remembers it on your own device. The site is hosted by GitHub Pages, which may log technical details such as IP addresses to keep the service secure.</p>
@@ -451,6 +452,8 @@ ${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most
 <h2>When you contact us</h2><p>The contact form doesn't store anything. It prepares an email in your own email app, and we receive what you choose to send. We use it to reply to you and to discuss the work you asked about. We don't sell it or add you to a mailing list.</p>
 <h2>Client projects</h2><p>Data used in client work is covered by a separate written agreement with each client.</p>
 <h2>Your choices</h2><p>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> to ask what we hold about you, to correct it or to have it deleted.</p></div></section>` },
+
+...landingPages({ money, ticks, faq, close, chat }),
 
 { path: '/404.html', file: '404.html', noindex: true, title: 'Page not found | Forgenbit', desc: 'This page does not exist.',
   body: `<section class="band dark phead"><div class="wrap"><h1>We can't find that page</h1><p class="lead">It may have moved. The home page is a good place to start.</p><div class="go"><a class="btn" href="/">Go to the home page</a></div></div></section>` },

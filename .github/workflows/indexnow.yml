@@ -1,0 +1,10 @@
+name: Tell search engines about changed pages
+on: page_build
+permissions: {}
+jobs:
+  indexnow:
+    if: github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    steps:
+      - run: git clone --depth 1 "https://github.com/$GITHUB_REPOSITORY" site
+      - run: node site/src/indexnow.mjs
