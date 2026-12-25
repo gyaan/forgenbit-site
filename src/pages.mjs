@@ -1,4 +1,5 @@
 import { useCases, offers } from './use-cases.mjs';
+import { demos as automations } from './demos.mjs';
 import { landingPages } from './landing-pages.mjs';
 import { blogPages } from './blog.mjs';
 
@@ -153,6 +154,15 @@ const demos = [
 // Real client projects, added only with the client's written permission: { client, problem, built, result, quote }.
 const caseStudies = [];
 
+/* ---------- automation demos ---------- */
+const stepKind = { AI: ' class="ai"', 'A person': ' class="you"' };
+const automation = (d, i) => `<article class="auto" id="${d.id}">
+<div class="split"><div><p class="who">${d.who}</p><h2>${d.title}</h2>
+<figure><a href="/assets/demos/${d.id}.webp"><img src="/assets/demos/${d.id}.webp" width="${d.w}" height="${d.h}" alt="The workflow behind “${d.short}”, drawn as connected steps."${i ? ' loading="lazy"' : ''}></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> ${d.problem}</p><p><b>What the automation does</b> ${d.build}</p><p><b>What a person still decides</b> ${d.person}</p>${d.href ? `<div class="go" style="margin-top:8px"><a class="btn" href="${d.href}">Try this demo</a></div>` : ''}</div></div>
+<ol class="flow" aria-label="The steps of “${d.short}”">${d.steps.map(([t, by]) => `<li${stepKind[by] ?? ''}><b>${t}</b> <span>${by}</span></li>`).join('')}</ol>
+</article>`;
+
 /* ---------- pages ---------- */
 export const pages = [
 { path: '/', title: 'AI agents and automation for small businesses | Forgenbit',
@@ -197,7 +207,7 @@ export const pages = [
 <section class="band"><div class="wrap">
   <h2>What the work looks like</h2><p class="lead">Two samples of what lands with your customers and on your desk.</p>
   <div class="split even" style="margin-top:44px;align-items:start">${chat}${report}</div>
-  <p style="margin-top:36px"><a class="more" href="/portfolio/">Try a working demo in our portfolio</a></p>
+  <p style="margin-top:36px"><a class="more" href="/portfolio/">Try a working demo in our portfolio</a><br><a class="more" href="/demos/">See ten everyday jobs, automated</a></p>
 </div></section>
 
 <section class="band tint"><div class="wrap">
@@ -253,10 +263,23 @@ ${close('Is your problem missing from the list?', 'Tell us what takes up your ti
 ${demos.map(d => `<section class="demo" id="${d.id}"><figure><img src="/assets/portfolio/${d.img}" width="${d.w}" height="${d.h}" alt="${d.alt}"${d === demos[0] ? '' : ' loading="lazy"'}><figcaption>${d.kind || 'Demo'} with made-up details.${d.note ? ' ' + d.note : ''}</figcaption></figure>
 <div class="split"><div><p class="who">${d.who}</p><h2>${d.name}</h2></div><div><p class="d">${d.text}</p>${ticks(d.list)}<div class="go"><a class="btn" href="${d.href}">${d.cta}</a></div></div></div></section>`).join('\n')}
 </div></div>
+<section class="band"><div class="wrap split"><h2>Ten everyday jobs, automated</h2><div><p class="lead" style="margin-top:0">Quotations, late invoices, clinic appointments, CVs, reviews and more. See the problem, the steps and what a person still decides.</p><div class="go"><a class="btn" href="/demos/">See the automation demos</a></div></div></div></section>
 <section class="band tint"><div class="wrap split"><div><h2>Client projects</h2></div>
 ${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h3><p>${c.problem}</p><p>${c.built}</p><p>${c.result}</p></article>`).join('')}</div>` : `<div><p class="lead" style="margin-top:0">We are a new company, so there are none here yet. Yours could be the first.</p><p style="margin-top:18px;color:var(--mute)">Start with one small job, from ${money('₹2,999', '$99')}, with the first month of care free. If it works well for you, we will ask to write a short case study. We publish nothing about you without your written permission.</p><div class="go"><a class="btn" href="/contact/?about=first">Ask about being a first client</a></div></div>`}
 </div></section>
 ${close('Want to see this with your own work?', 'Send us one example of the job you want help with. We will show you what a tool like this would do with it.', 'unsure', 'Send an example')}` },
+
+{ path: '/demos/', crumb: 'Automation demos', parent: ['/portfolio/', 'Portfolio'], title: 'Ten AI automation demos for small businesses | Forgenbit', desc: 'Ten automations for everyday jobs, from quotations and late invoices to clinic appointments and CVs. See the problem, what each one does and what a person still decides.',
+  body: `
+<section class="band dark phead"><div class="wrap"><h1>Ten everyday jobs, automated</h1><p class="lead">For each one: the problem, what the automation does and what a person still decides.</p>
+<p class="note" style="margin-top:24px;max-width:68ch">These are demos we built ourselves, not client projects. The companies, people and figures in them are made up. We have checked the steps using sample answers written in advance, not live AI, so this page shows how each one works and no AI results.</p></div></section>
+<section class="band" style="padding-bottom:0"><div class="wrap"><h2>Find the one that sounds like your day</h2><ul class="autolist">${automations.map(d => `<li><a href="#${d.id}"><b>${d.short}</b><span>${d.who}</span></a></li>`).join('')}</ul>
+<p class="key"><span class="ai">AI</span> reads or writes. <span class="you">A person</span> decides. The label on every step says who does it.</p></div></section>
+<div style="padding:0 max(5vw,20px)"><div class="wrap">
+${automations.map(automation).join('\n')}
+</div></div>
+<section class="band tint"><div class="wrap split"><div><h2>From demo to your business</h2></div><div><p class="lead" style="margin-top:0">A demo is a starting point. For you, we would connect your own email, records and rules, then test it on your real examples before anyone relies on it.</p><p style="margin-top:18px;color:var(--mute)">We agree the price and what it covers before any work starts.</p><p style="margin-top:22px"><a class="more" href="/pricing/">See our prices</a></p></div></div></section>
+${close('Does one of these sound familiar?', 'Tell us how you do the job today. We will say whether AI is a good fit and what to try first.', 'unsure', 'Tell us about it')}` },
 
 { path: '/ca-firms/', crumb: 'For CA firms', title: 'AI for CA firms, set up and run for you | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, an hour of custom automation every month and ongoing support. ₹2,499 a month with AI included, cancel any time.',
   body: `

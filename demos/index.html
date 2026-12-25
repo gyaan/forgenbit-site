@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten AI automation demos for small businesses | Forgenbit</title>
+<meta name="description" content="Ten automations for everyday jobs, from quotations and late invoices to clinic appointments and CVs. See the problem, what each one does and what a person still decides.">
+<link rel="canonical" href="https://forgenbit.com/demos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forgenbit">
+<meta property="og:title" content="Ten AI automation demos for small businesses | Forgenbit">
+<meta property="og:description" content="Ten automations for everyday jobs, from quotations and late invoices to clinic appointments and CVs. See the problem, what each one does and what a person still decides.">
+<meta property="og:url" content="https://forgenbit.com/demos/">
+<meta property="og:image" content="https://forgenbit.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=91b7969c">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://forgenbit.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://forgenbit.com/portfolio/"},{"@type":"ListItem","position":3,"name":"Automation demos","item":"https://forgenbit.com/demos/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>forgenbit</a>
+  <nav aria-label="Main"><a href="/services/">Services</a><a href="/use-cases/">Use cases</a><a href="/portfolio/">Portfolio</a><a href="/ca-firms/">For CA firms</a><a href="/how-we-work/">How we work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+  <a class="btn" href="/contact/">Book a call</a>
+  <details><summary>Menu</summary><nav aria-label="Menu"><a href="/services/">Services</a><a href="/use-cases/">Use cases</a><a href="/portfolio/">Portfolio</a><a href="/ca-firms/">For CA firms</a><a href="/how-we-work/">How we work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav></details>
+</div></header>
+<main id="main">
+
+<section class="band dark phead"><div class="wrap"><h1>Ten everyday jobs, automated</h1><p class="lead">For each one: the problem, what the automation does and what a person still decides.</p>
+<p class="note" style="margin-top:24px;max-width:68ch">These are demos we built ourselves, not client projects. The companies, people and figures in them are made up. We have checked the steps using sample answers written in advance, not live AI, so this page shows how each one works and no AI results.</p></div></section>
+<section class="band" style="padding-bottom:0"><div class="wrap"><h2>Find the one that sounds like your day</h2><ul class="autolist"><li><a href="#quotation"><b>Enquiry to quotation</b><span>Distributors and suppliers</span></a></li><li><a href="#lead-follow-up"><b>Lead follow-up</b><span>Any business with a website form</span></a></li><li><a href="#monday-list"><b>Monday call list</b><span>Distributors with regular customers</span></a></li><li><a href="#coaching"><b>Coaching questions</b><span>Coaching classes</span></a></li><li><a href="#clinic"><b>Clinic appointments</b><span>Clinics and salons</span></a></li><li><a href="#late-invoices"><b>Late invoice reminders</b><span>Agencies and service firms</span></a></li><li><a href="#store-emails"><b>Online store emails</b><span>Online shops</span></a></li><li><a href="#cv-reading"><b>CV reading</b><span>Recruiters</span></a></li><li><a href="#review-replies"><b>Review replies</b><span>Hotels and restaurants</span></a></li><li><a href="#branch-summary"><b>Daily branch summary</b><span>Owners with several branches</span></a></li></ul>
+<p class="key"><span class="ai">AI</span> reads or writes. <span class="you">A person</span> decides. The label on every step says who does it.</p></div></section>
+<div style="padding:0 max(5vw,20px)"><div class="wrap">
+<article class="auto" id="quotation">
+<div class="split"><div><p class="who">Distributors and suppliers</p><h2>Turn a messy enquiry into a quotation</h2>
+<figure><a href="/assets/demos/quotation.webp"><img src="/assets/demos/quotation.webp" width="1370" height="515" alt="The workflow behind “Enquiry to quotation”, drawn as connected steps."></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Enquiries arrive half finished, in English, Hindi or both. Someone has to work out the items, look up each price, add the discount and GST, and type it all into a quotation.</p><p><b>What the automation does</b> AI reads the item, material, size and quantity. Fixed rules take the price from your list and work out the discount and GST. If a detail is missing, it asks the customer. If the product isn’t on the list, it passes the enquiry to a person.</p><p><b>What a person still decides</b> You change or approve every quotation before the customer gets the PDF. AI never sets a price.</p></div></div>
+<ol class="flow" aria-label="The steps of “Enquiry to quotation”"><li><b>Enquiry arrives</b> <span>Customer</span></li><li class="ai"><b>Read the items and sizes</b> <span>AI</span></li><li><b>Find the price, add GST</b> <span>Fixed rules</span></li><li class="you"><b>Change or approve</b> <span>A person</span></li><li><b>Send the PDF quotation</b> <span>Automatic</span></li></ol>
+</article>
+<article class="auto" id="lead-follow-up">
+<div class="split"><div><p class="who">Any business with a website form</p><h2>Reply to every website enquiry, then follow up</h2>
+<figure><a href="/assets/demos/lead-follow-up.webp"><img src="/assets/demos/lead-follow-up.webp" width="878" height="684" alt="The workflow behind “Lead follow-up”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> An enquiry comes in during a busy day. By the time someone remembers to answer, the customer has gone elsewhere.</p><p><b>What the automation does</b> It saves the enquiry, replies straight away and follows up after two days and again after five. It stops as soon as the person answers. This one runs on fixed rules and uses no AI.</p><p><b>What a person still decides</b> Your team takes over at the first answer and handles the conversation, the price and the sale.</p><div class="go" style="margin-top:8px"><a class="btn" href="/demos/lead-follow-up/">Try this demo</a></div></div></div>
+<ol class="flow" aria-label="The steps of “Lead follow-up”"><li><b>Form is filled in</b> <span>Customer</span></li><li><b>Save it, once per person</b> <span>Fixed rules</span></li><li><b>Reply straight away</b> <span>Automatic</span></li><li><b>Follow up twice, then stop</b> <span>Fixed rules</span></li><li class="you"><b>Talk to the customer</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="monday-list">
+<div class="split"><div><p class="who">Distributors with regular customers</p><h2>See which regular customers have gone quiet</h2>
+<figure><a href="/assets/demos/monday-list.webp"><img src="/assets/demos/monday-list.webp" width="2200" height="477" alt="The workflow behind “Monday call list”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> A regular customer rarely tells you they have stopped buying. The orders just stop, and nobody notices until the month’s sales are down.</p><p><b>What the automation does</b> You upload your sales register. Fixed rules compare each customer with their own usual gap between orders and list the late ones, biggest first. AI reads your salesperson’s notes and drafts a message for each call.</p><p><b>What a person still decides</b> Your team checks each message and makes the call. Customers with an open complaint are marked for the owner to call first.</p></div></div>
+<ol class="flow" aria-label="The steps of “Monday call list”"><li class="you"><b>Upload the sales register</b> <span>A person</span></li><li><b>Find who is late</b> <span>Fixed rules</span></li><li class="ai"><b>Read notes, draft a message</b> <span>AI</span></li><li><b>Check the draft</b> <span>Fixed rules</span></li><li class="you"><b>Make the call</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="coaching">
+<div class="split"><div><p class="who">Coaching classes</p><h2>Answer students’ questions and book demo classes</h2>
+<figure><a href="/assets/demos/coaching.webp"><img src="/assets/demos/coaching.webp" width="2200" height="452" alt="The workflow behind “Coaching questions”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Students and parents ask about fees, timings and batches all day and late into the evening. The office repeats the same answers, and some questions wait until morning.</p><p><b>What the automation does</b> A website chat answers in English or Hindi, using a list your staff approved. It books a free demo class, and passes anything not on the list to staff.</p><p><b>What a person still decides</b> Your staff write the answers and set the fees. Discounts and unusual questions go to a counsellor.</p></div></div>
+<ol class="flow" aria-label="The steps of “Coaching questions”"><li><b>Student asks in the chat</b> <span>Student</span></li><li class="ai"><b>Find the approved answer</b> <span>AI</span></li><li><b>Check fees and free seats</b> <span>Fixed rules</span></li><li><b>Reply or book a seat</b> <span>Automatic</span></li><li class="you"><b>Handle everything else</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="clinic">
+<div class="split"><div><p class="who">Clinics and salons</p><h2>Fill the appointment when a patient cancels</h2>
+<figure><a href="/assets/demos/clinic.webp"><img src="/assets/demos/clinic.webp" width="2200" height="1896" alt="The workflow behind “Clinic appointments”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> A patient cancels the day before. Reception is busy, nobody phones the waiting list and the chair stays empty.</p><p><b>What the automation does</b> Patients get a reminder and answer in their own words. AI works out if they mean yes, cancel or change. A cancelled time is offered to the waiting list, one person at a time.</p><p><b>What a person still decides</b> Reception handles anything medical or urgent. AI gives no medical advice, and the clinic approves the wording of every message.</p></div></div>
+<ol class="flow" aria-label="The steps of “Clinic appointments”"><li><b>Send the reminder</b> <span>Automatic</span></li><li class="ai"><b>Read the patient’s answer</b> <span>AI</span></li><li><b>Update the diary</b> <span>Fixed rules</span></li><li><b>Offer an empty time</b> <span>Fixed rules</span></li><li class="you"><b>Handle medical questions</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="late-invoices">
+<div class="split"><div><p class="who">Agencies and service firms</p><h2>Chase late invoices, and stop when they reply</h2>
+<figure><a href="/assets/demos/late-invoices.webp"><img src="/assets/demos/late-invoices.webp" width="1996" height="1972" alt="The workflow behind “Late invoice reminders”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Chasing money is awkward, so it gets put off. An ordinary reminder tool can make it worse by writing again after the customer has already answered.</p><p><b>What the automation does</b> Fixed rules decide who is due a reminder and how firm it should be, and AI writes it. When the customer replies, AI works out what they mean. A promise to pay pauses the reminders, and a dispute stops them.</p><p><b>What a person still decides</b> You approve every email, phone the customer after three reminders and check the bank yourself. AI never marks an invoice as paid.</p></div></div>
+<ol class="flow" aria-label="The steps of “Late invoice reminders”"><li><b>Find the late invoices</b> <span>Fixed rules</span></li><li class="ai"><b>Draft the reminder</b> <span>AI</span></li><li class="you"><b>Edit, approve or skip</b> <span>A person</span></li><li class="ai"><b>Read the customer’s reply</b> <span>AI</span></li><li><b>Pause, stop or tell you</b> <span>Fixed rules</span></li></ol>
+</article>
+<article class="auto" id="store-emails">
+<div class="split"><div><p class="who">Online shops</p><h2>Clear the “where is my order?” inbox</h2>
+<figure><a href="/assets/demos/store-emails.webp"><img src="/assets/demos/store-emails.webp" width="2200" height="947" alt="The workflow behind “Online store emails”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Late parcels, returns and refund questions fill the inbox. Each reply means finding the order and checking the shop’s rules first.</p><p><b>What the automation does</b> AI reads each email and works out what the customer wants. Fixed rules find the order and decide if a return is allowed. AI then writes the reply, with urgent emails at the top.</p><p><b>What a person still decides</b> Your staff edit, approve or hold every reply. The refund and return rules are yours, not AI’s.</p></div></div>
+<ol class="flow" aria-label="The steps of “Online store emails”"><li class="ai"><b>Read the email</b> <span>AI</span></li><li><b>Find the order</b> <span>Fixed rules</span></li><li><b>Apply your return rules</b> <span>Fixed rules</span></li><li class="ai"><b>Write the reply</b> <span>AI</span></li><li class="you"><b>Edit, approve or hold</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="cv-reading">
+<div class="split"><div><p class="who">Recruiters</p><h2>Find what the job needs in a pile of CVs</h2>
+<figure><a href="/assets/demos/cv-reading.webp"><img src="/assets/demos/cv-reading.webp" width="2156" height="1074" alt="The workflow behind “CV reading”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Checking every CV for the same six requirements is slow, and by the thirtieth it is easy to miss something.</p><p><b>What the automation does</b> You list what the job needs and upload the CVs. AI looks for each requirement and shows the exact words from the CV. Fixed rules check that those words are really there. Scans it can’t read are left for a person.</p><p><b>What a person still decides</b> You decide who to interview. It gives no score or ranking, and rejects nobody.</p></div></div>
+<ol class="flow" aria-label="The steps of “CV reading”"><li class="you"><b>List needs, upload CVs</b> <span>A person</span></li><li class="ai"><b>Find each requirement</b> <span>AI</span></li><li><b>Check it against the CV</b> <span>Fixed rules</span></li><li><b>Show the exact words</b> <span>Automatic</span></li><li class="you"><b>Decide who to interview</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="review-replies">
+<div class="split"><div><p class="who">Hotels and restaurants</p><h2>Answer every review, with serious ones first</h2>
+<figure><a href="/assets/demos/review-replies.webp"><img src="/assets/demos/review-replies.webp" width="2200" height="919" alt="The workflow behind “Review replies”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Reviews pile up unanswered. A guest who fell ill can sit unnoticed below ten nice comments, and a five-star review can hide a safety problem.</p><p><b>What the automation does</b> AI reads each review and drafts a reply in the guest’s language. Serious complaints go to the top and get your own standard reply, not one written by AI. A draft that mentions money or something free gets a warning.</p><p><b>What a person still decides</b> Your team edits and approves each reply, or takes it over. The demo doesn’t post to review sites.</p></div></div>
+<ol class="flow" aria-label="The steps of “Review replies”"><li><b>New review comes in</b> <span>Guest</span></li><li class="ai"><b>Read it, draft a reply</b> <span>AI</span></li><li><b>Move serious ones to the top</b> <span>Fixed rules</span></li><li><b>Warn about risky drafts</b> <span>Fixed rules</span></li><li class="you"><b>Edit, approve or take over</b> <span>A person</span></li></ol>
+</article>
+<article class="auto" id="branch-summary">
+<div class="split"><div><p class="who">Owners with several branches</p><h2>Get one daily summary from all your branches</h2>
+<figure><a href="/assets/demos/branch-summary.webp"><img src="/assets/demos/branch-summary.webp" width="2200" height="541" alt="The workflow behind “Daily branch summary”, drawn as connected steps." loading="lazy"></a><figcaption>The full workflow, built in n8n. Open it for a closer look.</figcaption></figure></div>
+<div class="what"><p><b>The everyday problem</b> Each manager sends the day’s sales in their own style. The owner adds it up by hand and tries to remember who hasn’t reported.</p><p><b>What the automation does</b> You paste in the messages as they are. AI finds the figures and fixed rules add them up. The summary shows the total, who hasn’t reported, what doesn’t add up and which branch is well below its usual sales.</p><p><b>What a person still decides</b> You decide which branch to call and what to do. Any figure that isn’t in the manager’s message is left out for you to check.</p></div></div>
+<ol class="flow" aria-label="The steps of “Daily branch summary”"><li><b>Managers send their figures</b> <span>Branches</span></li><li class="ai"><b>Find the figures</b> <span>AI</span></li><li><b>Check and add them up</b> <span>Fixed rules</span></li><li class="ai"><b>Write a short note</b> <span>AI</span></li><li class="you"><b>Decide who to call</b> <span>A person</span></li></ol>
+</article>
+</div></div>
+<section class="band tint"><div class="wrap split"><div><h2>From demo to your business</h2></div><div><p class="lead" style="margin-top:0">A demo is a starting point. For you, we would connect your own email, records and rules, then test it on your real examples before anyone relies on it.</p><p style="margin-top:18px;color:var(--mute)">We agree the price and what it covers before any work starts.</p><p style="margin-top:22px"><a class="more" href="/pricing/">See our prices</a></p></div></div></section>
+<section class="band dark close"><div class="wrap"><div><h2>Does one of these sound familiar?</h2><p class="lead">Tell us how you do the job today. We will say whether AI is a good fit and what to try first.</p></div><div class="go"><a class="btn" href="/contact/?about=unsure">Tell us about it</a></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="g">
+    <div><a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>forgenbit</a><p>AI agents and automations, designed, built and run for accounting firms and small businesses. Based in India, working with clients in India and overseas.</p></div>
+    <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/use-cases/">Use cases</a><br><a href="/portfolio/">Portfolio</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
+    <div><h3>Who we help</h3><a href="/ca-firms/">CA firms</a><br><a href="/interior-designers/">Interior designers</a><br><a href="/distributors/">Distributors</a><br><a href="/whatsapp-ai-assistant/">WhatsApp AI assistant</a><br><a href="/ca-firms/ai-guide/">AI guide for CA firms</a></div>
+    <div><h3>Company</h3><a href="/about/">About</a><br><a href="/blog/">Blog</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
+    <div><h3>Contact</h3><a href="mailto:hello@forgenbit.com">hello@forgenbit.com</a><br><a href="/contact/">Send an enquiry</a></div>
+  </div>
+  <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span><ul class="social" aria-label="Social media"><li><a href="https://www.linkedin.com/company/forgenbit/" rel="me noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.2v1.6c.6-1.1 1.8-1.9 3.6-1.9 3.4 0 4.7 2 4.7 5.300v6.500h-3.400v-6c0-1.700-.5-2.700-1.900-2.700-1.800 0-2.700 1.200-2.700 3v5.700H9z" fill="currentColor"/></svg>LinkedIn</a></li><li><a href="https://www.instagram.com/forgenbit/" rel="me noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.800" r="1.300" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.facebook.com/forgenbit" rel="me noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21.500v-8.200h2.800l.5-3.300h-3.300V7.900c0-1 .4-1.700 1.800-1.700H17V3.300c-.4-.1-1.300-.2-2.300-.2-2.600 0-4.300 1.500-4.300 4.300V10H7.500v3.300h2.900v8.200z" fill="currentColor"/></svg>Facebook</a></li><li><a href="https://x.com/forgenbit" rel="me noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>X</a></li></ul></div>
+</div></footer>
+<script src="/assets/site.js?v=f7cc4173"></script>
+</body>
+</html>
