@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["isEnquiry", "customerName", "items"],
+  "properties": {
+    "isEnquiry": { "type": "boolean" },
+    "customerName": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asWritten", "product", "material", "size", "quantity"],
+        "properties": {
+          "asWritten": { "type": "string" },
+          "product": { "type": "string", "enum": ["Ball valve", "Flange", "not stated", "other"] },
+          "material": { "type": "string", "enum": ["SS304", "Brass", "MS", "not stated", "other"] },
+          "size": { "type": "string", "enum": ["1 inch", "2 inch", "not stated", "other"] },
+          "quantity": { "type": "number" }
+        }
+      }
+    }
+  }
+}

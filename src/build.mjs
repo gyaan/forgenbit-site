@@ -7,7 +7,7 @@ import { useCases, offers } from './use-cases.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://forgenbit.com';
-const nav = [['/services/', 'Services'], ['/use-cases/', 'Use cases'], ['/portfolio/', 'Portfolio'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
+const nav = [['/services/', 'Services'], ['/use-cases/', 'Use cases'], ['/portfolio/', 'Portfolio'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/blog/', 'Blog'], ['/about/', 'About']];
 const mark = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>';
 const links = path => nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
@@ -32,7 +32,7 @@ const layout = p => { const { path, title, desc, body, noindex } = p; return `<!
 <title>${title}</title>
 <meta name="description" content="${desc}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${path}">`}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${p.article ? 'article' : 'website'}">
 <meta property="og:site_name" content="Forgenbit">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
@@ -65,7 +65,7 @@ ${body}
     <div><a class="logo" href="/">${mark}forgenbit</a><p>AI agents and automations, designed, built and run for accounting firms and small businesses. Based in India, working with clients in India and overseas.</p></div>
     <div><h3>What we do</h3><a href="/services/">Services</a><br><a href="/use-cases/">Use cases</a><br><a href="/portfolio/">Portfolio</a><br><a href="/ca-firms/">CA AI Office</a><br><a href="/pricing/">Pricing</a></div>
     <div><h3>Who we help</h3><a href="/ca-firms/">CA firms</a><br><a href="/interior-designers/">Interior designers</a><br><a href="/distributors/">Distributors</a><br><a href="/whatsapp-ai-assistant/">WhatsApp AI assistant</a><br><a href="/ca-firms/ai-guide/">AI guide for CA firms</a></div>
-    <div><h3>Company</h3><a href="/about/">About</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
+    <div><h3>Company</h3><a href="/about/">About</a><br><a href="/blog/">Blog</a><br><a href="/how-we-work/">How we work</a><br><a href="/privacy/">Privacy</a></div>
     <div><h3>Contact</h3><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/contact/">Send an enquiry</a></div>
   </div>
   <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span>${socialLinks}</div>

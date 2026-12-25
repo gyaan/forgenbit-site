@@ -1,5 +1,6 @@
 import { useCases, offers } from './use-cases.mjs';
 import { landingPages } from './landing-pages.mjs';
+import { blogPages } from './blog.mjs';
 
 export const EMAIL = 'hello@forgenbit.com';
 
@@ -454,6 +455,7 @@ ${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most
 <h2>Your choices</h2><p>Write to <a href="mailto:${EMAIL}">${EMAIL}</a> to ask what we hold about you, to correct it or to have it deleted.</p></div></section>` },
 
 ...landingPages({ money, ticks, faq, close, chat }),
+...blogPages({ close }),
 
 { path: '/404.html', file: '404.html', noindex: true, title: 'Page not found | Forgenbit', desc: 'This page does not exist.',
   body: `<section class="band dark phead"><div class="wrap"><h1>We can't find that page</h1><p class="lead">It may have moved. The home page is a good place to start.</p><div class="go"><a class="btn" href="/">Go to the home page</a></div></div></section>` },
