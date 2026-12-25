@@ -47,7 +47,7 @@ export default ({ code }) => ({
 <p>Allow an afternoon if n8n is new to you. That is our guess, not a measurement.</p>
 
 <h2>Build it in six steps</h2>
-<p>Short of time? <a href="/assets/blog/enquiry-to-quotation.workflow.json" download>Download the finished workflow</a>. In n8n, create a workflow, open the menu beside its name, choose Import from file, then add your own Claude and Gmail sign-ins. Reading the steps will still help you change it.</p>
+<p>Short of time? <a href="https://github.com/forgenbit/workflows/blob/main/enquiry-to-quotation/enquiry-to-quotation.workflow.json">Get the finished workflow on GitHub</a> and press the download button above the code. In n8n, create a workflow, open the menu beside its name, choose Import from file, then add your own Claude and Gmail sign-ins. Reading the steps will still help you change it.</p>
 
 <h3>1. Start with a form, not your inbox</h3>
 <p>Create a workflow and add <b>On form submission</b>. Give it two fields, <b>Email</b> and <b>Message</b>. You can now test with made-up enquiries and no real customer is involved.</p>
