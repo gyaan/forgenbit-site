@@ -28,6 +28,10 @@ const facts = ({ path, desc, crumb, parent, service, article }) => {
   return graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>\n` : '';
 };
 
+// Every link to a page or file opens in a new tab. Jumps within a page, email and phone links, and downloads stay as they are.
+const newTabs = html => html.replace(/<a (?=[^>]*\bhref=)(?![^>]*\b(?:href="(?:#|mailto:|tel:)|target=|download\b))([^>]*)>/g,
+  (_, attrs) => `<a ${attrs} target="_blank"${/\brel=/.test(attrs) ? '' : ' rel="noopener"'}>`);
+
 const layout = p => { const { path, title, desc, body, noindex } = p; return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -99,8 +103,8 @@ const today = new Date().toISOString().slice(0, 10);
 
 for (const p of pages) {
   const file = join(root, p.file ?? join(p.path, 'index.html'));
-  const html = layout(p), old = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  p.changed = main(old) === main(html) && dates[SITE + p.path] || today;
+  const html = newTabs(layout(p)), old = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  p.changed = main(newTabs(old)) === main(html) && dates[SITE + p.path] || today;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }

@@ -8,6 +8,7 @@ The Forgenbit company website: static pages hosted on GitHub Pages.
 - **Blog:** one folder per post in `src/blog/`, listed newest first in `src/blog.mjs`. Code shown in a post is read from the same files as its download, so the two always match. Every post needs Gyan's approval before it is merged.
 - **Portfolio:** demos and client case studies are lists near the top of `src/pages.mjs`. Images go in `assets/portfolio/`. The public demo is a single page, `demos/site-update/index.html`, edited directly.
 - **Header, footer and page tags:** `src/build.mjs`. **Styles:** `assets/site.css`. **Behaviour:** `assets/site.js`.
+- **Links:** the build makes every link to a page or file open in a new tab, so write plain links in `src/`. In pages edited directly (`demos/`, `site-note/`), add `target="_blank" rel="noopener"` yourself.
 - **Enquiries email:** `EMAIL` at the top of `src/pages.mjs`. The contact form opens the visitor's email app with the message filled in.
 - **Search engines:** the build writes `sitemap.xml` with the date each page changed. After each publish, `.github/workflows/indexnow.yml` tells Bing about changed pages. Google finds them through the sitemap in Search Console.
 - **Preview locally:** `python3 -m http.server`, then open http://localhost:8000.
