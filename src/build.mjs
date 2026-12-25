@@ -28,8 +28,8 @@ const facts = ({ path, desc, crumb, parent, service, article }) => {
   return graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>\n` : '';
 };
 
-// Every link to a page or file opens in a new tab. Jumps within a page, email and phone links, and downloads stay as they are.
-const newTabs = html => html.replace(/<a (?=[^>]*\bhref=)(?![^>]*\b(?:href="(?:#|mailto:|tel:)|target=|download\b))([^>]*)>/g,
+// Links to other websites open in a new tab. Links within forgenbit.com open in the same tab.
+const newTabs = html => html.replace(/<a (?=[^>]*\bhref="https?:\/\/(?!forgenbit\.com\b))(?![^>]*\btarget=)([^>]*)>/g,
   (_, attrs) => `<a ${attrs} target="_blank"${/\brel=/.test(attrs) ? '' : ' rel="noopener"'}>`);
 
 const layout = p => { const { path, title, desc, body, noindex } = p; return `<!DOCTYPE html>
@@ -95,8 +95,8 @@ for (const u of useCases) {
   seen.add(u.id);
 }
 
-// The sitemap gives the date each page's own content last changed. Changes to the shared header or footer don't count.
-const main = html => (html.match(/<title>.*?<\/title>|<meta name="description".*?>|<main[\s\S]*<\/main>/g) ?? []).join('\n');
+// The sitemap gives the date each page's own content last changed. Changes to the shared header or footer, or to how links open, don't count.
+const main = html => (html.match(/<title>.*?<\/title>|<meta name="description".*?>|<main[\s\S]*<\/main>/g) ?? []).join('\n').replace(/ target="_blank"| rel="noopener"/g, '');
 const sitemap = join(root, 'sitemap.xml');
 const dates = Object.fromEntries([...(existsSync(sitemap) ? readFileSync(sitemap, 'utf8') : '').matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const today = new Date().toISOString().slice(0, 10);
@@ -104,7 +104,7 @@ const today = new Date().toISOString().slice(0, 10);
 for (const p of pages) {
   const file = join(root, p.file ?? join(p.path, 'index.html'));
   const html = newTabs(layout(p)), old = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  p.changed = main(newTabs(old)) === main(html) && dates[SITE + p.path] || today;
+  p.changed = main(old) === main(html) && dates[SITE + p.path] || today;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
