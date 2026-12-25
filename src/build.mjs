@@ -1,5 +1,6 @@
 // Builds the site's HTML pages from src/pages.mjs. Run: node src/build.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, EMAIL, social, socialLinks } from './pages.mjs';
@@ -7,6 +8,9 @@ import { useCases, offers } from './use-cases.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://forgenbit.com';
+// The address changes whenever the file does, so a returning visitor never gets a new page with an old stylesheet.
+const asset = f => `/assets/${f}?v=${createHash('sha256').update(readFileSync(join(root, 'assets', f))).digest('hex').slice(0, 8)}`;
+const CSS = asset('site.css'), JS = asset('site.js');
 const nav = [['/services/', 'Services'], ['/use-cases/', 'Use cases'], ['/portfolio/', 'Portfolio'], ['/ca-firms/', 'For CA firms'], ['/how-we-work/', 'How we work'], ['/pricing/', 'Pricing'], ['/blog/', 'Blog'], ['/about/', 'About']];
 const mark = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="#ff8fa3"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#1a0f1f"/><circle cx="16" cy="16" r="2.6" fill="#ff8fa3"/></svg>';
 const links = path => nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
@@ -47,7 +51,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="${CSS}">
 ${facts(p)}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +74,7 @@ ${body}
   </div>
   <div class="end"><span>© 2026 Forgenbit</span><span>Forge your AI workforce</span>${socialLinks}</div>
 </div></footer>
-<script src="/assets/site.js"></script>
+<script src="${JS}"></script>
 </body>
 </html>
 `; };
