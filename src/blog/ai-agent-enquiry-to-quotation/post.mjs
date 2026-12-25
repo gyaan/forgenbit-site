@@ -29,11 +29,11 @@ export default ({ code }) => ({
 
 <h2>The idea: AI reads, rules decide, you send</h2>
 <ol class="flow" aria-label="The five steps of the workflow">
-<li><b>Email arrives</b><span>Trigger</span></li>
-<li class="ai"><b>Read the words</b><span>AI</span></li>
-<li><b>Find the price, add tax</b><span>Fixed rules</span></li>
-<li><b>Save a draft reply</b><span>Gmail</span></li>
-<li class="you"><b>Read it and press Send</b><span>You</span></li>
+<li><b>Email arrives</b> <span>Trigger</span></li>
+<li class="ai"><b>Read the words</b> <span>AI</span></li>
+<li><b>Find the price, add tax</b> <span>Fixed rules</span></li>
+<li><b>Save a draft reply</b> <span>Gmail</span></li>
+<li class="you"><b>Read it and press Send</b> <span>You</span></li>
 </ol>
 <p>AI is good at messy language. It understands “2 inch”, “2"” and a message that mixes Hindi and English. It is a poor place to keep prices, because it can produce a wrong number that looks right. So the AI in this design never sees your price list. It only fills in a small form: product, material, size and quantity.</p>
 <p>Is that an “agent”? People use the word loosely. Strictly, an agent chooses its own next step. Here the steps are fixed and AI does one of them. For quotations that is a strength, because you always know what will happen next.</p>
