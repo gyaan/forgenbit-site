@@ -5,6 +5,7 @@ The Forgenbit company website: static pages hosted on GitHub Pages.
 - **Edit text:** change `src/pages.mjs`, run `node src/build.mjs`, and commit the rebuilt HTML files. Don't edit the HTML directly.
 - **Use cases:** add them at the top of the list in `src/use-cases.mjs`, then run the same build.
 - **Pages for one trade or question:** `src/landing-pages.mjs`. Give each page its own title, description and `crumb`.
+- **Blog:** one folder per post in `src/blog/`, listed newest first in `src/blog.mjs`. Code shown in a post is read from the same files as its download, so the two always match. Every post needs Gyan's approval before it is merged.
 - **Portfolio:** demos and client case studies are lists near the top of `src/pages.mjs`. Images go in `assets/portfolio/`. The public demo is a single page, `demos/site-update/index.html`, edited directly.
 - **Header, footer and page tags:** `src/build.mjs`. **Styles:** `assets/site.css`. **Behaviour:** `assets/site.js`.
 - **Enquiries email:** `EMAIL` at the top of `src/pages.mjs`. The contact form opens the visitor's email app with the message filled in.

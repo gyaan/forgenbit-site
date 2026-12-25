@@ -44,4 +44,15 @@
       ok.textContent = `Your email app should open with the message ready to send. If it doesn't, write to ${to}.`;
     });
   }
+
+  // Copy buttons on the blog's code blocks.
+  if (navigator.clipboard) document.querySelectorAll('.code').forEach(el => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.querySelector('code').textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy it'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 2500);
+    });
+    el.querySelector('figcaption').append(b);
+  });
 }
