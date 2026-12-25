@@ -109,7 +109,6 @@ ${code("In Enquiry\nemail      →  {{ $json.from.value[0].address }}\ntext     
 
 <h2>How Forgenbit works on this</h2>
 <p>We built a fuller version as a demo for a made-up valve supplier. It adds quantity discounts, a PDF quotation, a record of every quote and one reminder after two days. The order is always the same: AI reads, your rules decide, a person approves.</p>
-<p>We work that way ourselves. An AI agent researched and wrote this post and tested the workflow. Gyan, who runs Forgenbit, approves each post before it is published.</p>
 <p>If you would like this built around your own price list, <a href="/services/#agent">see how we do it</a> or <a href="/contact/">send us one real enquiry</a> with the names removed.</p>
 <p class="note">Product details and prices were checked on 25 December 2026.</p>
 `,
