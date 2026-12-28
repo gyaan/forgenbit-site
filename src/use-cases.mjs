@@ -22,6 +22,17 @@ export const offers = {
 };
 
 export const useCases = [
+  { id: 'site-updates', added: '2026-12-28', audience: 'company', who: 'Interior designers and contractors',
+    title: 'Send clients a clear site update without typing one',
+    problem: 'Clients want to know what happened on site today. The answer is in a supervisor’s voice note, often in Hindi, and someone still has to turn it into a message for each client.',
+    build: 'The supervisor speaks for a minute on their phone. You get a draft client message in English, with the work done, what comes next and what the client needs to decide. The small first version covers one site and one note a day. <a href="/demos/site-update/">Try the demo</a>.',
+    person: 'You correct every draft and send it from your own WhatsApp. If your construction app already sends updates your clients like, keep using it.', offer: 'quick' },
+  { id: 'buyer-questionnaires', added: '2026-12-28', audience: 'company', who: 'Exporters and suppliers to large brands',
+    title: 'Answer long buyer questionnaires from proof you already have',
+    problem: 'Overseas buyers increasingly ask Indian suppliers to fill in questionnaires on energy, safety and working conditions. Each one asks for much the same facts in a different shape, says GreenSutra, an Indian firm that sells sustainability services.',
+    source: ['GreenSutra', 'https://greensutra.in/question/how-to-respond-to-a-buyer-esg-questionnaire/'],
+    build: 'A library of answers you have approved, each linked to its certificate or record. A new questionnaire is filled in from the library, and anything without proof is left blank and listed for you, along with certificates about to expire.',
+    person: 'Your compliance person checks and signs every submission. We don’t audit or certify, and the assistant never fills a gap with a guess.', offer: 'agent' },
   { id: 'late-payments', added: '2026-12-22', audience: 'company', who: 'Traders, manufacturers and service firms',
     title: 'Chase late invoices without the awkward calls',
     problem: 'Small businesses in India wait 73 days on average for an invoice to be paid, according to a 2026 Recordent report on about 1.1 lakh firms.',
@@ -71,6 +82,13 @@ export const useCases = [
     build: 'A summary of each application against the requirements you wrote, with the matching lines quoted, plus draft replies to every applicant.',
     person: 'You read the summaries and decide. Nobody is rejected automatically.', offer: 'quick' },
 
+  { id: 'ai-at-work', added: '2026-12-28', audience: 'person', who: 'Professionals who were told to “use AI”',
+    title: 'Learn AI on the work you already do',
+    problem: 'In a November 2025 Genius HRTech survey of 1,704 professionals in India, 67% had started using AI tools for daily work, but only 37% said they had received proper training.',
+    source: ['Careers360 on the Genius HRTech report', 'https://news.careers360.com/artificial-intelligence-workplace-adoption-outpaces-training-genius-hrtech-digipoll-survey-2026-role-changes-ai-tools-trust-gap'],
+    build: 'One assistant set up with you around a task you repeat, such as a weekly report or meeting notes, with your format, saved instructions and a short checklist for spotting mistakes.',
+    person: 'You check every result before you use it. Follow your employer’s rules on AI, and keep confidential work out of tools they haven’t approved.',
+    prompt: 'I want to use AI for my job. Ask me five questions, one at a time, about the tasks I repeat every week. Then pick the one task where AI would help most, write the instructions I should save for it, and list the mistakes I must check for. Do not ask for confidential details.' },
   { id: 'insurance-claim', added: '2026-12-22', audience: 'person', who: 'Anyone with a rejected health claim',
     title: 'Understand why your claim was rejected, and reply',
     problem: 'Insurers in India rejected about 8% of health claims in 2024-25, close to one in 12, according to reported IRDAI figures.',
