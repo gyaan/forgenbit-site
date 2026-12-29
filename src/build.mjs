@@ -18,7 +18,7 @@ const links = path => nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-c
 // Facts about the page for search engines (schema.org). Keep them to what the page itself says.
 const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Forgenbit', url: `${SITE}/`, logo: `${SITE}/assets/logo.png`, email: EMAIL,
   description: 'Forgenbit designs, builds and runs AI agents and automations for accounting firms and small businesses.',
-  founder: { '@type': 'Person', name: 'Gyan' }, address: { '@type': 'PostalAddress', addressCountry: 'IN' }, sameAs: social.map(s => s[1]) };
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' }, sameAs: social.map(s => s[1]) };
 const facts = ({ path, desc, crumb, parent, service, article }) => {
   const graph = path === '/' ? [org, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Forgenbit', url: `${SITE}/`, publisher: { '@id': org['@id'] } }] : [];
   if (crumb) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['/', 'Home'], ...(parent ? [parent] : []), [path, crumb]].map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) });
