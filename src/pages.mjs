@@ -272,7 +272,7 @@ ${close('Want to see this with your own work?', 'Send us one example of the job 
 { path: '/demos/', crumb: 'Automation demos', parent: ['/portfolio/', 'Portfolio'], title: 'Ten AI automation demos for small businesses | Forgenbit', desc: 'Ten automations for everyday jobs, from quotations and late invoices to clinic appointments and CVs. See the problem, what each one does and what a person still decides.',
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Ten everyday jobs, automated</h1><p class="lead">For each one: the problem, what the automation does and what a person still decides.</p>
-<p class="note" style="margin-top:24px;max-width:68ch">These are demos we built ourselves, not client projects. The companies, people and figures in them are made up. We have checked the steps using sample answers written in advance, not live AI, so this page shows how each one works and no AI results.</p></div></section>
+<p class="note" style="margin-top:24px;max-width:68ch">These are demos we built ourselves, not client projects. The companies, people and figures in them are made up. We have tried all ten ourselves, but not yet in a real business. The pictures show how each one is built, not AI results.</p></div></section>
 <section class="band" style="padding-bottom:0"><div class="wrap"><h2>Find the one that sounds like your day</h2><ul class="autolist">${automations.map(d => `<li><a href="#${d.id}"><b>${d.short}</b><span>${d.who}</span></a></li>`).join('')}</ul>
 <p class="key"><span class="ai">AI</span> reads or writes. <span class="you">A person</span> decides. The label on every step says who does it.</p></div></section>
 <div style="padding:0 max(5vw,20px)"><div class="wrap">
