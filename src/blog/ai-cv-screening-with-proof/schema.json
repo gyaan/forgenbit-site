@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": { "type": "number" },
+          "answer": { "type": "string", "enum": ["yes", "no", "unclear"] },
+          "quote": { "type": "string" }
+        },
+        "required": ["number", "answer", "quote"]
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "start": { "type": "string" },
+          "end": { "type": "string" }
+        },
+        "required": ["title", "start", "end"]
+      }
+    },
+    "claimedYears": { "type": "number" },
+    "textForAi": { "type": "boolean" }
+  },
+  "required": ["requirements", "jobs", "claimedYears", "textForAi"]
+}
