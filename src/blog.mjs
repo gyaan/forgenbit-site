@@ -1,5 +1,5 @@
 // The blog. Each post is a folder in src/blog/ with a post.mjs. Add new posts at the top of `posts`, then run: node src/build.mjs
-// A post is published when its pull request is merged. Gyan approves every post first.
+// A post is published when its pull request is merged. Every post is approved by a person first.
 import enquiryToQuotation from './blog/ai-agent-enquiry-to-quotation/post.mjs';
 
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

@@ -223,7 +223,7 @@ export const pages = [
 
 <section class="band"><div class="wrap split">
   <h2>You work with the founder, directly</h2>
-  <div><p class="lead" style="margin-top:0">Forgenbit is founded and led by Gyan. The person on your first call is the person responsible for your project. We run our own research, drafting and reporting on AI agents too, with Gyan approving what goes out, so we use the same approach we recommend.</p>
+  <div><p class="lead" style="margin-top:0">Forgenbit is founder-led. The person on your first call is the person responsible for your project. We run our own research, drafting and reporting on AI agents too, with a person approving what goes out, so we use the same approach we recommend.</p>
   <p style="margin-top:22px"><a class="more" href="/about/">About Forgenbit</a></p></div>
 </div></section>
 ${close('Bring us one job your team is tired of doing', 'We will tell you whether AI is a good fit, what it would cost and what to try first. If it isn’t a fit, we will say so.')}` },
@@ -436,9 +436,9 @@ ${close('Get a fixed price for your idea', 'Tell us the job. We reply within two
   <p>We are a new company and we say so. We won't show you logos we haven't earned. Instead, you can see our prices, our method and samples of the work, and judge us on a small first project.</p>
 </div></div></section>
 <section class="band tint"><div class="wrap split">
-  <div><h2>Gyan, founder</h2></div>
-  <div><p class="lead" style="margin-top:0">Gyan leads every client relationship: the first call, the scope, the approval of each launch and the monthly review. You won't be passed to an account manager.</p>
-  <p style="margin-top:20px;color:var(--mute)">Behind Gyan is a set of AI agents that help with research, drafting, building and checking. They work to the same rule we set for clients: agents prepare the work, and a person approves what goes out.</p></div>
+  <div><h2>One person responsible for your work</h2></div>
+  <div><p class="lead" style="margin-top:0">Our founder leads every client relationship: the first call, the scope, the approval of each launch and the monthly review. You won't be passed to an account manager.</p>
+  <p style="margin-top:20px;color:var(--mute)">Behind the founder is a set of AI agents that help with research, drafting, building and checking. They work to the same rule we set for clients: agents prepare the work, and a person approves what goes out.</p></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>What we hold ourselves to</h2><div class="cols">
   <div><h3>Say what AI can't do</h3><p>If a process isn't a good fit, we tell you before you spend money.</p></div>
@@ -448,7 +448,7 @@ ${close('Get a fixed price for your idea', 'Tell us the job. We reply within two
   <div><h3>Start small</h3><p>One useful automation in a week teaches you more than a long strategy document.</p></div>
   <div><h3>Leave you able to leave</h3><p>Your accounts, your data, your documentation. You stay because it works.</p></div>
 </div></div></section>
-${close('Talk to Gyan', 'Twenty minutes, no slides. Bring the job you would most like to stop doing.')}` },
+${close('Talk to us', 'Twenty minutes, no slides. Bring the job you would most like to stop doing.')}` },
 
 { path: '/contact/', crumb: 'Contact', title: 'Contact us for a free AI Quick-Scan | Forgenbit', desc: 'Tell Forgenbit about one job you want off your plate. Get a free 20-minute call, three written ideas and a price. We reply within two working days.',
   body: `
