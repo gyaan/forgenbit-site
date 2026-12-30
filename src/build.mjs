@@ -20,7 +20,7 @@ const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Forgenbit',
   description: 'Forgenbit designs, builds and runs AI agents and automations for accounting firms and small businesses.',
   address: { '@type': 'PostalAddress', addressCountry: 'IN' }, sameAs: social.map(s => s[1]) };
 const facts = ({ path, desc, crumb, parent, service, article }) => {
-  const graph = path === '/' ? [org, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Forgenbit', url: `${SITE}/`, publisher: { '@id': org['@id'] } }] : [];
+  const graph = path === '/' ? [org, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Forgenbit', alternateName: ['forgenbit', 'forgenbit.com'], url: `${SITE}/`, publisher: { '@id': org['@id'] } }] : [];
   if (crumb) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['/', 'Home'], ...(parent ? [parent] : []), [path, crumb]].map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) });
   if (service) graph.push(org, { '@type': 'Service', name: service[0], description: desc, url: SITE + path, provider: { '@id': org['@id'] },
     offers: [['INR', service[1]], ['USD', service[2]]].map(([priceCurrency, price]) => ({ '@type': 'Offer', price, priceCurrency, url: SITE + path })) });

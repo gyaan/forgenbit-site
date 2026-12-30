@@ -155,12 +155,12 @@ const caseStudies = [];
 
 /* ---------- pages ---------- */
 export const pages = [
-{ path: '/', title: 'AI agents and automation for small businesses | Forgenbit',
+{ path: '/', title: 'Forgenbit: AI agents and automation for small businesses',
   desc: 'Forgenbit designs, builds and runs AI agents for CA firms and small businesses in India and overseas. Fixed prices, tested on your real work, with your people in control.',
   body: `
 <section class="band dark hero"><div class="wrap">
   <div><h1>Forge your AI workforce</h1>
-  <p class="lead">We design, build and run AI agents that take drafting, follow-ups and reporting off your team. Your people check the work and make the decisions.</p>
+  <p class="lead">Forgenbit designs, builds and runs AI agents that take drafting, follow-ups and reporting off your team. Your people check the work and make the decisions.</p>
   <div class="go"><a class="btn" href="/contact/?about=scan">Book a free Quick-Scan</a><a class="btn line" href="/services/">See our services</a></div></div>
   ${desk}
 </div></section>
