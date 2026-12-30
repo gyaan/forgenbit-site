@@ -15,6 +15,8 @@ export const social = [
 export const socialLinks = `<ul class="social" aria-label="Social media">${social.map(([name, url, icon]) => `<li><a href="${url}" rel="me noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${name}</a></li>`).join('')}</ul>`;
 
 const money = (inr, usd) => `<span class="inr">${inr}</span><span class="usd">${usd}</span>`;
+const first = (inr, usd) => `${money(inr, usd)} for our first five customers`;
+const launchOffer = '<b>Our first five customers pay half the set-up price.</b> In return, we measure the result with you and may publish it. We use your name only if you agree in writing.';
 const ticks = a => `<ul class="ticks">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const faq = a => `<div class="faq">${a.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div>`;
 const curSwitch = `<div class="cur" role="group" aria-label="Currency"><button type="button" data-c="inr" aria-pressed="true">₹ India</button><button type="button" data-c="usd" aria-pressed="false">$ Overseas</button></div>`;
@@ -86,21 +88,21 @@ const agent = `<figure><div class="panel"><header>Staff assistant <span>Internal
 
 /* ---------- services ---------- */
 const services = [
-  { id: 'whatsapp', name: 'WhatsApp AI Assistant', short: 'Answers questions and captures leads on WhatsApp, then hands tricky chats to a person.', inr: '₹4,999', usd: '$199', scope: '1 WhatsApp number, up to 20 FAQs, 1 revision', time: 'Live in 5 days',
+  { id: 'whatsapp', name: 'WhatsApp AI Assistant', short: 'Answers questions and captures leads on WhatsApp, then hands tricky chats to a person.', inr: '₹12,999', usd: '$399', scope: '1 WhatsApp number, up to 20 FAQs, 1 revision', time: 'Live in 5 days',
     long: 'Your customers already message you on WhatsApp. The assistant replies from your own FAQs and price list at any hour, notes down who is interested, and passes anything sensitive to your team with the full conversation.',
     list: ['Built on the official WhatsApp Business API', 'Answers up to 20 of your real customer questions', 'Calendar or CRM links can be quoted as an extra', 'Suits coaching, real estate, D2C and local services'], more: ['/whatsapp-ai-assistant/', 'See the full cost, including WhatsApp’s own fees'], fig: chat },
-  { id: 'leads', name: 'Lead Follow&#8209;up Automation', short: 'Collects enquiries from one source, replies within minutes and follows up twice.', inr: '₹3,999', usd: '$99', scope: '1 lead source into a Google Sheet or your existing Zoho CRM or HubSpot, instant reply, 2 follow-ups, 1 revision', time: 'Agreed before you pay',
+  { id: 'leads', name: 'Lead Follow&#8209;up Automation', short: 'Collects enquiries from one source, replies within minutes and follows up twice.', inr: '₹9,999', usd: '$249', scope: '1 lead source into a Google Sheet or your existing Zoho CRM or HubSpot, instant reply, 2 follow-ups, 1 revision', time: 'Agreed before you pay',
     long: 'Pick the place most of your enquiries come from: your website form, ads, IndiaMART or JustDial. Each one lands in a Google Sheet, or in the Zoho CRM or HubSpot you already use, gets a quick first reply and up to two polite follow-ups, and goes to a person when it needs one.',
     list: ['Every lead from that source in one place', 'First reply in minutes, day or night', 'Follow-ups stop as soon as someone answers', 'CRM set-up, custom fields, data clean-up and moving data are quoted separately', 'Suits real estate, education and B2B sellers'], fig: leads },
-  { id: 'onboarding', name: 'Client Onboarding Automation', short: 'An intake form, a document checklist and a welcome letter, sent and tracked for you.', inr: '₹4,999', usd: '$99', scope: '1 intake form, 1 checklist, 1 welcome letter, 1 revision', time: 'Agreed before you pay',
+  { id: 'onboarding', name: 'Client Onboarding Automation', short: 'An intake form, a document checklist and a welcome letter, sent and tracked for you.', inr: '₹9,999', usd: '$249', scope: '1 intake form, 1 checklist, 1 welcome letter, 1 revision', time: 'Agreed before you pay',
     long: 'A new client should not mean a week of emails. The automation sends the intake form, lists the documents you need, prepares the welcome letter and shows you in a sheet what is still missing.',
     list: ['One sheet shows where each client stands', 'Welcome letter based on your own template', 'Files saved in your own Drive or folder', 'Suits professional firms and agencies'], fig: onboard },
-  { id: 'reports', name: 'Reports on Autopilot', short: 'Turns one data source into a daily or weekly report with a short written summary.', inr: '₹2,999', usd: '$99', scope: '1 report from 1 data source, 1 revision', time: 'Agreed before you pay',
+  { id: 'reports', name: 'Reports on Autopilot', short: 'Turns one data source into a daily or weekly report with a short written summary.', inr: '₹7,999', usd: '$199', scope: '1 report from 1 data source, 1 revision', time: 'Agreed before you pay',
     long: 'The report you mean to make every Monday, made every Monday. It reads one source, such as your sales sheet, and says in two sentences what needs your attention.',
     list: ['Delivered on WhatsApp or email', 'The same definitions every time, agreed with you', 'Links back to the source figures', 'More sources can be quoted as an extra'], fig: report },
-  { id: 'agent', name: 'Custom AI Agent', short: 'A purpose-built agent for one internal job, such as quotations, support triage or staff questions.', inr: 'From ₹14,999', usd: 'From $499', scope: 'A scope written with you and quoted before work starts', time: 'Agreed in the quote',
+  { id: 'agent', name: 'Custom AI Agent', short: 'A purpose-built agent for one internal job, such as support triage or staff questions.', inr: 'From ₹24,999', usd: 'From $999', scope: 'A scope written with you and quoted before work starts', time: 'Agreed in the quote',
     long: 'When the job needs judgement across several steps, we build an agent for it. It works from your documents, follows limits you set and logs what it did, so you can check it like you would a new colleague.',
-    list: ['Success measures agreed before we build', 'Clear rules on what needs approval', 'Training for the people who will use it', 'First month of the Care plan is free'], fig: agent },
+    list: ['Success measures agreed before we build', 'Clear rules on what needs approval', 'Training for the people who will use it', 'First month of the Care plan is free', 'Quotation replies, payment reminders and supplier bills come as ready-made agents at a lower fixed price'], more: ['/pricing/#starters', 'See the ready-made agent price'], fig: agent },
 ];
 
 const phases = [
@@ -134,12 +136,12 @@ const demos = [
     alt: 'A supervisor’s Hindi site note on the left, the English message to the client in the middle and private checks for the designer on the right.',
     text: 'A supervisor’s spoken note, in Hindi or English, becomes a message for the client. Every extra goes into a record with its cost, who agreed to it and the words they used.',
     list: ['Keeps internal matters, such as payment disputes, out of the client’s message', 'Asks before quoting a price the client has not approved', 'The designer approves every message'], href: '/demos/site-update/', cta: 'Try the demo',
-    note: 'The ₹2,999 ($99) starter covers the daily client message for one site. The record of extras is quoted separately.' },
+    note: 'The ₹7,999 ($199) starter covers the daily client message for one site. The record of extras is quoted separately.' },
   { id: 'lead-follow-up', who: 'Small businesses that get enquiries online', name: 'Lead Follow-up', img: 'lead-follow-up.webp', w: 1400, h: 972,
     alt: 'A website enquiry form on the left, the instant reply to the customer in the middle and a list of what happened on the right.',
     text: 'A website enquiry is saved, gets a reply straight away and up to two follow-ups, which stop when the person answers.',
     list: ['One record per person, even if they ask twice', 'If the CRM is offline, the team gets the enquiry by email', 'Someone who replies STOP gets no more messages'], href: '/demos/lead-follow-up/', cta: 'Try the demo',
-    note: 'The page acts out the steps and sends no email. The ₹3,999 ($99) starter saves leads in a Google Sheet, or in the Zoho CRM or HubSpot you already use, with its standard fields. CRM set-up, custom fields, data clean-up and moving data are quoted separately.' },
+    note: 'The page acts out the steps and sends no email. The ₹9,999 ($249) starter saves leads in a Google Sheet, or in the Zoho CRM or HubSpot you already use, with its standard fields. CRM set-up, custom fields, data clean-up and moving data are quoted separately.' },
   { id: 'client-report', who: 'Accounting firms and their clients', name: 'Monthly client report', img: 'client-report.webp', w: 1588, h: 1050, kind: 'Sample report',
     alt: 'Page one of a sample monthly report: sales and profit are up, cash is down, with a short explanation of each.',
     text: 'A client’s trial balance becomes a two-page report the business owner can understand: what changed, where the cash went, who owes money and what to ask next.',
@@ -183,7 +185,7 @@ export const pages = [
 </ul></div></section>
 
 <section class="band"><div class="wrap split">
-  <div><h2>Start with one small job, from <span class="nb">${money('₹2,999', '$99')}</span></h2><p class="lead">Each starter is one small job with a fixed price and written limits. If you need more, we quote it before any work starts.</p><p style="margin-top:22px"><a class="more" href="/pricing/">See all prices</a></p></div>
+  <div><h2>Start with one small job, from <span class="nb">${money('₹7,999', '$199')}</span></h2><p class="lead">Each starter is one small job with a fixed price and written limits. If you need more, we quote it before any work starts.</p><p style="margin-top:18px">${launchOffer}</p><p style="margin-top:22px"><a class="more" href="/pricing/">See all prices</a></p></div>
   <ul class="index">${services.map(s => `<li><a href="/services/#${s.id}"><h3>${s.name}</h3><p>${s.short} <b class="scope">${s.scope}.</b></p><span class="cost">${money(s.inr, s.usd)}</span></a></li>`).join('')}</ul>
 </div></section>
 
@@ -214,9 +216,9 @@ export const pages = [
   <h2>From first call to a working agent</h2>
   <ol class="path">
     <li><span class="when">2 days, free</span><h3>Quick-Scan</h3><p>A 20-minute call, then three written ideas for your business.</p></li>
-    <li><span class="when">Optional, ${money('₹1,999', '$29')}</span><h3>AI Plan</h3><p>A 45-minute call and a two-page plan of your top five ideas. The price comes off your first starter.</p></li>
+    <li><span class="when">Optional, ${money('₹2,999', '$99')}</span><h3>AI Plan</h3><p>A 45-minute call and a two-page plan of your top five ideas. The price comes off your first starter.</p></li>
     <li><span class="when">Starters from 3 days</span><h3>Build and test</h3><p>One small job at a fixed price, tested on your own examples.</p></li>
-    <li><span class="when">Every month</span><h3>Run and improve</h3><p>We monitor it, fix it and make small changes, for ${money('₹999', '$29')} a month. The first month is free.</p></li>
+    <li><span class="when">Every month</span><h3>Run and improve</h3><p>We monitor it, fix it and make small changes, for ${money('₹1,499', '$49')} a month. The first month is free.</p></li>
   </ol>
   <p style="margin-top:36px"><a class="more" href="/how-we-work/">How we build, test and protect your data</a></p>
 </div></section>
@@ -235,9 +237,9 @@ ${close('Bring us one job your team is tired of doing', 'We will tell you whethe
 ${services.map(s => `<section class="svc split even" id="${s.id}"><div><h2>${s.name}</h2><p class="d">${s.long}</p>${ticks(s.list)}${s.more ? `<p style="margin-top:20px"><a class="more" href="${s.more[0]}">${s.more[1]}</a></p>` : ''}<div class="terms"><div>Price<b>${money(s.inr, s.usd)}</b></div><div>Delivery<b>${s.time}</b></div><div class="lim">What the price covers<b>${s.scope}</b></div></div></div>${s.fig}</section>`).join('\n')}
 </div></div>
 <section class="band tint"><div class="wrap"><h2>Support around the build</h2><div class="cols">
-  <div><h3>AI Plan</h3><p>A 45-minute call and a two-page plan of your top five automation ideas, with rough savings. ${money('₹1,999', '$29')}, and the price comes off any starter.</p></div>
-  <div><h3>Care plan</h3><p>Monitoring, fixes and up to 30 minutes of small changes a month. ${money('₹999', '$29')} a month for each automation or assistant. The first month is free.</p></div>
-  <div><h3>AI Workshop</h3><p>A two-hour online session for up to 15 staff on using ChatGPT and Claude at work, including what is safe to share. ${money('₹4,999', '$149')}.</p></div>
+  <div><h3>AI Plan</h3><p>A 45-minute call and a two-page plan of your top five automation ideas, with rough savings. ${money('₹2,999', '$99')}, and the price comes off any starter.</p></div>
+  <div><h3>Care plan</h3><p>Monitoring, fixes and up to 30 minutes of small changes a month. ${money('₹1,499', '$49')} a month for each automation or assistant. The first month is free.</p></div>
+  <div><h3>AI Workshop</h3><p>A two-hour online session for up to 15 staff on using ChatGPT and Claude at work, including what is safe to share. ${money('₹14,999', '$399')}.</p></div>
 </div></div></section>
 ${close('Not sure which one you need?', 'A Quick-Scan is a free 20-minute call. You get three written ideas within two days.')}` },
 
@@ -249,7 +251,7 @@ ${close('Not sure which one you need?', 'A Quick-Scan is a free 20-minute call. 
 <section class="band" id="companies"><div class="wrap"><div class="uchead"><div><h2>For companies</h2><p class="lead">Each links to the service it falls under. The price shown is for a small first version with written limits. Anything bigger is quoted first.</p></div>${curSwitch}</div>
 ${forCompanies.map(useCase).join('\n')}
 </div></section>
-<section class="band tint" id="individuals"><div class="wrap"><h2>For individuals</h2><p class="lead">Each comes with something to try yourself, free. If you would like it set up for you, a personal set-up is one session of up to two hours for ${money('₹2,999', '$99')}, with no monthly plan. If your idea needs more, we will tell you the price before any work starts.</p>
+<section class="band tint" id="individuals"><div class="wrap"><h2>For individuals</h2><p class="lead">Each comes with something to try yourself, free. If you would like it set up for you, a personal set-up is one session of up to two hours for ${money('₹4,999', '$149')}, with no monthly plan. If your idea needs more, we will tell you the price before any work starts.</p>
 <p class="note" style="margin-top:14px">Remove names, account numbers and ID numbers before you paste a document into an AI tool.</p>
 ${forPeople.map(useCase).join('\n')}
 <div class="go"><a class="btn" href="/contact/?about=personal">Ask about a personal set-up</a></div>
@@ -265,7 +267,7 @@ ${demos.map(d => `<section class="demo" id="${d.id}"><figure><img src="/assets/p
 </div></div>
 <section class="band"><div class="wrap split"><h2>Ten everyday jobs, automated</h2><div><p class="lead" style="margin-top:0">Quotations, late invoices, clinic appointments, CVs, reviews and more. See the problem, the steps and what a person still decides.</p><div class="go"><a class="btn" href="/demos/">See the automation demos</a></div></div></div></section>
 <section class="band tint"><div class="wrap split"><div><h2>Client projects</h2></div>
-${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h3><p>${c.problem}</p><p>${c.built}</p><p>${c.result}</p></article>`).join('')}</div>` : `<div><p class="lead" style="margin-top:0">We are a new company, so there are none here yet. Yours could be the first.</p><p style="margin-top:18px;color:var(--mute)">Start with one small job, from ${money('₹2,999', '$99')}, with the first month of care free. If it works well for you, we will ask to write a short case study. We publish nothing about you without your written permission.</p><div class="go"><a class="btn" href="/contact/?about=first">Ask about being a first client</a></div></div>`}
+${caseStudies.length ? `<div>${caseStudies.map(c => `<article><h3>${c.client}</h3><p>${c.problem}</p><p>${c.built}</p><p>${c.result}</p></article>`).join('')}</div>` : `<div><p class="lead" style="margin-top:0">We are a new company, so there are none here yet. Yours could be the first.</p><p style="margin-top:18px;color:var(--mute)">Start with one small job, from ${money('₹7,999', '$199')}. ${launchOffer} The first month of care is free.</p><div class="go"><a class="btn" href="/contact/?about=first">Ask about being a first client</a></div></div>`}
 </div></section>
 ${close('Want to see this with your own work?', 'Send us one example of the job you want help with. We will show you what a tool like this would do with it.', 'unsure', 'Send an example')}` },
 
@@ -281,10 +283,10 @@ ${automations.map(automation).join('\n')}
 <section class="band tint"><div class="wrap split"><div><h2>From demo to your business</h2></div><div><p class="lead" style="margin-top:0">A demo is a starting point. For you, we would connect your own email, records and rules, then test it on your real examples before anyone relies on it.</p><p style="margin-top:18px;color:var(--mute)">We agree the price and what it covers before any work starts.</p><p style="margin-top:22px"><a class="more" href="/pricing/">See our prices</a></p></div></div></section>
 ${close('Does one of these sound familiar?', 'Tell us how you do the job today. We will say whether AI is a good fit and what to try first.', 'unsure', 'Tell us about it')}` },
 
-{ path: '/ca-firms/', crumb: 'For CA firms', title: 'AI for CA firms, set up and run for you | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, an hour of custom automation every month and ongoing support. ₹2,499 a month with AI included, cancel any time.',
+{ path: '/ca-firms/', crumb: 'For CA firms', title: 'AI for CA firms, set up and run for you | Forgenbit', desc: 'A done-for-you AI service for CA firms with 2 to 20 staff: setup, staff training, an hour of custom automation every month and ongoing support. ₹3,999 a month with AI included, cancel any time.',
   body: `
 <section class="band dark hero"><div class="wrap">
-  <div><h1>Your firm's AI, set up and run for you</h1><p class="lead">CA AI Office is a done-for-you service for CA firms with 2 to 20 staff. We set up the tools, train your people and build something new for your firm every month. <span class="inr">₹2,499 a month with the AI included.</span><span class="usd">$69 a month with the AI included.</span></p>
+  <div><h1>Your firm's AI, set up and run for you</h1><p class="lead">CA AI Office is a done-for-you service for CA firms with 2 to 20 staff. We set up the tools, train your people and build something new for your firm every month. <span class="inr">₹3,999 a month with the AI included.</span><span class="usd">$149 a month with the AI included.</span></p>
   <div class="go"><a class="btn" href="/contact/?about=ca">Book a demo</a><a class="btn line" href="#price">See the price</a></div></div>
   ${monthly}
 </div></section>
@@ -336,20 +338,20 @@ ${close('Does one of these sound familiar?', 'Tell us how you do the job today. 
 </div></section>
 
 <section class="band" id="price" style="padding-top:0"><div class="wrap">
-<h2>One monthly price, with the AI included</h2><p class="lead">${money('₹1,999', '$49')} once for setup, on either option. No minimum term: cancel any time with 30 days' notice. The first five firms get their first month free, in return for a short case study.</p>
+<h2>One monthly price, with the AI included</h2><p class="lead">${money('₹4,999', '$199')} once for setup, on either option. No minimum term: cancel any time with 30 days' notice. The first month is free for our first five customers, and they pay half the setup: ${money('₹2,499', '$99')}. In return, we measure the result with you and may publish it, using your name only if you agree in writing.</p>
 <div class="opts">
   <div class="opt best"><h3>AI included <span class="state">Recommended</span></h3>
-    <p class="big">${money('₹2,499', '$69')} <small>a month</small></p>
+    <p class="big">${money('₹3,999', '$149')} <small>a month</small></p>
     ${ticks(['Logins for up to five staff in a private workspace we run for you', 'No separate ChatGPT or Claude account to buy', 'Up to 25 long drafting jobs and 500 quick questions a month', '<span class="inr">Need more? ₹999 for each extra 25 long jobs</span><span class="usd">Need more? We agree the price with you first</span>'])}
     <a class="btn" href="/contact/?about=ca">Ask about a founding place</a></div>
   <div class="opt"><h3>Bring your own AI</h3>
-    <p class="big">${money('₹1,999', '$49')} <small>a month, plus your AI accounts</small></p>
-    <p class="cost"><span class="inr"><b>About ₹8,000 a month in total.</b> Your own AI accounts add about ₹6,000: Claude Team, for example, needs at least two seats at about ₹2,999 each.</span><span class="usd"><b>Your total will be higher.</b> You pay for your firm's Claude or ChatGPT accounts yourself, on top of our fee.</span></p>
+    <p class="big">${money('₹2,999', '$99')} <small>a month, plus your AI accounts</small></p>
+    <p class="cost"><span class="inr"><b>About ₹9,000 a month in total.</b> Your own AI accounts add about ₹6,000: Claude Team, for example, needs at least two seats at about ₹2,999 each.</span><span class="usd"><b>Your total will be higher.</b> You pay for your firm's Claude or ChatGPT accounts yourself, on top of our fee.</span></p>
     ${ticks(['Set up on Claude or ChatGPT accounts your firm owns', 'Makes sense if you already pay for team accounts'])}</div>
 </div>
 <p style="margin-top:28px"><b>Your data:</b> a CA in your firm reviews every draft before it is used, and we handle your data under a signed data processing agreement.</p>
-<p class="note" style="margin-top:12px"><span class="inr">Prices are plus GST where it applies. </span>Both options include the training, the four assistants, the monthly hour of automation and support. Work beyond the monthly hour is ${money('₹999', '$25')} an hour, or quoted before we start.</p>
-<p style="margin-top:20px"><b>Practice outside India?</b> Practice AI Office is the same service adapted to your country's rules, for practices with 1 to 15 staff. Setup is $49, then $69 a month with the AI included, or $49 a month on your own AI accounts.</p>
+<p class="note" style="margin-top:12px"><span class="inr">Prices are plus GST where it applies. </span>Both options include the training, the four assistants, the monthly hour of automation and support. Work beyond the monthly hour is ${money('₹1,499', '$25')} an hour, or quoted before we start.</p>
+<p style="margin-top:20px"><b>Practice outside India?</b> Practice AI Office is the same service adapted to your country's rules, for practices with 1 to 15 staff. Setup is $199, then $149 a month with the AI included, or $99 a month on your own AI accounts.</p>
 </div></section>
 
 <section class="band tint"><div class="wrap split"><h2>Questions partners ask</h2>${faq([
@@ -389,38 +391,39 @@ ${close('See what we would set up for your firm', 'In a 30-minute demo we show t
 ])}</div></section>
 ${close('Show us the process, we will show you the plan', 'Start with a free 20-minute call.')}` },
 
-{ path: '/pricing/', crumb: 'Pricing', title: 'AI automation prices from ₹2,999 or $99 | Forgenbit', desc: 'Small AI automations at fixed prices from ₹2,999 or $99, with the limits of each job written next to its price.',
+{ path: '/pricing/', crumb: 'Pricing', title: 'AI automation prices from ₹7,999 or $199 | Forgenbit', desc: 'Small AI automations at fixed prices from ₹7,999 or $199, with the limits of each job written next to its price.',
   body: `
-<section class="band dark phead"><div class="wrap"><h1>Small jobs at small prices</h1><p class="lead">Try us on one job from ${money('₹2,999', '$99')}. Every price shows exactly what it covers.</p>${curSwitch}</div></section>
+<section class="band dark phead"><div class="wrap"><h1>Small jobs at fixed prices</h1><p class="lead">Try us on one job from ${money('₹7,999', '$199')}. Every price shows exactly what it covers.</p>${curSwitch}</div></section>
 <section class="band"><div class="wrap">
   <div class="lead-offer"><div><h2><span class="inr">CA AI Office</span><span class="usd">Practice AI Office</span></h2><p class="lead"><span class="inr">A done-for-you AI service for CA firms: setup, staff training, an hour of custom automation every month, updates and support. Four assistants are included.</span><span class="usd">A done-for-you AI service for bookkeeping and accounting practices, adapted to your country: setup, staff training, an hour of custom automation every month, updates and support. Four assistants are included.</span></p><div class="go"><a class="btn" href="/ca-firms/">See what's included</a></div></div>
-  <div><p class="big">${money('₹2,499', '$69')} <small>a month, AI included</small></p><p style="margin-top:14px">Plus ${money('₹1,999', '$49')} once for setup. Fair-use limits apply. Cancel any time with 30 days' notice.</p><p style="margin-top:14px"><span class="inr">Or ₹1,999 a month if you bring your own AI accounts, which makes about ₹8,000 a month in total.</span><span class="usd">Or $49 a month if you bring and pay for your own AI accounts.</span></p><p style="margin-top:14px"><b>First five firms:</b> the first month is free.</p></div></div>
+  <div><p class="big">${money('₹3,999', '$149')} <small>a month, AI included</small></p><p style="margin-top:14px">Plus ${money('₹4,999', '$199')} once for setup. Fair-use limits apply. Cancel any time with 30 days' notice.</p><p style="margin-top:14px"><span class="inr">Or ₹2,999 a month if you bring your own AI accounts, which makes about ₹9,000 a month in total.</span><span class="usd">Or $99 a month if you bring and pay for your own AI accounts.</span></p><p style="margin-top:14px"><b>Our first five customers</b> pay half the setup, ${money('₹2,499', '$99')}, and get the first month free.</p></div></div>
 
-  <h2 style="margin-top:clamp(56px,7vw,96px)">Starters: one small job, one fixed price</h2><p class="lead">You pay once. Each covers exactly what is listed, with one round of changes, so there are no surprises. If you need more, we quote it first.</p>
+  <h2 id="starters" style="margin-top:clamp(56px,7vw,96px)">Starters: one small job, one fixed price</h2><p class="lead">You pay once. Each covers exactly what is listed, with one round of changes, so there are no surprises. If you need more, we quote it first.</p><p style="margin-top:18px">${launchOffer}</p>
   <table style="margin-top:28px"><thead><tr><th scope="col">Starter</th><th scope="col">What the price covers</th><th scope="col">Time</th><th scope="col">Price</th></tr></thead><tbody>
-  <tr><th scope="row">Quick Automation</th><td>1 workflow between 2 apps you already use, such as a form that fills a sheet and sends you an alert</td><td data-l="Time">Live in 3 days</td><td class="p">${money('₹2,999', '$99')}</td></tr>
-  <tr><th scope="row">Reports on Autopilot</th><td>1 daily or weekly report from 1 data source, with a short AI summary, by email or WhatsApp</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹2,999', '$99')}</td></tr>
-  <tr><th scope="row">Lead Follow-up</th><td>Leads from 1 source into a Google Sheet or your existing Zoho CRM or HubSpot (standard fields), an instant reply and 2 automatic follow-ups</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹3,999', '$99')}</td></tr>
-  <tr><th scope="row">Client Onboarding</th><td>1 intake form, a document checklist and a welcome email or letter, tracked in a sheet</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹4,999', '$99')}</td></tr>
-  <tr><th scope="row">WhatsApp AI Assistant</th><td>AI answers on 1 WhatsApp Business number, up to 20 FAQs, with hand-off to a person</td><td data-l="Time">Live in 5 days</td><td class="p">${money('₹4,999', '$199')}</td></tr>
-  <tr><th scope="row">Personal set-up</th><td>For individuals. 1 AI assistant or tracker set up with you, such as a job-search or family-papers workspace, in up to two hours</td><td data-l="Time">1 session</td><td class="p">${money('₹2,999', '$99')}</td></tr>
+  <tr><th scope="row">Quick Automation</th><td>1 workflow between 2 apps you already use, such as a form that fills a sheet and sends you an alert</td><td data-l="Time">Live in 3 days</td><td class="p">${money('₹7,999', '$199')} <small class="half">${first('₹3,999', '$99')}</small></td></tr>
+  <tr><th scope="row">Reports on Autopilot</th><td>1 daily or weekly report from 1 data source, with a short AI summary, by email or WhatsApp</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹7,999', '$199')} <small class="half">${first('₹3,999', '$99')}</small></td></tr>
+  <tr><th scope="row">Lead Follow-up</th><td>Leads from 1 source into a Google Sheet or your existing Zoho CRM or HubSpot (standard fields), an instant reply and 2 automatic follow-ups</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹9,999', '$249')} <small class="half">${first('₹4,999', '$125')}</small></td></tr>
+  <tr><th scope="row">Client Onboarding</th><td>1 intake form, a document checklist and a welcome email or letter, tracked in a sheet</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹9,999', '$249')} <small class="half">${first('₹4,999', '$125')}</small></td></tr>
+  <tr><th scope="row">WhatsApp AI Assistant</th><td>AI answers on 1 WhatsApp Business number, up to 20 FAQs, with hand-off to a person</td><td data-l="Time">Live in 5 days</td><td class="p">${money('₹12,999', '$399')} <small class="half">${first('₹6,499', '$199')}</small></td></tr>
+  <tr><th scope="row">Ready-made agent</th><td>One of three agents set up on your own examples: quotation replies, payment reminders or supplier bills. It drafts and a person approves</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹12,999', '$399')} <small class="half">${first('₹6,499', '$199')}</small></td></tr>
+  <tr><th scope="row">Personal set-up</th><td>For individuals. 1 AI assistant or tracker set up with you, such as a job-search or family-papers workspace, in up to two hours</td><td data-l="Time">1 session</td><td class="p">${money('₹4,999', '$149')}</td></tr>
   </tbody></table>
 
   <h2 style="margin-top:clamp(56px,7vw,96px)">Before and beyond a starter</h2>
   <table style="margin-top:28px"><thead><tr><th scope="col">Service</th><th scope="col">What the price covers</th><th scope="col">Time</th><th scope="col">Price</th></tr></thead><tbody>
   <tr><th scope="row">Quick-Scan</th><td>A 20-minute call and three written ideas</td><td data-l="Time">2 days</td><td class="p">Free</td></tr>
-  <tr><th scope="row">AI Plan</th><td>A 45-minute call and a two-page plan of your top five automation ideas, with rough savings. The price comes off any starter</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹1,999', '$29')}</td></tr>
-  <tr><th scope="row">AI Workshop</th><td>An online session for up to 15 staff: ChatGPT and Claude at work, writing good prompts and a safe-use policy</td><td data-l="Time">2 hours</td><td class="p">${money('₹4,999', '$149')}</td></tr>
-  <tr><th scope="row">Bigger custom work</th><td>Automations with several steps or apps, and custom AI agents. You approve a written scope before work starts</td><td data-l="Time">Agreed in the quote</td><td class="p">${money('From ₹14,999', 'From $499')}</td></tr>
+  <tr><th scope="row">AI Plan</th><td>A 45-minute call and a two-page plan of your top five automation ideas, with rough savings. The price comes off any starter</td><td data-l="Time">Agreed before you pay</td><td class="p">${money('₹2,999', '$99')}</td></tr>
+  <tr><th scope="row">AI Workshop</th><td>An online session for up to 15 staff: ChatGPT and Claude at work, writing good prompts and a safe-use policy</td><td data-l="Time">2 hours</td><td class="p">${money('₹14,999', '$399')}</td></tr>
+  <tr><th scope="row">Bigger custom work</th><td>Automations with several steps or apps, and custom AI agents. You approve a written scope before work starts</td><td data-l="Time">Agreed in the quote</td><td class="p">${money('From ₹24,999', 'From $999')}</td></tr>
   </tbody></table>
 </div></section>
 <section class="band tint"><div class="wrap split">
   <div><h2>Care plan</h2><p class="lead">We keep your automation running after launch. There is no minimum term: cancel any time with 30 days' notice.</p></div>
-  <div><p class="big">${money('₹999', '$29')} <small>a month for each automation or assistant</small></p><p style="margin:14px 0 18px"><b>The first month is free.</b></p>${ticks(['Monitoring and fixes', 'Up to 30 minutes of small changes a month', 'AI usage included, up to about 2,000 replies a month'])}<p class="note" style="margin-top:18px">Extra changes cost ${money('₹999', '$25')} an hour, agreed with you first.</p></div>
+  <div><p class="big">${money('₹1,499', '$49')} <small>a month for each automation or assistant</small></p><p style="margin:14px 0 18px"><b>The first month is free.</b></p>${ticks(['Monitoring and fixes', 'Up to 30 minutes of small changes a month', 'AI usage included, up to about 2,000 replies a month'])}<p class="note" style="margin-top:18px">Extra changes cost ${money('₹1,499', '$25')} an hour, agreed with you first.</p></div>
 </div></section>
 <section class="band"><div class="wrap split"><h2>The small print, in plain words</h2>${faq([
   ['When do we pay?', 'Starters and the AI Plan are paid in full before we begin. Quoted work is half to start and half when it goes live. Monthly plans are billed in advance.'],
-  ['Why are the starters so cheap?', 'Because each one is small. The limits are written down and our own AI agents do much of the building and testing, so a starter takes only a few hours of a person’s time. It is a low-risk way to see whether we are any good.'],
+  ['Why do the first five customers pay half?', 'We are a new company and need results we can show. The first five customers pay half the set-up price, and in return we measure the result with them and may publish it, using their name only if they agree in writing. The offer covers starters and the CA AI Office setup. It does not cover the personal set-up, monthly plans, the AI Plan, the workshop or quoted work.'],
   ['What isn’t included?', 'WhatsApp provider and message fees, and your own software subscriptions. You pay for those on your own accounts, so you always see the real cost. The Care plan includes AI usage up to about 2,000 replies a month. Without it, you pay for AI usage yourself. We estimate all of this before you decide.'],
   ['Is GST extra?', 'Rupee prices are shown before GST, which is added once we are registered for it. Dollar prices are for clients outside India.'],
   ['Do you guarantee savings?', 'No. We agree on what to measure before we build and report on it honestly. The result depends on your process, and we won’t promise a number we can’t control.'],

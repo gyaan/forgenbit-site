@@ -2,8 +2,8 @@
 // Only claim what is true: we are a new company, so say "we can build", never "we did this for a client".
 export const landingPages = ({ money, ticks, faq, close, chat }) => [
 { path: '/interior-designers/', crumb: 'For interior designers', title: 'Client updates for interior designers from site voice notes | Forgenbit',
-  desc: 'Turn a site supervisor’s Hindi or English voice note into a client update you approve. For interior designers and contractors, ₹2,999 or $99 once. Try the demo.',
-  service: ['Site voice note to client update', '2999', '99'],
+  desc: 'Turn a site supervisor’s Hindi or English voice note into a client update you approve. For interior designers and contractors, ₹7,999 or $199 once. Try the demo.',
+  service: ['Site voice note to client update', '7999', '199'],
   body: `
 <section class="band dark phead"><div class="wrap"><h1>Site voice notes in, client updates out</h1><p class="lead">For interior designers, architects and contractors. Your supervisor speaks a short note in Hindi or English. AI drafts the client’s message. You check it and send it from your own WhatsApp.</p>
 <div class="go"><a class="btn" href="/demos/site-update/">Try the demo</a><a class="btn line" href="/contact/?about=unsure">Ask about your sites</a></div></div></section>
@@ -19,10 +19,10 @@ export const landingPages = ({ money, ticks, faq, close, chat }) => [
   </dl>
 </div></section>
 <section class="band"><div class="wrap split">
-  <div><h2>${money('₹2,999', '$99')}, once</h2><p class="lead">A small first job with written limits, so you can see whether it helps before you spend more.</p></div>
+  <div><h2>${money('₹7,999', '$199')}, once</h2><p class="lead">A small first job with written limits, so you can see whether it helps before you spend more.</p><p style="margin-top:14px"><b>Our first five customers pay half:</b> ${money('₹3,999', '$99')}. In return, we measure the result with you and may publish it, using your name only if you agree in writing.</p></div>
   <div><h3>What the price covers</h3><div style="margin:14px 0 30px">${ticks(['One site', 'One voice note a day, turned into one draft client message', 'One round of changes', 'Set up in your own Google account'])}</div>
   <h3>Quoted separately</h3><div style="margin-top:14px">${ticks(['More sites, or a weekly summary for each client', 'A searchable record of extras: the cost, who agreed and when'])}</div>
-  <p class="note" style="margin-top:22px">The Care plan is optional: ${money('₹999', '$29')} a month, with the first month free. AI usage is included in it. Without it, you pay for AI usage on your own account.</p></div>
+  <p class="note" style="margin-top:22px">The Care plan is optional: ${money('₹1,499', '$49')} a month, with the first month free. AI usage is included in it. Without it, you pay for AI usage on your own account.</p></div>
 </div></section>
 <section class="band tint"><div class="wrap split"><h2>Questions designers ask</h2>${faq([
   ['Does it work with photos?', 'No. It works from the spoken or typed note. You can attach photos yourself when you send the message.'],
@@ -33,8 +33,8 @@ export const landingPages = ({ money, ticks, faq, close, chat }) => [
 ${close('Tell us about one of your sites', 'Say how you update clients today. We will tell you whether this would save you time.', 'unsure', 'Send a message')}` },
 
 { path: '/distributors/', crumb: 'For distributors', title: 'Find customers who stopped ordering: AI for distributors | Forgenbit',
-  desc: 'A weekly list of regular customers who are late to reorder, made from your Tally or Excel sales export. For distributors and wholesalers, ₹2,999 or $99 once.',
-  service: ['Weekly list of customers who stopped ordering', '2999', '99'],
+  desc: 'A weekly list of regular customers who are late to reorder, made from your Tally or Excel sales export. For distributors and wholesalers, ₹7,999 or $199 once.',
+  service: ['Weekly list of customers who stopped ordering', '7999', '199'],
   body: `
 <section class="band dark hero"><div class="wrap">
   <div><h1>Know which customers stopped ordering</h1><p class="lead">For distributors and wholesalers. Every Monday, a short list of regular customers who are late to reorder, worked out from your own sales register. Your salesperson makes the call.</p>
@@ -57,10 +57,10 @@ ${close('Tell us about one of your sites', 'Say how you update clients today. We
   </dl>
 </div></section>
 <section class="band tint" id="price"><div class="wrap split">
-  <div><h2>${money('₹2,999', '$99')}, once</h2><p class="lead">This is our Reports on Autopilot starter, set up for reorders.</p></div>
+  <div><h2>${money('₹7,999', '$199')}, once</h2><p class="lead">This is our Reports on Autopilot starter, set up for reorders.</p><p style="margin-top:14px"><b>Our first five customers pay half:</b> ${money('₹3,999', '$99')}. In return, we measure the result with you and may publish it, using your name only if you agree in writing.</p></div>
   <div><h3>What the price covers</h3><div style="margin:14px 0 30px">${ticks(['One weekly list from one sales export', 'Rules for “late” agreed with you', 'One round of changes'])}</div>
   <h3>Quoted separately</h3><div style="margin-top:14px">${ticks(['A draft WhatsApp message for each late customer', 'Customers who dropped one product but still buy others', 'A direct connection to your billing software'])}</div>
-  <p class="note" style="margin-top:22px">The Care plan is optional: ${money('₹999', '$29')} a month, with the first month free.</p></div>
+  <p class="note" style="margin-top:22px">The Care plan is optional: ${money('₹1,499', '$49')} a month, with the first month free.</p></div>
 </div></section>
 <section class="band"><div class="wrap split"><h2>Questions distributors ask</h2>${faq([
   ['My salesman knows every customer. Why would I need this?', 'He probably knows the top twenty very well. The list watches all the others and gives him a reason to call.'],
@@ -72,20 +72,20 @@ ${close('Tell us about one of your sites', 'Say how you update clients today. We
 ${close('See the list on your own sales', 'Ask for the sample first. If it looks useful, we can try it on an export with the names replaced by codes.', 'unsure', 'Ask for the sample')}` },
 
 { path: '/whatsapp-ai-assistant/', crumb: 'WhatsApp AI Assistant', title: 'WhatsApp AI assistant for small business: cost in India | Forgenbit',
-  desc: 'What a WhatsApp AI assistant costs a small business in India: our ₹4,999 set-up, provider plans and Meta’s message fees, and when the free app is enough.',
-  service: ['WhatsApp AI Assistant', '4999', '199'],
+  desc: 'What a WhatsApp AI assistant costs a small business in India: our ₹12,999 set-up, provider plans and Meta’s message fees, and when the free app is enough.',
+  service: ['WhatsApp AI Assistant', '12999', '399'],
   body: `
 <section class="band dark hero"><div class="wrap">
-  <div><h1>A WhatsApp assistant that knows when to ask you</h1><p class="lead">It answers your customers’ usual questions from your own price list and FAQs, at any hour, and passes the rest to your team with the full chat. ${money('₹4,999', '$199')} once, live in 5 days.</p>
+  <div><h1>A WhatsApp assistant that knows when to ask you</h1><p class="lead">It answers your customers’ usual questions from your own price list and FAQs, at any hour, and passes the rest to your team with the full chat. ${money('₹12,999', '$399')} once, live in 5 days.</p>
   <div class="go"><a class="btn" href="/contact/">Book a free Quick-Scan</a><a class="btn line" href="#cost">See the full cost</a></div></div>
   ${chat}
 </div></section>
 <section class="band" id="cost"><div class="wrap"><h2>What it costs in all</h2><p class="lead">Our fee is only one part. The other two are paid by you, on your own accounts, so you always see them.</p>
   <table style="margin-top:28px"><thead><tr><th scope="col">Cost</th><th scope="col">What it is</th><th scope="col">Price</th></tr></thead><tbody>
-  <tr><th scope="row">Set-up, paid to us</th><td>One WhatsApp Business number, up to 20 FAQs, hand-off to a person and one round of changes</td><td class="p">${money('₹4,999 once', '$199 once')}</td></tr>
+  <tr><th scope="row">Set-up, paid to us</th><td>One WhatsApp Business number, up to 20 FAQs, hand-off to a person and one round of changes</td><td class="p">${money('₹12,999 once', '$399 once')} <small class="half">${money('₹6,499', '$199')} for our first five customers</small></td></tr>
   <tr><th scope="row">WhatsApp provider</th><td>The company that connects your number to WhatsApp’s official Business API. Plans vary a lot, so we compare them with you</td><td class="p">${money('From about ₹999 a month', 'Varies')}</td></tr>
   <tr><th scope="row">Meta’s message fees</th><td>The first 1,000 service messages per number each month are free. In India, each one after that costs ₹0.115, and a marketing message costs ₹0.8631, before tax and provider fees</td><td class="p">Per message</td></tr>
-  <tr><th scope="row">Care plan, optional</th><td>Monitoring, fixes, 30 minutes of small changes a month and AI usage up to about 2,000 replies. The first month is free. Without it, you pay for AI usage yourself</td><td class="p">${money('₹999 a month', '$29 a month')}</td></tr>
+  <tr><th scope="row">Care plan, optional</th><td>Monitoring, fixes, 30 minutes of small changes a month and AI usage up to about 2,000 replies. The first month is free. Without it, you pay for AI usage yourself</td><td class="p">${money('₹1,499 a month', '$49 a month')}</td></tr>
   </tbody></table>
   <p class="note" style="margin-top:18px">Meta’s fees are the rates in force since 1 October 2026, checked on 23 December 2026. Sources: <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" rel="noopener">Meta</a> and <a href="https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html" rel="noopener">Business Standard</a>.</p>
 </div></section>
