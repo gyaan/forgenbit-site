@@ -13,12 +13,13 @@
 // prompt   person only: something to try in any AI assistant today
 
 export const offers = {
-  quick: { name: 'Quick Automation', href: '/pricing/', inr: 'From ₹2,999', usd: 'From $99' },
-  leads: { name: 'Lead Follow-up Automation', href: '/services/#leads', inr: 'From ₹3,999', usd: 'From $99' },
-  reports: { name: 'Reports on Autopilot', href: '/services/#reports', inr: 'From ₹2,999', usd: 'From $99' },
-  whatsapp: { name: 'WhatsApp AI Assistant', href: '/services/#whatsapp', inr: 'From ₹4,999', usd: 'From $199' },
-  agent: { name: 'Custom AI Agent', href: '/services/#agent', inr: 'From ₹14,999', usd: 'From $499' },
-  ca: { name: 'CA AI Office', href: '/ca-firms/', inr: '₹1,999 setup, then ₹2,499 a month with AI included', usd: '$49 setup, then $69 a month with AI included' },
+  quick: { name: 'Quick Automation', href: '/pricing/', inr: 'From ₹7,999', usd: 'From $199' },
+  leads: { name: 'Lead Follow-up Automation', href: '/services/#leads', inr: 'From ₹9,999', usd: 'From $249' },
+  reports: { name: 'Reports on Autopilot', href: '/services/#reports', inr: 'From ₹7,999', usd: 'From $199' },
+  whatsapp: { name: 'WhatsApp AI Assistant', href: '/services/#whatsapp', inr: 'From ₹12,999', usd: 'From $399' },
+  agent: { name: 'Custom AI Agent', href: '/services/#agent', inr: 'From ₹24,999', usd: 'From $999' },
+  ready: { name: 'Ready-made agent', href: '/pricing/#starters', inr: 'From ₹12,999', usd: 'From $399' },
+  ca: { name: 'CA AI Office', href: '/ca-firms/', inr: '₹4,999 setup, then ₹3,999 a month with AI included', usd: '$199 setup, then $149 a month with AI included' },
 };
 
 export const useCases = [
@@ -38,7 +39,7 @@ export const useCases = [
     problem: 'Small businesses in India wait 73 days on average for an invoice to be paid, according to a 2026 Recordent report on about 1.1 lakh firms.',
     source: ['MediaBrief on the Recordent report', 'https://mediabrief.com/recordent-report-highlights-working-capital-stress-for-indian-smes-as-average-overdue-receivables-cross-%E2%82%B93-83-crore/'],
     build: 'A daily check of your invoice list that writes a polite reminder for each late customer, changes the tone as the delay grows and stops once payment is recorded.',
-    person: 'You approve the reminders and make the call when a customer disputes a bill. If your accounting software can already send reminders, we will help you switch that on first.', offer: 'quick' },
+    person: 'You approve the reminders and make the call when a customer disputes a bill. If your accounting software can already send reminders, we will help you switch that on first.', offer: 'ready' },
   { id: 'property-leads', added: '2026-12-22', audience: 'company', who: 'Property agents and developers',
     title: 'Find the serious buyers in a pile of enquiries',
     problem: 'One developer’s marketing head says it is not unusual for 70 to 80% of raw digital leads to drop out before a site visit. The sales team still has to call them all.',
