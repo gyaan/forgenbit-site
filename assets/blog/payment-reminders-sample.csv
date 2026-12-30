@@ -1,0 +1,7 @@
+Invoice,Customer,Contact,Email,Amount,Due,Status,Pause until,Reminders,Last reminder,Note
+INV-101,Joshi Interiors,Meera Joshi,meera@example.com,18500,2026-12-10,,,,,
+INV-102,Rao Electricals,Arjun Rao,arjun@example.com,7200,2026-12-12,,,,,
+INV-103,Khan Traders,Sana Khan,sana@example.com,42000,2026-12-05,,,1,2026-12-08,
+INV-104,Pai Hardware,Omkar Pai,omkar@example.com,5600,2026-11-20,,,3,2026-12-08,
+INV-105,Das Engineering,Riya Das,riya@example.com,96000,2027-12-31,,,,,
+INV-106,Joshi Interiors,Meera Joshi,meera@example.com,9900,2027-12-31,,,,,
