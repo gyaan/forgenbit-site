@@ -1,10 +1,12 @@
 // The blog. Each post is a folder in src/blog/ with a post.mjs. Add new posts at the top of `posts`, then run: node src/build.mjs
 // A post is published when its pull request is merged. Every post is approved by a person first.
+import paymentReminders from './blog/ai-payment-reminders-read-replies/post.mjs';
+import cvScreening from './blog/ai-cv-screening-with-proof/post.mjs';
 import enquiryToQuotation from './blog/ai-agent-enquiry-to-quotation/post.mjs';
 
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const code = (text, label) => `<figure class="code${label === 'Instructions' ? ' wrap-text' : ''}"><figcaption>${label}</figcaption><pre tabindex="0"><code>${escape(text)}</code></pre></figure>`;
-const posts = [enquiryToQuotation].map(p => p({ code }));
+const posts = [paymentReminders, cvScreening, enquiryToQuotation].map(p => p({ code }));
 
 for (const p of posts) {
   const missing = ['slug', 'date', 'topic', 'minutes', 'title', 'desc', 'body'].filter(k => !p[k]);
