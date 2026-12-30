@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": ["meaning", "payDate", "words"],
+  "properties": {
+    "meaning": {
+      "type": "string",
+      "enum": ["promise", "paid", "dispute", "question", "automatic", "other"]
+    },
+    "payDate": {
+      "type": "string",
+      "description": "Like 2027-01-15, or empty"
+    },
+    "words": {
+      "type": "string",
+      "description": "The exact words from the reply that show the meaning, at most 20 words"
+    }
+  }
+}
