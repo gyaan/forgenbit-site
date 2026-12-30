@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["questions"],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ids", "question"],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "The payments this question is about, such as P1"
+          },
+          "question": { "type": "string" }
+        }
+      }
+    }
+  }
+}
