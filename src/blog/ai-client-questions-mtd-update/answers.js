@@ -9,6 +9,9 @@ const rows = questions.map(q => {
   // An answer counts only when the client really wrote those words
   if (found.length > 1 || !plain(a.quote) || !plain(reply).includes(plain(a.quote)))
     return { ...q, state: 'Check', note: 'AI could not show clear words for this. Read the reply yourself' };
+  // The same words can't settle two questions
+  if (ai.answers.filter(b => plain(b.quote) === plain(a.quote)).length > 1)
+    return { ...q, state: 'Check', note: `AI used the same words for two questions: “${a.quote}” Read the reply yourself` };
   return { ...q, state: a.stillNeeded ? 'Check' : 'Answered', note: `${a.meaning} “${a.quote}”${a.stillNeeded ? ' Still needed: ' + a.stillNeeded : ''}` };
 });
 
