@@ -98,7 +98,7 @@ ${close('See the list on your own sales', 'Ask for the sample first. If it looks
   ['Can it make up an answer?', 'AI can. We limit it to the answers you approve, test it with real and awkward questions before launch, and have it hand over when it isn’t sure.'],
   ['Can it send offers to all my customers?', 'That isn’t part of this service. Marketing messages need the customer’s consent and cost more per message.'],
   ['Do I need anything ready?', 'Your most common questions, the right answers and a phone number to use. We help you set up the provider account in your name.'],
-  ['What changes on 31 December 2026?', 'Meta is moving eligible Indian accounts to rupee billing, and says it will stop delivering messages from those that have not moved after that date. If you already use a provider, ask them whether your account has been moved.'],
+  ['Why did our WhatsApp messages stop after 1 January 2027?', 'Your account may not be billed in rupees. Since that date, Meta says it no longer delivers messages from eligible Indian business accounts billed in another currency. Ask your provider today whether yours has been moved, and don’t delete the account or disconnect the number. The free WhatsApp Business app is not affected.'],
 ])}</div></section>
 ${close('Send us your ten most common questions', 'We will tell you whether an assistant could handle them, or whether the free app is enough.', 'unsure', 'Send your questions')}` },
 

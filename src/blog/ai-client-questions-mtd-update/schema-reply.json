@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["answers"],
+  "properties": {
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "quote", "meaning", "stillNeeded"],
+        "properties": {
+          "question": { "type": "number" },
+          "quote": { "type": "string" },
+          "meaning": { "type": "string" },
+          "stillNeeded": { "type": "string" }
+        }
+      }
+    }
+  }
+}
