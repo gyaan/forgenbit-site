@@ -4,7 +4,7 @@ const file = f => readFileSync(new URL(f, import.meta.url), 'utf8').trim();
 
 export default ({ code }) => ({
   slug: 'ai-client-questions-mtd-update',
-  date: '2026-12-31',
+  date: '2027-01-01',
   topic: 'Bookkeeping',
   minutes: 10,
   title: 'Get missing answers from clients before the 7 February update',
