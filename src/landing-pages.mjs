@@ -32,13 +32,45 @@ export const landingPages = ({ money, ticks, faq, close, chat }) => [
 ])}</div></section>
 ${close('Tell us about one of your sites', 'Say how you update clients today. We will tell you whether this would save you time.', 'unsure', 'Send a message')}` },
 
-{ path: '/distributors/', crumb: 'For distributors', title: 'Find customers who stopped ordering: AI for distributors | Forgenbit',
-  desc: 'A weekly list of regular customers who are late to reorder, made from your Tally or Excel sales export. For distributors and wholesalers, ₹7,999 or $199 once.',
-  service: ['Weekly list of customers who stopped ordering', '7999', '199'],
+{ path: '/distributors/', crumb: 'For distributors', title: 'AI quotation replies for electrical and industrial distributors | Forgenbit',
+  desc: 'Emailed enquiries and item lists turned into draft quotations from your own price list. For electrical, bearing and industrial distributors. You approve each one.',
+  service: ['Quotation replies for distributors', '12999', '399'],
   body: `
 <section class="band dark hero"><div class="wrap">
-  <div><h1>Know which customers stopped ordering</h1><p class="lead">For distributors and wholesalers. Every Monday, a short list of regular customers who are late to reorder, worked out from your own sales register. Your salesperson makes the call.</p>
-  <div class="go"><a class="btn" href="/contact/?about=unsure">Ask for the sample list</a><a class="btn line" href="#price">See the price</a></div></div>
+  <div><h1>A long enquiry in, a draft quotation out</h1><p class="lead">For electrical and industrial distributors. AI reads the emailed list, and your own price list sets every price. Your team checks the draft and sends it.</p>
+  <div class="go"><a class="btn" href="/contact/?about=unsure">Try it on your old enquiries</a><a class="btn line" href="#price">See the price</a></div></div>
+  <figure><div class="panel"><header>Draft quotation <span>3 lines priced, 1 to check</span></header><div class="in"><ul class="track">
+<li><span>MCB 32A, three pole, C curve. 12 nos at ₹900</span><b>₹10,800</b></li>
+<li><span>Contactor 25A, three pole, 240V coil. 4 nos at ₹1,450</span><b>₹5,800</b></li>
+<li><span>Copper armoured cable, 4 core, 4 sq mm. 200 m at ₹265</span><b>₹53,000</b></li>
+<li><span>RCCB 40A, 10 nos. Poles and sensitivity are missing</span><b class="w">Ask customer</b></li>
+<li><span>Total for 3 lines, with 18% GST of ₹12,528</span><b>₹82,128</b></li>
+</ul></div></div><figcaption>Sample with a made-up enquiry and invented prices.</figcaption></figure>
+</div></section>
+<section class="band"><div class="wrap split">
+  <div><h2>Every enquiry has to be read, priced and typed</h2><p class="lead">Every buyer writes an enquiry differently. Somebody who knows the products has to read each line, find the price and type the quotation, usually while the phone is ringing.</p></div>
+  <dl class="defs">
+    <div><dt>1. An enquiry arrives by email</dt><dd>A typed list of items and quantities, in whatever words the buyer uses.</dd></div>
+    <div><dt>2. AI picks out each item</dt><dd>Product, rating, size, make and quantity, line by line.</dd></div>
+    <div><dt>3. Your price list sets the price</dt><dd>Fixed rules look up the rate and work out discount and GST. AI never chooses a price.</dd></div>
+    <div><dt>4. Unclear lines wait for a person</dt><dd>If a detail is missing, or the item isn’t in your list, the line is marked. It is not guessed.</dd></div>
+    <div><dt>5. Your team approves</dt><dd>Nothing goes to the buyer until one of you has checked it.</dd></div>
+  </dl>
+</div></section>
+<section class="band tint"><div class="wrap split even" style="align-items:start">
+  <div><h2>What we have tested</h2><p class="lead">We gave it one made-up enquiry of 20 electrical items and a made-up price list of 98. It priced 14 lines, all correctly, and set the other 6 aside for a person.</p><p style="margin-top:18px;color:var(--mute)">No distributor is using it yet, so the first test for you is on your own old enquiries.</p><p style="margin-top:22px"><a class="more" href="/demos/#quotation">See how the demo is built</a></p></div>
+  <div><h2>What it can’t do yet</h2><div style="margin-top:24px"><ul style="margin:0;padding-left:20px;display:grid;gap:12px"><li>Read enquiries sent as a PDF, an Excel file or a photo.</li><li>Work with a price list of more than about 3,000 items. We would start with one brand or category.</li><li>Suggest an equivalent from another brand. That stays with your team.</li></ul></div></div>
+</div></section>
+<section class="band" id="price"><div class="wrap split">
+  <div><h2>${money('₹12,999', '$399')}, once</h2><p class="lead">This is our ready-made agent, set up for quotations.</p><p style="margin-top:14px"><b>Our first five customers pay half:</b> ${money('₹6,499', '$199')}. In return, we measure the result with you and may publish it, using your name only if you agree in writing.</p></div>
+  <div><h3>Before you pay</h3><p style="margin:14px 0 30px">Send five old enquiries with the customer names removed, and the prices for those items. We return the five draft quotations within two working days, free, and you compare them with your own.</p>
+  <h3>What the price covers</h3><div style="margin:14px 0 0">${ticks(['Set up with your price list, discounts and GST', 'Tested on your own old enquiries', 'A draft for every enquiry, and a person who approves it'])}</div>
+  <p class="note" style="margin-top:22px">The Care plan is optional: ${money('₹1,499', '$49')} a month, with the first month free. AI usage is included in it. Without it, you pay for AI usage on your own account.</p></div>
+</div></section>
+<section class="band tint" id="reorders"><div class="wrap split">
+  <div><h2>Also for distributors: know which customers stopped ordering</h2><p class="lead">Every Monday, a short list of regular customers who are late to reorder, worked out from your own sales register. Your salesperson makes the call.</p>
+  <p style="margin-top:18px">It learns how often each customer usually buys, so a monthly buyer isn’t called late after three weeks. You need one export from Tally or your sheet, and about 50 repeat customers or more.</p>
+  <p style="margin-top:18px">${money('₹7,999', '$199')} once, or ${money('₹3,999', '$99')} for our first five customers.</p><p style="margin-top:22px"><a class="more" href="/contact/?about=unsure">Ask for the sample list</a></p></div>
   <figure><div class="panel"><header>Monday list <span>5 of 30 customers are late</span></header><div class="in"><ul class="track">
 <li><span>Customer 08, Indore. Usually orders every 14 days</span><b class="w">25 days</b></li>
 <li><span>Customer 03, Surat. Usually orders every 14 days</span><b class="w">35 days</b></li>
@@ -47,29 +79,14 @@ ${close('Tell us about one of your sites', 'Say how you update clients today. We
 <li><span>Customer 14, Indore. Usually orders every 28 days</span><b class="w">58 days</b></li>
 </ul></div></div><figcaption>Sample with invented customers, biggest buyer first. The figure on the right is days since the last order.</figcaption></figure>
 </div></section>
-<section class="band"><div class="wrap split">
-  <div><h2>A regular customer rarely says they are leaving</h2><p class="lead">A shop that ordered every two weeks goes quiet. The sign is in your sales register, but nobody has time to read it that way for 200 customers.</p></div>
-  <dl class="defs">
-    <div><dt>1. You export your sales</dt><dd>One export from Tally, or your sheet, with the date, customer and bill amount.</dd></div>
-    <div><dt>2. It learns each customer’s pattern</dt><dd>A customer who buys monthly is not late after three weeks. One who buys weekly is.</dd></div>
-    <div><dt>3. You get a short list on Monday</dt><dd>Only the late ones, with the biggest buyers first, by email or WhatsApp.</dd></div>
-    <div><dt>4. Your salesperson calls</dt><dd>They know the customer, so they decide what to say. The system doesn’t contact your customers.</dd></div>
-  </dl>
-</div></section>
-<section class="band tint" id="price"><div class="wrap split">
-  <div><h2>${money('₹7,999', '$199')}, once</h2><p class="lead">This is our Reports on Autopilot starter, set up for reorders.</p><p style="margin-top:14px"><b>Our first five customers pay half:</b> ${money('₹3,999', '$99')}. In return, we measure the result with you and may publish it, using your name only if you agree in writing.</p></div>
-  <div><h3>What the price covers</h3><div style="margin:14px 0 30px">${ticks(['One weekly list from one sales export', 'Rules for “late” agreed with you', 'One round of changes'])}</div>
-  <h3>Quoted separately</h3><div style="margin-top:14px">${ticks(['A draft WhatsApp message for each late customer', 'Customers who dropped one product but still buy others', 'A direct connection to your billing software'])}</div>
-  <p class="note" style="margin-top:22px">The Care plan is optional: ${money('₹1,499', '$49')} a month, with the first month free.</p></div>
-</div></section>
 <section class="band"><div class="wrap split"><h2>Questions distributors ask</h2>${faq([
-  ['My salesman knows every customer. Why would I need this?', 'He probably knows the top twenty very well. The list watches all the others and gives him a reason to call.'],
-  ['Tally already has reports. Isn’t this the same?', 'Check your reports first. If one already flags customers who are late against their own usual pattern, use that and keep your money.'],
-  ['When is it not worth it?', 'If you have fewer than about 50 repeat customers, or many bills aren’t recorded. The list is only as good as the register.'],
-  ['Do you need our customers’ names?', 'Not to try it. Replace names with codes in the first export and match them back yourself.'],
-  ['Will it bring customers back?', 'We can’t promise that. It tells you who to call sooner. What happens next depends on the call.'],
+  ['Can it quote a wrong price?', 'It can match a line to the wrong item, which is why a person checks each draft. The price itself always comes from your list, never from AI.'],
+  ['Do buyers have to fill in a form?', 'No. They keep writing emails the way they do now.'],
+  ['We get most enquiries on WhatsApp. Does it work there?', 'A WhatsApp version is built, but it has not yet run on a live business number. Today we would start with email.'],
+  ['When is it not worth it?', 'If you get only a few enquiries a week, or every price is negotiated from the start. Some ready-made Gmail tools may also be enough for you.'],
+  ['Do you need our customers’ names?', 'Not to try it. Remove them from the old enquiries before you send them.'],
 ])}</div></section>
-${close('See the list on your own sales', 'Ask for the sample first. If it looks useful, we can try it on an export with the names replaced by codes.', 'unsure', 'Ask for the sample')}` },
+${close('Try it on five old enquiries', 'Remove the customer names first. If the drafts don’t save your team time, you have lost nothing.', 'unsure', 'Send us a message')}` },
 
 { path: '/whatsapp-ai-assistant/', crumb: 'WhatsApp AI Assistant', title: 'WhatsApp AI assistant for small business: cost in India | Forgenbit',
   desc: 'What a WhatsApp AI assistant costs a small business in India: our ₹12,999 set-up, provider plans and Meta’s message fees, and when the free app is enough.',
